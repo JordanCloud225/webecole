@@ -1,0 +1,150 @@
+                         {% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+{% block body %}
+<div class="container">
+    <div class="row">
+      {{ form_start(form) }}
+    <fieldset style="border: 1px solid #0d6efd;">
+        <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Fiche nouvelle inscription de car</legend>    
+            <div class="container-fluid m-2">
+                <div class="row">
+                <h2>Inscription</h2>
+                <fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+                    <div class="container offset-2" style = "width:100%">
+                        <div class="row align-items-start" >
+                            <div class="form-group col-md-4 pt-4">
+                                {{ form_widget(form.redouble)}}
+                                <label class="text-size">Personnel</label>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="text-size">Année académique</label>
+                                {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}}) }}
+                            </div>
+                        </div>
+                        <div class="row align-items-start" >
+                            <div class="form-group col-md-4">
+                                <label class="text-size">Matricule</label>
+                                {{ form_widget(form.matetud, {'attr':{'class':'form-control input', 'id':'inscriptioncar_matetud'}}) }}
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="text-size">Commune/quartier</label>
+                                {{ form_widget(form.commune, {'attr':{'class':'form-control input'}}) }}
+                            </div>
+                        </div>  
+                        <div class="row align-items-start" >
+                            <div class="form-group col-md-4">
+                                <label class="text-size">Nom</label>
+                                {{ form_widget(form.nometud, {'attr':{'class':'form-control input'}}) }}
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="text-size">Ligne</label>
+                                {{ form_widget(form.ligne, {'attr':{'class':'form-control input'}}) }}
+                            </div>
+                        </div>
+                        <div class="row align-items-start" >
+                            <div class="form-group col-md-4">
+                            <label class="text-size">Prénom</label>
+                                {{ form_widget(form.prenometud, {'attr':{'class':'form-control input'}}) }}
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="text-size">Montant inscription</label>
+                                {{ form_widget(form.mtinscription, {'attr':{'class':'form-control input'}}) }}
+                            </div>
+                        </div>
+                        <div class="row align-items-start" >
+                            <div class="form-group col-md-4">
+                            <label class="text-size">Date</label>
+                                {{ form_widget(form.dateinscription, {'attr':{'class':'form-control input'}}) }}
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label class="text-size">Montant</label>
+                                {{ form_widget(form.mtcar, {'attr':{'class':'form-control input'}}) }}
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <H2>Réduction</h2>
+                <fieldset class="fieldsets mb-2" style="border: 1px solid; padding-left: 50px;">           
+                    <div class="d-flex"> <!-- Conteneur flex pour aligner les éléments en ligne -->
+                        <div class="offset-2" >
+                            {% for child in form.neredouble %}
+                            <div class="form-check form-check-inline ms-3"> <!-- Ajoute un espace à gauche -->
+                                {{ form_widget(child, {'attr': {'class': 'form-check-input'}}) }}
+                                {{ form_label(child, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="form-row offset-4" >
+                                <div class="form-input">
+                                    <label class="text-size">Montant</label>
+                                    {{ form_widget(form.montant, {'attr':{'class':'form-control input'}})}}
+                                </div>
+                                <div class="form-input">
+                                    <label class="text-size">Solde</label>
+                                    {{ form_widget(form.solde, {'attr':{'class':'form-control input'}})}}
+                                </div>
+                                <div class="form-input">
+                                    <label class="text-size">Reduction</label>
+                                    {{ form_widget(form.mtreduct, {'attr':{'class':'form-control input'}})}}
+                                </div>
+                        </div>
+                    </div>
+                </fieldset>
+                </div>
+            </div>
+    </fieldset>
+              <div class="col-md-2">
+        {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}
+                </div>
+      {{ form_end(form) }}
+   </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script type="text/javascript">
+        function verifyDatacar(url, data) {
+            jQuery.ajax({
+                type: "POST",
+                url: url,
+                cache: false,
+                data: { 'mat': data },
+                success: function (reponse) {
+                    if (reponse.code === 3) {
+                        $("#loader").hide();
+                        alert(reponse.message);
+                    } else if (reponse.code === 2) {
+                        let nom = reponse.nom;
+                        let prenom = reponse.prenom;
+                        $('#inscriptioncar_nometud').val(nom);
+                        $('#inscriptioncar_prenometud').val(prenom);
+                    } else if (reponse.code === 1) {
+                        $("#loader").hide();
+                        alert(reponse.message);
+                    }
+                },
+                error: function (err) {
+                    $("#loader").hide();
+                },
+                beforeSend: function () {
+                    $("#loader").show();
+                },
+                complete: function () {
+                    $("#loader").hide();
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            $("#inscriptioncar_matetud").on("change", function (event) {
+                event.preventDefault();
+                let matricule = $(this).find('option:selected').text();
+                let url = '{{ path('verify_student_etudiants') }}';
+                verifyDatacar(url, matricule);
+            });
+        });
+    </script>
+{% endblock %}
+

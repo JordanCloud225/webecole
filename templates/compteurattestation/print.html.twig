@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Liste des attestation d'inscription</title>
+		{% block stylesheets %}
+
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+
+				.gray {
+					font-size: 20px;
+				}
+				.info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 250px;
+					text-align: right;
+					font-size: 18px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+<table>
+		<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+		</tr>
+	</table>
+	<table width="100%" class="bordered">
+		<thead>
+			<tr>
+				<th colspan="10">
+					<h1>NOMBRE D'ATTESTATION D'INSCRIPTION</h1>
+				</th>
+			</tr>
+			<tr>
+				<th colspan="1">Année académique {{ annee }}</th>
+				<th colspan="6">PERIODE DU
+					{{  datdeb|date('d/m/y')  }}
+					AU
+					{{  datfin|date('d/m/y')  }}
+				</th>
+			</tr>
+		</thead>
+
+		<tbody>
+			<tr>
+				<td class="heading" colspan="1">
+					<strong>N°</strong>
+				</td>
+				<td class="heading" colspan="2">
+					<strong>Matricule</strong>
+				</td>
+				<td class="heading" colspan="4">
+					<strong>Nom et prénoms</strong>
+				</td>
+				<td class="heading" colspan="5">
+					<strong>Classe</strong>
+				</td>
+			</tr>
+			{% for num, compteurs in  compteur %}
+				<tr>
+					<td class="padded">
+						{{ num + 1 }}
+					</td>
+					<td class="padded" colspan="2">
+						{{  compteurs.matetud  }}
+					</td>
+					<td class="padded" colspan="4">
+						{{  compteurs.nometud  }}
+						{{  compteurs.prenetud }}
+					</td>
+					<td class="padded" colspan="5">
+						{{  compteurs.codclass  }}
+					</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	<footer>
+		<h5 style="text-align:right">Imprimé le
+			{{ "now"|date("d/m/Y") }}
+			à
+			{{ "now"|date("H:i:s") }}
+
+		</h5>
+	</footer>
+</html>

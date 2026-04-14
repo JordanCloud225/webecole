@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Conducteur{% endblock %}
+
+{% block body %}
+    <h1>Conducteur</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ conducteur.id }}</td>
+            </tr>
+            <tr>
+                <th>Matconduit</th>
+                <td>{{ conducteur.matconduit }}</td>
+            </tr>
+            <tr>
+                <th>Nomconduct</th>
+                <td>{{ conducteur.nomconduct }}</td>
+            </tr>
+            <tr>
+                <th>Prenomconduct</th>
+                <td>{{ conducteur.prenomconduct }}</td>
+            </tr>
+            <tr>
+                <th>Telconduct</th>
+                <td>{{ conducteur.telconduct }}</td>
+            </tr>
+            <tr>
+                <th>Marquevehic</th>
+                <td>{{ conducteur.marquevehic }}</td>
+            </tr>
+            <tr>
+                <th>Immatrivehi</th>
+                <td>{{ conducteur.immatrivehi }}</td>
+            </tr>
+            <tr>
+                <th>Lignecar</th>
+                <td>{{ conducteur.lignecar }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ conducteur.createdAt ? conducteur.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ conducteur.updatedAt ? conducteur.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ conducteur.deletedAt ? conducteur.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ conducteur.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ conducteur.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ conducteur.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_conducteur_index') }}">back to list</a>
+
+    <a href="{{ path('app_conducteur_edit', {'id': conducteur.id}) }}">edit</a>
+
+    {{ include('conducteur/_delete_form.html.twig') }}
+{% endblock %}

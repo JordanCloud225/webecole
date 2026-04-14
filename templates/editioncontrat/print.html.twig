@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étudiants par Classe - PDF</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+
+        .total {
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>EFFECTIF D'INSERTION PROFESSIONNELLES</h1>
+    <h3>ANNEE SCOLAIRE : {{annee}}</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Contrat</th>
+                <th>Nombre de contrats</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contrats in contrat %}
+                <tr>
+                    <td>{{ contrats.typecontrat }}</td>
+                    <td>{{ contrats.nbrtypecontrat }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2" class="total">Total Contrats : {{ totalcontrat }}</td>
+            </tr>
+        </tfoot>
+    </table>
+
+</body>
+</html>
+   

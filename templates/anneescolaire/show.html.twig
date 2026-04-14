@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Anneescolaire{% endblock %}
+
+{% block body %}
+    <h1>Anneescolaire</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ anneescolaire.id }}</td>
+            </tr>
+            <tr>
+                <th>Libelleannee</th>
+                <td>{{ anneescolaire.libelleannee }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_anneescolaire_index') }}">back to list</a>
+
+    <a href="{{ path('app_anneescolaire_edit', {'id': anneescolaire.id}) }}">edit</a>
+
+    {{ include('anneescolaire/_delete_form.html.twig') }}
+{% endblock %}

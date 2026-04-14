@@ -1,0 +1,255 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	Enregistrement Contrat
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row">
+			{{ form_start(form) }}
+		<div class="row align-items-start">
+			<fieldset style=" width:50%;" class="col">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF; text-align:center; " class="pb-2">Infos Etudiants</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+							<div >
+								<div class="form-group  col-md-8">
+									<label class="text-size">Matricule</label>
+									{{ form_widget(form.etudiants, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Nom</label>
+									{{ form_widget(form.nometud, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Prénoms</label>
+									{{ form_widget(form.prenometud, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Date de Naissance</label>
+									{{ form_widget(form.datenaissance, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Cel</label>
+									{{ form_widget(form.celetud, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Niveau</label>
+									{{ form_widget(form.niveaus, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Filière</label>
+									{{ form_widget(form.filiere, {'attr':{'class':'form-control input'}})}}
+								</div>
+								
+							</div>
+						</fieldset>
+					</div>
+				</div>
+			</fieldset>
+			<fieldset style=" width:50%;" class="col">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF; text-align:center;" class="pb-2">Infos Entreprises</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+							<div class="row align-items-start">
+								<div class="form-group  col-md-8">
+									<label class="text-size">Entreprise</label>
+									{{ form_widget(form.entreprises, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Situation Géographique</label>
+									{{ form_widget(form.adressentre, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Nom Gérant</label>
+									{{ form_widget(form.nomrespoentre, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Tel Bureau</label>
+									{{ form_widget(form.telentre, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Cel</label>
+									{{ form_widget(form.celrespoentre, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Mail</label>
+									{{ form_widget(form.mailentre, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+                        </fieldset>
+					</div>
+				</div>
+			</fieldset>
+		</div>
+        <div class="row align-items-start">
+			<fieldset style=" width:50%;" class="col">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF; text-align:center; " class="pb-2">Enregistrement du Contrat</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+							<div class="row align-items-start">
+							<div class="form-group  col-md-8">
+									<label class="text-size">Contrat</label>
+									{{ form_widget(form.typecontrats, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Date début</label>
+									{{ form_widget(form.datedebut, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Date fin</label>
+									{{ form_widget(form.datefin, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group  col-md-8">
+									<label class="text-size">Durée</label>
+									{{ form_widget(form.duree, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                    <div class="form-group  col-md-8">
+									<label class="text-size">Ref du Contrat</label>
+									{{ form_widget(form.refcontrat, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+			</fieldset> 
+			<fieldset style=" width:50%;" class="col">
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+							<div>
+								<div class="form-group col-md-5">
+									<label class="text-size">Date</label>
+									{{ form_widget(form.datecontrat, {'attr':{'class':'form-control input'}})}}
+								</div><br><br><br>
+								<div class="form-group offset-1 col-md-3">
+									<label class="text-size">Photo</label>
+									{{ form_widget(form.photetud, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+                        </fieldset>
+					</div>
+				</div>
+			</fieldset>
+		</div>
+		<br>
+		<div class="row offset-2"> 
+			<div class="col-md-2">
+    			{{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+            <div class="col-md-2 offset-1">
+     			{{ form_row(form.saveAndAdd, {'label':'Enregistrer ++ ','attr':{'value':'saveAndAdd', 'class':'btn btn-success fa fa-save '}}) }}</div>
+          <div class="col-md-2 offset-1"><a href="{{ path('app_contrat_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a> </div>
+		</div>	
+			{{ form_end(form) }}
+		</div>
+		
+		 {# <div class="row">
+                <button type="submit" class="offset-1 col-md-2 btn bt-md btn-success fa fa-save" name="action" value="save">Enregistrer</button>
+                <button type="submit" class="offset-2 col-md-2 btn bt-md btn-success fa fa-save" name="action" value="saveAndAdd">Enregistrer++</button>
+                <div class="offset-2 col-md-3"><a href="{{ path('app_contrat_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a></div>
+            </div> #}
+	</div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script type="text/javascript">
+        $(document).ready(function () {
+            let ajaxInProgress = false;
+
+            function verifyDataContrat(url, data) {
+                ajaxInProgress = true;
+                jQuery.ajax({
+                    type: "POST",
+                    url: url,
+                    cache: false,
+                    data: { 'mat': data },
+                    success: function (reponse) {
+                        if (reponse.code === 3) {
+                            alert(reponse.message);
+                        } else if (reponse.code === 2) {
+                            let nom = reponse.nom;
+                            let prenom = reponse.prenom;
+                            let dates = reponse.dates;
+                            let cel = reponse.cel;
+                            $('#contrat_nometud').val(nom);
+                            $('#contrat_prenometud').val(prenom);
+                            $('#contrat_datenaissance').val(dates);
+                            $('#contrat_celetud').val(cel);
+                        } else if (reponse.code === 1) {
+                            alert(reponse.message);
+                        }
+                    },
+                    error: function (err) {
+                        console.error(err);
+                    },
+                    beforeSend: function () {
+                        $("#loader").show();
+                    },
+                    complete: function () {
+                        $("#loader").hide();
+                        ajaxInProgress = false;
+                    }
+                });
+            }
+
+            function verifyDataContratsite(url, data) {
+                ajaxInProgress = true;
+                jQuery.ajax({
+                    type: "POST",
+                    url: url,
+                    cache: false,
+                    data: { 'lib': data },
+                    success: function (reponse) {
+                        if (reponse.code === 3) {
+                            alert(reponse.message);
+                        } else if (reponse.code === 2) {
+                            let adresse = reponse.adresse;
+                            let nom = reponse.nomresp;
+                            let telentre = reponse.telsite;
+                            let celresp = reponse.celresp;
+                            $('#contrat_adressentre').val(adresse);
+                            $('#contrat_nomrespoentre').val(nom);
+                            $('#contrat_telentre').val(telentre);
+                            $('#contrat_celrespoentre').val(celresp);
+                        } else if (reponse.code === 1) {
+                            alert(reponse.message);
+                        }
+                    },
+                    error: function (err) {
+                        console.error(err);
+                    },
+                    beforeSend: function () {
+                        $("#loader").show();
+                    },
+                    complete: function () {
+                        $("#loader").hide();
+                        ajaxInProgress = false;
+                    }
+                });
+            }
+
+            $("#contrat_etudiants").on("change", function (event) {
+                let matricule = $(this).find('option:selected').text();
+                let url = '{{ path('verify_student_contrat') }}';
+                verifyDataContrat(url, matricule);
+            });
+
+            $("#contrat_entreprises").on("change", function (event) {
+                let matricule = $(this).find('option:selected').text();
+                let url = '{{ path('verify_building_contrat') }}';
+                verifyDataContratsite(url, matricule);
+            });
+
+            $("form").on("submit", function (event) {
+                if (ajaxInProgress) {
+                    event.preventDefault();
+                    alert("Veuillez patienter pendant que les données sont vérifiées.");
+                }
+            });
+        });
+    </script>
+{% endblock %}

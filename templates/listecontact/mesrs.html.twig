@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des contact MESRS{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row">
+      {{ form_start(form, {'attr': {'target': '_blank'}}) }}
+        <fieldset style="border: 1px solid #0d6efd;">
+        <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Liste contact par niveau MESRS</legend>    
+        <div class="container-fluid m-2">
+            <div class="row">
+            <fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+                <div class="row align-items-start" >
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Année scolaire</label>
+                            {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}})}}
+                    </div>
+                    <div class="form-group offset-3 col-md-4">
+                        <label class="text-size">Niveau</label>
+                            {{ form_widget(form.niveau, {'attr':{'class':'form-control input'}})}}
+                    </div>
+                        <button type="submit" class="offset-2 col-md-2 btn bt-md bg-info bg-gradient fa fa-print" name="action" value="contact">Cont. + N°tab</button>
+						<button type="submit" class="offset-2 col-md-2 btn bt-md bg-info bg-gradient fa fa-print" name="action" value="mesrs">MESRS</button>
+
+                </div>
+            </fieldset>
+            </div>
+        </div>
+        </fieldset>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ModaliteCptre index{% endblock %}
+
+{% block body %}
+     <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Gestion des ModaliteCptre</h3>
+        </div>
+        {% for message in app.flashes('message') %}
+            <div class="primary">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+
+
+        <div class="card-body">
+ <p class="mb-2"><a href="{{ path('app_modalitecptre_new') }}"><button class="btn btn-info"><i class="fa fa-list"></i> Nouveau</button></a></p>
+    <table id="myTable" class="table table-sm table-bordered table-striped table-hover display" style="width:100%">
+                <thead class="bg-primary text-white text-bold">
+
+            <tr> 
+        
+                <th>Codemodalite</th>
+                <th>Type</th>
+           
+                <th>Modifier</th>
+                <th>Supprimer</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for modalitecptre in modalitecptres %}
+            <tr>
+       
+                <td>{{ modalitecptre.codemodalite }}</td>
+                <td>{{ modalitecptre.type }}</td>
+     
+                <td> 
+                  
+                    <a href="{{ path('app_modalitecptre_edit', {'id': modalitecptre.id}) }}"><span style="font-size: 1em; color: Dodgerblue;">
+                                      
+                                     <button class="update btn btn-sm btn-success"><i class="fa fa-edit"></i></button></a> 
+                      
+            
+                  </div>
+                    <td> 
+
+                                      
+                          <form method="post" action="{{ path('app_modalitecptre_delete', {'id': modalitecptre.id}) }}" onsubmit="return confirm('Voulez-vous supprimer?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ modalitecptre.id) }}">
+                                       <button class="delete btn btn-sm btn-danger">
+                                       <i class="fa fa-trash"></i>
+                                    </button>
+                                </form>
+                </td>
+            </tr>
+    
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</div> 
+ 
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+      <script type="text/javascript">
+
+                 $(document).ready(function () {
+ 
+                    $('#myTable').DataTable({
+                      
+                            language: {    url: '{{ asset("DataTables/fr-FR.json") }}', },
+                            destroy: true,
+                            dom: 'B<"clear">lfrtip',
+                            buttons: ['copy','excel', 'pdf','colvis']
+                        });
+                    });
+   
+
+                </script>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+{# {% extends 'base.html.twig' %}
+
+{% block title %}Modalitecptre index{% endblock %}
+
+{% block body %}
+    <h1>Modalitecptre index</h1>
+
+    <div>
+      <div class="col-md-3"><a href="{{ path('app_modalitecptre_new') }}">
+            <button class="btn btn-info"><i class="fa fa-plus"></i> Nouveau </button></a></div>
+    </div>
+    <table class="table table-sm table-bordered table-striped table-hover display" style="width:100%">
+        <thead class="bg-primary text-white text-bold">
+            <tr>
+                <th>Codemodalite</th>
+                <th>Type</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for modalitecptre in modalitecptres %}
+            <tr>
+                <td>{{ modalitecptre.codemodalite }}</td>
+                <td>{{ modalitecptre.type }}</td>
+                <td>
+                    <a href="{{ path('app_modalitecptre_show', {'id': modalitecptre.id}) }}">show</a>
+                    <a href="{{ path('app_modalitecptre_edit', {'id': modalitecptre.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %} #}
+

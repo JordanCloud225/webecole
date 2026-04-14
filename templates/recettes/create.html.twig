@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}  
+
+{% block title %}Nouvelle recette{% endblock %}  
+
+{% block body %}  
+    <div class="example-wrapper">  
+        {{ form_start(form, {'attr': {'target': '_blank'}}) }}  
+            <div class="form-group col-md-6">  
+                {{ form_label(form.datedebut, 'Date de début') }}  
+                {{ form_widget(form.datedebut, {'attr': {'class': 'form-control input'}}) }}  
+            </div>  
+
+            <div class="form-group col-md-6">  
+                {{ form_label(form.datefin, 'Date de fin') }}  
+                {{ form_widget(form.datefin, {'attr': {'class': 'form-control input'}}) }}  
+            </div>  
+
+            <button type="submit" class="btn bt-md bg-info bg-gradient fa fa-print">Rechercher</button>  
+        {{ form_end(form) }}  
+    </div>  
+{% endblock %}

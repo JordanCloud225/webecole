@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>ETAT DES ETUDIANT AYANT UN SOLDE</title>
+		{% block stylesheets %}
+
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+
+				.gray {
+					font-size: 20px;
+				}
+				.info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 250px;
+					text-align: right;
+					font-size: 18px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+		<table>
+		<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+		</tr>
+	</table>
+		<table width="100%" class="bordered">
+			<thead>
+				<tr>
+
+					<th colspan="16">
+						<h1>LISTE DES ETUDIANTS QUI ONT UN SOLDE
+						</h1>
+					</th>
+				</tr>
+				<tr>
+					<th colspan="5">Année scolaire	{{  annee  }}</th>
+					<th colspan="5">Classe	{{  classe  }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td class="heading" colspan="1">
+						<strong>N°</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Matricule</strong>
+					</td>
+					<td class="heading" colspan="3">
+						<strong>Nom et Prénoms</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Montant</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Total payé</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Solde</strong>
+					</td>
+                    <td class="heading" colspan="2">
+						<strong>Contact Père</strong>
+					</td>
+                    <td class="heading" colspan="2">
+						<strong>Contact Mère</strong>
+					</td>
+				</tr>
+				{% for num, etudinfos in  etudinfo %}
+					<tr>
+						<td class="padded" colspan="1">
+							{{  num + 1  }}
+						</td>
+						<td class="padded" colspan="2">
+							{{ etudinfos.matetud }}
+						</td>
+						<td class="padded" colspan="3">
+							{{  etudinfos.nometud  }}
+							{{  etudinfos.prenometud  }}
+						</td>
+						<td class="padded" colspan="2">
+							{{ etudinfos.montant  }}
+						</td>
+						<td class="padded" colspan="2" >
+							{{  etudinfos.totmt }}
+						</td>
+						<td class="padded" colspan="2">
+							{{  etudinfos.solde  }}
+						</td>
+                        <td class="padded" colspan="2">
+							{{  etudinfos.etudiants ? etudinfos.etudiants.celpere }}
+						</td>
+                        <td class="padded" colspan="2">
+							{{  etudinfos.etudiants ? etudinfos.etudiants.celmere }}
+						</td>
+					</tr>
+                {% endfor %}
+                    <tr>
+                        <td class="padded" colspan="6">Total</td>
+                        <td class="padded" colspan="2">{{Tmontant}}</td>
+                        <td class="padded" colspan="2">{{Ttotalpaye}}</td>
+                        <td class="padded" colspan="2">{{Tsolde}}</td>
+                    </tr>
+			</tbody>
+		</table>
+	<footer>
+		<h5 style="text-align:right">Imprimé le
+			{{ "now"|date("d/m/Y") }}
+			à
+			{{ "now"|date("H:i:s") }}
+
+		</h5>
+	</footer>
+</html>

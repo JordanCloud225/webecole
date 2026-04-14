@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Lignecar{% endblock %}
+
+{% block body %}
+ <div class="container">
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <h1 class="text-black">Edition Ligne car</h1>
+        </div>
+    </div>
+
+    {{ include('lignecar/_form.html.twig', {'button_label': 'Update'}) }}
+</div>
+{% endblock %}

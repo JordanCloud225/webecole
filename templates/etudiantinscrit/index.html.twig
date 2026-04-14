@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Etat Solde classe!{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row ">
+			<div class="col-md-3">
+				<a href="{{ path('app_etudiantinscrit_parclasse') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Par Classe </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_etudiantinscrit_parannee') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Par Année </button></a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

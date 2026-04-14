@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}LISTE DES ETUDIANTS!{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row ">
+			<div class="col-md-3">
+				<a href="{{ path('app_listeetudiant_assure')}}"><button class="btn btn-info"><i class="fa fa-plus"></i> Assuré </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_listeetudiant_nationalite')}}"><button class="btn btn-info"><i class="fa fa-plus"></i> Nationalité </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_listeetudiant_etranger')}}"><button class="btn btn-info"><i class="fa fa-plus"></i> Etrangers </button></a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

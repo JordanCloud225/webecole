@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	ENTREPRISE
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row">
+			{{ form_start(form, ) }}
+			<fieldset style="border: 1px solid #0d6efd;">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">ENTREPRISE</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+							<div class="row align-items-start">
+								<div class="form-group offset-1 col-md-4">
+									<label class="text-size">Désignation</label>
+									{{ form_widget(form.designation, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group offset-1 col-md-4">
+									<label class="text-size">Situation Géographique</label>
+									{{ form_widget(form.adresse, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group offset-1 col-md-4">
+									<label class="text-size">Email</label>
+									{{ form_widget(form.emailsite, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group offset-1 col-md-4">
+									<label class="text-size">Téléphone</label>
+									{{ form_widget(form.telsite, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+			</fieldset>
+			<fieldset style="border: 1px solid #0d6efd;">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">RESPONSABLE</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+							<div class="row align-items-start">
+								<div class="form-group col-md-3">
+									<label class="text-size">Nom et Prénom</label>
+									{{ form_widget(form.nomdirecteur, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group offset-1 col-md-3">
+									<label class="text-size">Téléphone</label>
+									{{ form_widget(form.teldirecteur, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group offset-1 col-md-3">
+									<label class="text-size">Email</label>
+									{{ form_widget(form.emaildirecteur, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+                            <div class="row">
+                                <button type="submit" class="offset-1 col-md-2 btn bt-md btn-success fa fa-save" name="action" value="save">Enregistrer</button>
+                                <button type="submit" class="offset-2 col-md-2 btn bt-md btn-success fa fa-save" name="action" value="saveAndAdd">Enregistrer++</button>
+                                <div class="offset-2 col-md-3"><a href="{{ path('app_siteiua_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a></div>
+						    </div>
+                        </fieldset>
+					</div>
+				</div>
+			</fieldset>
+
+			{{ form_end(form) }}
+		</div>
+	</div>
+{% endblock %}

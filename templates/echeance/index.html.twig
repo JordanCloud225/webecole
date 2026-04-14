@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Echéance!{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row ">
+			<div class="col-md-3">
+				<a href="{{ path('app_modalitepaiement_index') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Saisie des échéances </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_echeance_indiviuel') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Individuel</button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_echeance_situationclasse') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Par Classe </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_echeance_situationannee') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Par année </button></a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

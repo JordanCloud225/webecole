@@ -1,0 +1,27 @@
+{{ form_start(form) }}
+
+{% for message in app.flashes('message') %}
+<div class="primary">
+    {{ message }}
+</div>
+{% endfor %}
+      <div class="form-group col-sm-6">
+          <label class="text-size" id="libelle">Libell&eacute; </label>
+              {{ form_widget(form.typecontratlibelle, {'attr':{'class':'form-control input','placeholder':'Type contrat'}}) }}
+          <br>
+      </div>
+
+      <div class="form-group col-sm-6">
+        <label class="text-size" id="description">Description</label>
+            {{ form_widget(form.description, {'attr':{'class':'form-control input','placeholder':'Description'}}) }}
+        <br>
+    </div>
+      <div class="row">  
+          <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+           <div class="col-md-2">
+      {{ form_row(form.saveAndAdd, {'label':'Enregistrer ++ ','attr':{'value':'saveAndAdd', 'class':'btn btn-success fa fa-save '}}) }}</div>
+          <div class="col-md-2"><a href="{{ path('app_typecontrat_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a> </div>
+
+
+{{ form_end(form) }}

@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Inscription formation !{% endblock %}
+
+{% block body %}
+<div class="container">
+<div class="table-responsive">
+    <div class="row ">
+            <div class="col-md-3"><a href="{{ path('app_inscriptioncar_create') }}">
+            <button class="btn btn-info"><i class="fa fa-plus"></i> Inscription </button></a></div>
+    </div>
+    <table id="myTable" class="table table-sm table-bordered table-striped table-hover display" style="width:100%">
+        <thead class="bg-primary text-white text-bold">
+            <tr>
+                <th>Année</th>
+                <th>Matricule</th>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>Libelle</th>
+                <th>Date d'inscripion</th>
+                <th>Montant</th>
+                <th>Redoublant</th>
+                <th>Ne redouble</th>
+				<th>Solde</th>
+                <th>Concours</th>
+                <th>Mois</th>
+                <th>ligne car</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+          <tbody>
+        {% for inscriptioncars in inscriptioncar %}
+            <tr>
+                <td>{{ inscriptioncars.anneescolaire }}</td>
+                <td>{{ inscriptioncars.matetud }}</td>
+                <td>{{ inscriptioncars.nometud }}</td>
+                <td>{{ inscriptioncars.prenometud }}</td>
+                <td>{{ inscriptioncars.libelleinscriptionformation }}</td>
+                <td>{{ inscriptioncars.dateinscription|date("d/m/Y") }}</td>
+                <td>{{ inscriptioncars.montant }}</td>
+                <td>{{ inscriptioncars.redoublant }}</td>
+                <td>{{ inscriptioncars.neredouble }}</td>
+                <td>{{ inscriptioncars.solde }}</td>
+                <td>{{ inscriptioncars.concours }}</td>
+                <td>{{ inscriptioncars.mois }}</td>
+                <td>{{ inscriptioncars.lignecar }}</td>
+                <td> 
+                    <a href="{{ path('app_inscriptioncar_edit', {'id': inscriptioncars.id}) }}"><span style="font-size: 1em; color: Dodgerblue;">           
+                        <button class="update btn btn-sm btn-success"><i class="fa fa-edit"></i></button>
+                    </a> 
+                    <form method="post" action="{{ path('app_inscriptioncar_delete', {'id': inscriptioncars.id}) }}" onsubmit="return confirm('Voulez-vous supprimer?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ inscriptioncars.id) }}">
+                                <button class="delete btn btn-sm btn-danger"><i class="fa fa-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</div>
+    {% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+    $(document).ready(function () {
+ 
+        $('#myTable').DataTable({
+        
+            language: {    url: '{{ asset("DataTables/fr-FR.json") }}', },
+            destroy: true,
+            dom: 'B<"clear">lfrtip',
+            buttons: ['copy','excel', 'pdf','colvis']
+        });
+    });
+{# 
+        function deleteRow(value, libelle){
+
+            $('#id-delete').val(value)
+        }
+
+        function updateRow(value){
+
+            var url = window.location.href+ value+"/edit"
+            document.location.href=url
+        }
+        function iniTable(){
+            $('#myTable').DataTable({
+                select: true,
+                ordering: true,
+                paging: true,
+                processing: true,
+                serverSide: true,
+                searching: true,
+                ajax: {
+                    url: '{{ path("inscriptioncar_lister") }}',
+                    type: 'GET',
+
+                },
+                columns: [
+                   { data : 'anneescolaire'},
+                   { data : 'matetud'},
+                   { data : 'nometud'},
+                   { data : 'prenometud'},
+                   { data : 'lbinscrcptre'},
+                   { data : 'dateinscription'}, 
+                   { data : 'montant'}, 
+                   { data : 'redoublant'}, 
+                   { data : 'neredouble'}, 
+                   { data : 'concours'}, 
+                   { data : 'mois'}, 
+                   { data : 'lignecar'}, 
+                   {data: 'id',
+                        render: function (data, type, row, meta) {
+                            return '<button class="update btn btn-sm btn-success" onClick="javascript:updateRow('+ data + ')" title="Modifier"><i class="fa fa-edit"></i></button>\n\
+                <button class="delete btn btn-sm btn-danger" onClick="javascript:deleteRow('+ data + ')" title="Supprimer" data-bs-toggle="modal" data-bs-target="#staticBackdrop-delete"><i class="fa fa-trash"></i></button>';
+                        }
+                    }                 
+                ],
+                layout: {
+                    topStart: {
+                        pageLength: {
+                            menu: [10, 25, 50, 100]
+                        },
+                        buttons: {
+                            buttons:['copy','excel', 'pdf','colvis']
+                        }
+                    }
+                },
+                language: {
+                    url: '{{ asset("DataTables/fr-FR.json") }}',
+                }
+            });
+            // $('#myTable').on( 'draw.dt', function () {
+            //     $('#myTable').ajax.reload();
+            //     console.log('load')
+            // } );
+
+            // const alerts = document.querySelectorAll('[class*="alert-"]')
+            // for (const alert of alerts) {
+            //     setTimeout( function() {
+            //         const bootstrapAlert = bootstrap.Alert.getOrCreateInstance(alert);
+            //         bootstrapAlert.close();
+            //     }, 3000);
+            // }
+
+        }
+
+        $(document).ready(function(){
+            iniTable()
+
+        }); #}
+    </script>
+{% endblock %}

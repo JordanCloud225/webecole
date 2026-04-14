@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+   <style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+                    text-align: center;
+
+				}
+                th {
+                    text-align: center;
+                }
+                td {
+                    text-align: center;
+                }
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+                .info {
+                    width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+                    border: none;
+                    }
+                .logo {
+                    width: 450px;
+                    text-align: right;
+                    font-size: 18px;
+                    border: none;
+                }
+				.vide { border: 1px solid #ddd; padding: 8px; height:30px }
+                .tfoot { border: 1px solid #ddd; padding: 8px; text-align: center; }
+			</style>
+</head>
+        <table> 
+            <tr>
+                <td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+                <td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+            </tr>
+        </table>
+		<table width="100%" class="bordered">
+			<thead>
+				<tr>
+
+					<th colspan="12">
+						<h1>{{title}}</h1>
+					</th>
+				</tr>
+				<tr>
+                     <th colspan="6" > Année Scolaire : {{ annee }}</th>
+=				</tr>
+			</thead>
+			<tbody>
+                <tr>
+                    <th  class="heading" colspan="1">N° Ordre</th>
+                    <th  class="heading" colspan="2">Matricule</th>
+                    <th  class="heading" colspan="3">Nom et Prénoms</th>
+                    <th  class="heading" colspan="2">Num. Reçu</th>
+                    <th  class="heading" colspan="2">Date Inscript.</th>
+                    <th  class="heading" colspan="2">Ligne Car</th>
+                    <th  class="heading" colspan="2">Mois</th>
+                    <th  class="heading" colspan="2">Montant</th>
+                </tr>
+                {% for opdivercars in opdivercar %}
+                {% set converdate = { 
+                    "1": "Janvier", 
+                    "2" : "Fevrier",
+                    "3" : "Mars",
+                    "4" : "Avril",
+                    "5" : "Mai",
+                    "6" : "Juin",
+                    "7" : "juillet",
+                    "8" : "Août",
+                    "9" : "Septembre",
+                    "10" : "Octobre",
+                    "11" : "Novembre",
+                    "12" : "Décembre",
+                    } 
+                %}
+                <tr>
+                    <td class="padded" colspan="1">{{ loop.index }}</td>
+                    <td class="padded" colspan="2">{{ opdivercars.matetud }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.identetud }}</td>
+                    <td class="padded" colspan="2">{{ opdivercars.coderecu }}</td>
+                    <td class="padded" colspan="2">{{ opdivercars.dates|date("d/m/Y") }}</td>
+                    <td class="padded" colspan="2">propriété manquante</td>
+                    <td class="padded" colspan="2">{{ converdate[opdivercars.ordmois] }}</td>
+                    <td class="padded" colspan="2">{{ opdivercars.montantverse }}</td>
+                </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center">Aucun enregistrement trouvé pour la période sélectionnée.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+            <tr>
+                <th colspan="14">TOTAL</th>
+                <td colspan="2">{{ Tmontant }}</td>
+            </tr>
+            </tfoot>
+    </table>
+    <h5 style="text-align:right">Imprimé le
+			{{ "now"|format_datetime('long', 'short', locale='fr') }}
+
+		</h5>
+</html>
+

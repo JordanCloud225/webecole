@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	Recette diverse
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row">
+			{{ form_start(form, {'attr': {'target': '_blank'}}) }}
+			<fieldset style="border: 1px solid #0d6efd;">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Recette diverse</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+							<div class="row align-items-start">
+								<div class="form-group offset-1 col-md-4">
+									<label class="text-size">Date de début</label>
+									{{ form_widget(form.datdeb, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group offset-1 col-md-4">
+									<label class="text-size">Date de fin</label>
+									{{ form_widget(form.datfin, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group offset-5 col-md-3">
+									{{ form_widget(form.etat, {'label':'Etat ','attr':{'value':'save', 'class':'btn bt-md bg-info bg-gradient fa fa-print'}}) }}
+								</div>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+			</fieldset>
+			{{ form_end(form) }}
+		</div>
+	</div>
+{% endblock %}

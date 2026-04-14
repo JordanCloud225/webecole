@@ -1,0 +1,188 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Liste de provenance</title>
+		{% block stylesheets %}
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+                    text-align: center;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+
+				.gray {
+					font-size: 20px;
+				}
+				.info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 450px;
+					text-align: right;
+					font-size: 18px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+	<table>
+		<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+		</tr>
+	</table>
+
+	<table width="100%" class="bordered">
+
+		<thead>
+			<tr>
+				<th colspan="16">
+					<h1>
+						{{ titles }}</h1>
+				</th>
+			</tr>
+            <tr>
+				<th colspan="4">
+					<h3>Année Scolaire:	{{ inscription.anneescolaires ? inscription.anneescolaires.libelleannee }}</h3>
+                </th>
+				<th colspan="4">
+					<h3>Classe:	{{ inscription.codclass }}</h3>
+				</th>
+			</tr>
+		</thead>
+
+		<tbody>
+			<tr>
+				<td class="heading" colspan="3">
+					<strong>Nom et Prénoms</strong>
+				</td>
+				<td class="heading ">
+					<strong>Date</strong>
+				</td>
+                <td class="heading ">
+					<strong>Oct</strong>
+				</td>
+                <td class="heading ">
+					<strong>Nov</strong>
+				</td>
+                <td class="heading ">
+					<strong>Dec</strong>
+				</td>
+                <td class="heading ">
+					<strong>Jan</strong>
+				</td>
+                <td class="heading ">
+					<strong>Fev</strong>
+				</td>
+                <td class="heading ">
+					<strong>Mars</strong>
+				</td>
+                <td class="heading ">
+					<strong>Avril</strong>
+				</td>
+                <td class="heading ">
+					<strong>Mai</strong>
+				</td>
+                <td class="heading ">
+					<strong>Juin</strong>
+				</td>
+                <td class="heading ">
+					<strong>Juillet</strong>
+				</td>
+                <td class="heading ">
+					<strong>Août</strong>
+				</td>
+                <td class="heading ">
+					<strong>Sept</strong>
+				</td>
+			</tr>
+            <tr>
+                <td class="padded" colspan="3">
+                    {{ inscription.nometud }}
+                    {{ inscription.Prenometud }}
+                </td>
+                <td class="padded">
+                    {{ inscription.dateinscription|date("d/m/Y") }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeanceoct }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancenov }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancedec }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancej }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancef }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancem }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancea }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancemai }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancejuin }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancejuill }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeanceaout }}
+                </td>
+                <td class="padded">
+                    {{ inscription.echeancesept }}
+                </td>
+            </tr>
+		</tbody>
+	</table>
+	<footer>
+		<h5 style="text-align:right">Imprimé le
+			{{ "now"|date("d/m/Y") }}
+			à
+			{{ "now"|date("H:i:s") }}
+
+		</h5>
+	</footer>
+</html>

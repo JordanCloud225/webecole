@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lignecar{% endblock %}
+
+{% block body %}
+    <h1>Lignecar</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ lignecar.id }}</td>
+            </tr>
+            <tr>
+                <th>Libelle</th>
+                <td>{{ lignecar.libelle }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ lignecar.createdAt ? lignecar.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ lignecar.updatedAt ? lignecar.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ lignecar.deletedAt ? lignecar.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ lignecar.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ lignecar.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ lignecar.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_lignecar_index') }}">back to list</a>
+
+    <a href="{{ path('app_lignecar_edit', {'id': lignecar.id}) }}">edit</a>
+
+    {{ include('lignecar/_delete_form.html.twig') }}
+{% endblock %}

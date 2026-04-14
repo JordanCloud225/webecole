@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modalites compltet index{% endblock %}
+
+{% block body %}
+     <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Gestion des Modalités inscriptions complète</h3>
+        </div>
+        {% for message in app.flashes('message') %}
+            <div class="primary">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+
+
+        <div class="card-body">
+ <p class="mb-2"><a href="{{ path('app_modaliteinscriptioncomplet_new') }}"><button class="btn btn-info"><i class="fa fa-list"></i> Nouveau</button></a></p>
+    <table id="myTable" class="table table-sm table-bordered table-striped table-hover display" style="width:100%">
+               <thead class="bg-primary text-white text-bold">
+
+            <tr> 
+        
+                <th>Code</th>
+                <th>Type</th>
+           
+                <th>Modifier</th>
+                <th>Supprimer</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for modaliteinscriptioncomplet in modaliteinscriptioncomplets %}
+            <tr>
+       
+                <td>{{ modaliteinscriptioncomplet.code }}</td>
+                <td>{{ modaliteinscriptioncomplet.type }}</td>
+     
+                <td> 
+                  
+                    <a href="{{ path('app_modaliteinscriptioncomplet_edit', {'id': modaliteinscriptioncomplet.id}) }}"><span style="font-size: 1em; color: Dodgerblue;">
+                                      
+                                     <button class="update btn btn-sm btn-success"><i class="fa fa-edit"></i></button></a> 
+                      
+            
+                  </div>
+                    <td> 
+
+                                      
+                          <form method="post" action="{{ path('app_modaliteinscriptioncomplet_delete', {'id': modaliteinscriptioncomplet.id}) }}" onsubmit="return confirm('Voulez-vous supprimer?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ modaliteinscriptioncomplet.id) }}">
+                                       <button class="delete btn btn-sm btn-danger">
+                                       <i class="fa fa-trash"></i>
+                                    </button>
+                                </form>
+                </td>
+            </tr>
+    
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</div> 
+ 
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+      <script type="text/javascript">
+
+                 $(document).ready(function () {
+ 
+                    $('#myTable').DataTable({
+                      
+                            language: {    url: '{{ asset("DataTables/fr-FR.json") }}', },
+                            destroy: true,
+                            dom: 'B<"clear">lfrtip',
+                            buttons: ['copy','excel', 'pdf','colvis']
+                        });
+                    });
+   
+
+                </script>
+{% endblock %}

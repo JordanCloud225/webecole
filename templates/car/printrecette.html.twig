@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+   <style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+                    text-align: center;
+
+				}
+                th {
+                    text-align: center;
+                }
+                td {
+                    text-align: center;
+                }
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+                .info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 450px;
+					text-align: right;
+					font-size: 18px;
+				}
+				.vide { border: 1px solid #ddd; padding: 8px; height:30px }
+                .tfoot { border: 1px solid #ddd; padding: 8px; text-align: center; }
+			</style>
+</head>
+
+    <table>
+		<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+		</tr>
+	</table>
+		<table width="100%" class="bordered">
+			<thead>
+				<tr>
+
+					<th colspan="36">
+						<h1>{{title}}</h1>
+					</th>
+				</tr>
+				<tr>
+                     <th colspan="12" > Période : du {{ datdeb|date('d/m/Y') }} au {{ datfin|date('d/m/Y') }}</th>
+				</tr>
+			</thead>
+			<tbody>
+                <tr>
+                    <th  class="heading" colspan="1">N° Ordre</th>
+                    <th  class="heading" colspan="3">Code reçu</th>
+                    <th  class="heading" colspan="3">Matricule</th>
+                    <th  class="heading" colspan="8">Nom et Prénoms</th>
+                    <th  class="heading" colspan="3">Montant versé</th>
+                    <th  class="heading" colspan="3">Montant Espèce</th>
+                    <th  class="heading" colspan="3">Montant Chèque</th>
+                    <th  class="heading" colspan="3">Montant Virement</th>
+                    <th  class="heading" colspan="3">Autre Montant</th>
+                    <th  class="heading" colspan="3">Numéro Chèque</th>
+                    <th  class="heading" colspan="3">Banque</th>
+                </tr>
+                {% for opdivercars in opdivercar %}
+                <tr>
+                    <td class="padded" colspan="1">{{ loop.index }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.coderecu }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.matetud }}</td>
+                    <td class="padded" colspan="8">{{ opdivercars.nom }} {{ opdivercars.prenoms }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.montantverse }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.mtespece }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.mtcheque }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.mtvirement }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.mtautres }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.numcheque }}</td>
+                    <td class="padded" colspan="3">{{ opdivercars.banque }}</td>
+                </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center">Aucun enregistrement trouvé pour la période sélectionnée.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+            <tr>
+                <th colspan="15">TOTAL</th>
+                <td colspan="3">{{ Tmontantverse }}</td>
+                <td colspan="3">{{ Tmontantespece }}</td>
+                <td colspan="3">{{ Tmontantcheque }}</td>
+                <td colspan="3">{{ Tmontantvirement }}</td>
+                <td colspan="3">{{ Tautremontant }}</td>
+                <td></td>
+                <td></td>
+            </tr>
+            </tfoot>
+    </table>
+    <table style="width:55%">
+        <thead><th colspan="4" class="tfoot">COMPTABILITE</th></thead>
+        <tbody>
+            <tr>
+                <td rowspan="2" class="tfoot">CAISSIERE</td>
+                <td colspan="2" class="tfoot">CONTROLE</td>
+                <td rowspan="2" class="tfoot">ENREGISTREMENT</td>
+            </tr>
+            <tr>
+                <td>1 CHEF COMPTABLE ADJOINT</td>
+                <td>2 CHEF COMPTABLE</td>
+            </tr>
+            <tr>
+                <td class="vide"></td>
+                <td class="vide"</td>
+                <td class="vide"></td>
+                <td class="vide"></td>
+            </tr>
+        </tbody>
+    </table>
+    <table style="width:18%" >
+        <tr>
+            <th class="tfoot">DAF</th>
+        </tr>
+        <tr>
+            <td style="height:70px" class="vide"></td>
+        </tr>
+    </table>
+    <h5 style="text-align:right">Imprimé le
+			{{ "now"|date("d/m/Y") }}
+			à
+			{{ "now"|date("H:i:s") }}
+		</h5>
+</html>
+

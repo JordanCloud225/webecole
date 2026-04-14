@@ -1,0 +1,174 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+{% block body %}
+<div class="container">
+  <div class="row">
+      {{ form_start(form) }}
+    <fieldset style="border: 1px solid #0d6efd;">
+    <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Fiche de nouvel inscription</legend>    
+    <div class="container-fluid m-2">
+        <div class="row">
+        <h2>Inscription formation</h2>
+        <fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+                <div class="row align-items-start" >
+                    <div class="form-group col">
+                        {{ form_widget(form.neredouble)}}
+                        <label class="text-size">Etudiant extérieur</label>
+                    </div>
+                     <div class="form-group col">
+                        {{ form_widget(form.inscription)}}
+                        <label class="text-size">Inscription car du personnel</label>
+                    </div>
+                     <div class="form-group col">
+                        {{ form_widget(form.redouble)}}
+                        <label class="text-size">Professionel</label>
+                    </div>
+                     <div class="form-group col">
+                        {{ form_widget(form.reinscription)}}
+                        <label class="text-size">Entreprise</label>
+                    </div>
+                </div>
+            <div class="container" style = "width:100%">
+                <div class="row align-items-start" >
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Année académique</label>
+                        {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Matricule</label>
+                        {{ form_widget(form.matetud, {'attr':{'class':'form-control input','placeholder':'Matricule etudiant'}}) }}
+                    </div>
+                    </div>
+                    <div class="row align-items-start" >
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Nom </label>
+                        {{ form_widget(form.nometud, {'attr':{'class':'form-control input','placeholder':'Nom Etudiant'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Libelle </label>
+                        {{ form_widget(form.lbinscrcptre, {'attr':{'class':'form-control input','placeholder':'Libelle'}}) }}
+                    </div>
+                    </div>  
+                    <div class="row align-items-start" >
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Prenom</label>
+                        {{ form_widget(form.prenometud, {'attr':{'class':'form-control input','placeholder':'Prénom etudiant'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Montant</label>
+                        {{ form_widget(form.montant, {'attr':{'class':'form-control input','placeholder':'Prénom etudiant'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Date inscription</label>
+                        {{ form_widget(form.dateinscription, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <H2>Réduction</h2>
+        <fieldset class="fieldsets mb-2" style="border: 1px solid; padding-left: 50px;">           
+            <div class="row align-items-start">
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Pourcentage</label>
+                        {{ form_widget(form.pourcentage, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                     <div class="form-group col-md-4">
+                        <label class="text-size">Type formation</label>
+                        {{ form_widget(form.type, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+            </div>
+            <div class="row align-items-start">
+                    <div class="form-group col-md-4 offset">
+                    <label class="text-size">Montant remis</label>
+                        {{ form_widget(form.mtremise, {'attr':{'class':'form-control input','placeholder':'Montant remis'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Montant </label>
+                        {{ form_widget(form.totmt, {'attr':{'class':'form-control input','placeholder':'Montant'}}) }}
+                    </div>
+            </div>
+            <div class="row align-items-start">
+                    <div class="form-group col-md-4 offset-md">
+                     <label class="text-size">Réduction</label>
+                        {{ form_widget(form.mtreduct, {'attr':{'class':'form-control  input','placeholder':'réducion'}})}}
+                    </div>
+                    <div class="form-group col-md-4 offset-md">
+                     <label class="text-size">Solde</label>
+                        {{ form_widget(form.solde, {'attr':{'class':'form-control  input','placeholder':'solde'}})}}
+                    </div>
+                </div>
+          
+        </fieldset>
+        </div>
+    </div>
+            
+                </fieldset>
+            </div>
+        </div>
+   </div>
+                 <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+</fieldset>
+      {{ form_end(form) }}
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('Dataset.js') }}"></script>
+    <script type="text/javascript">
+        var rows   = []
+        var mtanterieur = 0
+        var nom = ''
+        var prenom = ''
+
+        $(document).ready(function(){
+
+
+            $("#paiement_matricule").on("change",function (event){
+                event.preventDefault()
+                let matricule = $("#paiement_matricule").val();
+                let annee     = $("#paiement_anneescolaire").val();
+                let url =  '{{ path('paiement_student_etudiant') }}'
+
+                paiementData(url,matricule,annee)
+            })
+            $("#paiement_modepaiement").on("click",function (){
+              if($("#paiement_modepaiement_1").is(":checked")){
+                  $("#paiement_numcheque").show()
+                  $("#paiement_cheque").show()
+                  $("#paiement_numcptevirement").hide()
+                  $("#paiement_virement").hide()
+                  $("#paiement_banque").show()
+                  $("#paiement_banques").show()
+              }else if ($("#paiement_modepaiement_2").is(":checked")) {
+                  $("#paiement_numcheque").hide()
+                  $("#paiement_cheque").hide()
+                  $("#paiement_numcptevirement").show()
+                  $("#paiement_virement").show()
+                  $("#paiement_banque").show()
+                  $("#paiement_banques").show()
+
+              }else{
+                  $("#paiement_numcheque").hide()
+                  $("#paiement_cheque").hide()
+                  $("#paiement_numcptevirement").hide()
+                  $("#paiement_virement").hide()
+                  $("#paiement_banque").hide()
+                  $("#paiement_banques").hide()
+              }
+            })
+            // $("#paiement_modepaiement_2").on("click",function () {
+            //     if ($("#paiement_modepaiement_2").is(":checked")) {
+            //         $("#paiement_numcheque").hide()
+            //         $("#paiement_cheque").hide()
+            //         $("#paiement_numcptevirement").show()
+            //         $("#paiement_virement").show()
+            //         $("#paiement_banque").show()
+            //     }
+            //
+            // })
+
+        });
+    </script>
+
+{% endblock %}

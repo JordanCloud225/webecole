@@ -1,0 +1,112 @@
+<!DOCTYPE html>  
+<html lang="fr">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>{{ title }}</title>  
+    <style>  
+        body {  
+            font-family: Arial, sans-serif;  
+            margin: 0;  
+            padding: 10mm; /* Adjust based on your layout needs */  
+        }  
+        h1, h2 {  
+            text-align: center;  
+        }  
+        table {  
+            width: 100%;  
+            border-collapse: collapse;  
+            margin-bottom: 20px;  
+        }  
+        th, td {  
+            border: 1px solid black;  
+            padding: 8px;  
+            text-align: center;  
+        }  
+        th {  
+            background-color: #f2f2f2;  
+        }  
+        .total {  
+            font-weight: bold;  
+        }  
+        .double-border {  
+            border: 2px solid black;  
+        }  
+        .group {  
+            margin: 20px 0;  
+        }  
+        .left {  
+            text-align: left;  
+        }  
+        .right {  
+            text-align: right;  
+        }  
+        @page {   
+            margin: 10mm;   
+            footer: running(footer); /* Utiliser le footer pour la numérotation */   
+        }  
+    </style>  
+</head>  
+<body>  
+
+<h2>ETAT DES RECETTES</h2>  
+<p>Année scolaire : {{ codeanneescolaire }}</p>    
+<p>PÉRIODE DU {{ datedebut|date('d/m/Y') }} AU {{ datefin|date('d/m/Y') }}</p>  
+
+<table>  
+    <thead>  
+    <tr>  
+       
+    </tr>  
+    </thead>  
+    <tbody>  
+    <tr>  
+            <td colspan="1">N°Ordre</td>   
+            <td colspan="1">Code reçu</td>  
+            <td colspan="1">Matricule</td>  
+            <td colspan="1">Nom et Prénom</td>  
+            <td colspan="1">Montant versé</td>  
+            <td colspan="1">Montant espèce</td>  
+            <td colspan="1">Montant chèque</td>  
+            <td colspan="1">Montant virement</td>  
+            <td colspan="1">Autre Montant</td>  
+            <td colspan="1">Impôt</td>  
+            <td colspan="1">Numéro chèque</td>  
+            <td colspan="1">Banque</td>  
+        </tr>   
+        {% for paiement in paiements %}  
+        <tr>   
+            <td colspan="1">{{ loop.index }}</td>   
+            <td colspan="1">{{ paiement.coderecu }}</td>  
+            <td colspan="1">{{ paiement.matetud }}</td>  
+            <td colspan="1">{{ paiement.nom }} {{ paiement.prenom }}</td>  
+            <td colspan="1">{{ paiement.montantverse }}</td>  
+            <td colspan="1">{{ paiement.mtespecech }}</td>  
+            <td colspan="1">{{ paiement.mtchequech }}</td>  
+            <td colspan="1">{{ paiement.mtvirementch }}</td>  
+            <td colspan="1">{{ paiement.mtautresch }}</td>  
+            <td colspan="1">{{ paiement.mtimpot }}</td>  
+            <td colspan="1">{{ paiement.numcptecheque }}</td>  
+            <td colspan="1">{{ paiement.banque }}</td>  
+        </tr>  
+        {% endfor %}  
+        <tr>  
+            <td colspan="4"><h3>TOTAL</h3></td>  
+            <td class="total" colspan="1">{{ totalmontantverser }}</td>  
+            <td class="total" colspan="1">{{ totalmontantespecech }}</td>  
+            <td class="total" colspan="1">{{ totalmontantcheque }}</td>  
+            <td class="total" colspan="1">{{ totalmontantvirement }}</td>  
+            <td class="total" colspan="1">{{ totalmontantautre }}</td>  
+            <td class="total" colspan="1">{{ totalmontantimpot }}</td>  
+            <td class="total" colspan="1"></td>  
+            <td class="total" colspan="1"></td>  
+        </tr>  
+    </tbody>    
+</table>    
+
+<div style="position: fixed; left: 0; bottom: -20px; right: 0; text-align: center;">  
+    <p style="font-size: 10px;">Imprimé le {{ "now"|date('d/m/Y H:i') }} | Page [page] sur [topage]</p>  
+</div>  
+
+</body>  
+</html>

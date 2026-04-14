@@ -1,0 +1,56 @@
+{{ form_start(form) }}
+
+{% for message in app.flashes('message') %}
+<div class="primary">
+    {{ message }}
+</div>
+{% endfor %}
+    
+<div class="row">
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="anneescolaire">Année academique </label>
+              {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input','placeholder':'Année academique'}}) }}
+        
+     </div>
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="nomconduct">Nom </label>
+              {{ form_widget(form.nomconduct, {'attr':{'class':'form-control input','placeholder':'Nom du conducteur'}}) }}
+        
+     </div>
+      <div class="form-group col-sm-4">
+        <label class="text-size" id="prenomconduct">Prénoms</label>
+            {{ form_widget(form.prenomconduct, {'attr':{'class':'form-control input','placeholder':'Prénoms du conducteur'}}) }}
+        </div>
+        
+
+        <div class="form-group col-sm-4">
+            <label class="text-size" id="matconduit">Matricule</label>
+                {{ form_widget(form.matconduit, {'attr':{'class':'form-control input','placeholder':'Matricule du chauffeur'}}) }}
+      
+        </div>
+     
+   
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="telconduct">Téléphone</label>
+            {{ form_widget(form.telconduct, {'attr':{'class':'form-control input','placeholder':'N° Téléphone du chauffeur'}}) }}
+     
+    </div>
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="marquevehic">Marque </label>
+            {{ form_widget(form.marquevehic, {'attr':{'class':'form-control input','placeholder':'Marque du véhicule'}}) }}
+     
+    </div> 
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="immatrivehi">Immatriculation</label>
+            {{ form_widget(form.immatrivehi, {'attr':{'class':'form-control input','placeholder':'Matricule du véhicule'}}) }}
+     
+    </div>
+   <div class="row">
+          <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+           <div class="col-md-2">
+      {{ form_row(form.saveAndAdd, {'label':'Enregistrer ++ ','attr':{'value':'saveAndAdd', 'class':'btn btn-success fa fa-save '}}) }}</div>
+          <div class="col-md-2"><a href="{{ path('app_conducteur_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a> </div>
+
+ </div>
+{{ form_end(form) }}

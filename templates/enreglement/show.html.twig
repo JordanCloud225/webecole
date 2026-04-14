@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Enreglement{% endblock %}
+
+{% block body %}
+    <h1>Enreglement</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ enreglement.id }}</td>
+            </tr>
+            <tr>
+                <th>Libelle</th>
+                <td>{{ enreglement.libelle }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ enreglement.createdAt ? enreglement.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ enreglement.updatedAt ? enreglement.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ enreglement.deletedAt ? enreglement.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ enreglement.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ enreglement.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ enreglement.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_enreglement_index') }}">back to list</a>
+
+    <a href="{{ path('app_enreglement_edit', {'id': enreglement.id}) }}">edit</a>
+
+    {{ include('enreglement/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Etudiant{% endblock %}
+
+{% block body %}
+  <div class="container-fluid">
+    <div class="form-group row">
+        <div class=" offset-5 col-sm-12 col-md-12 offset-5">
+            <span style="background-color:blue;color:white;width:300px;"><h1 class="text-black"><b><u>FICHE D'IDENTIFICATION</u></b></h1></span>
+        </div>
+    </div>
+
+
+    {{ include('etudiant/_form.html.twig') }}
+
+    </div>
+{% endblock %}

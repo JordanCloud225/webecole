@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Form;
+
+use App\Entity\Anneescolaire;
+use App\Entity\Niveau;
+use App\Repository\NiveauRepository;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class ListcontactniveauType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $ids = $options['ids'];
+        $builder
+            ->add('anneescolaire',EntityType::class,[
+                'class' => Anneescolaire::class,
+                'choice_label' => 'libelleannee',
+                'placeholder' => '--choix de l\'année--',
+                'required' => true,
+            ])
+            ->add('niveau',EntityType::class,[
+                'class' => Niveau::class,
+                'choice_label' => 'libelleniveau',
+                'placeholder' => '--choix du niveau--',
+                'required' => true,
+                'query_builder' => function(NiveauRepository $niv) use ($ids)
+                {
+                    return $niv->findbydeletedAt($ids);
+                }
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'anneescolaire' => NULL,
+            'niveau' => NULL,
+            'ids' => '',
+
+            
+        ]);
+    }
+}

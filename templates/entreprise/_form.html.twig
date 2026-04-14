@@ -1,0 +1,75 @@
+{{ form_start(form) }}  
+
+{% for message in app.flashes('message') %}  
+<div class="alert alert-primary">  
+    {{ message }}  
+</div>  
+{% endfor %}  
+
+<div class="form-group col-sm-6">  
+    <label class="text-size" for="{{ form.designation.vars.id }}">Désignation</label>  
+    {{ form_widget(form.designation, {'attr': {'class': 'form-control input', 'placeholder': 'Désignation'}}) }}  
+    <br>  
+</div>  
+
+<div class="form-group col-sm-6">  
+    <label class="text-size" for="{{ form.situationgeo.vars.id }}">Situation Géographique</label>  
+    {{ form_widget(form.situationgeo, {'attr': {'class': 'form-control input', 'placeholder': 'Situation Géographique'}}) }}  
+    <br>  
+</div>  
+
+<div class="form-group col-sm-6">  
+    <label class="text-size" for="{{ form.nomgerant.vars.id }}">Nom Gérante</label>  
+    {{ form_widget(form.nomgerant, {'attr': {'class': 'form-control input', 'placeholder': 'Nom Gérante'}}) }}  
+    <br>  
+</div>  
+
+<div class="form-group col-sm-6">  
+    <label class="text-size" for="{{ form.prenomgerant.vars.id }}">Prénom Gérante</label>  
+    {{ form_widget(form.prenomgerant, {'attr': {'class': 'form-control input', 'placeholder': 'Prénom Gérante'}}) }}  
+    <br>  
+</div>  
+
+<div class="form-group col-sm-6">  
+    <label class="text-size" for="{{ form.telbur.vars.id }}">Téléphone Bureau</label>  
+    {{ form_widget(form.telbur, {'attr': {'class': 'form-control input', 'placeholder': 'Téléphone Bureau'}}) }}  
+    <br>  
+</div>  
+
+<div class="form-group col-sm-6">  
+    <label class="text-size" for="{{ form.celcorrespondant.vars.id }}">Téléphone Correspondant</label>  
+    {{ form_widget(form.celcorrespondant, {'attr': {'class': 'form-control input', 'placeholder': 'Téléphone Correspondant'}}) }}  
+    <br>  
+</div>  
+
+<div class="form-group col-sm-6">  
+    <label class="text-size" for="{{ form.email.vars.id }}">Email</label>  
+    {{ form_widget(form.email, {'attr': {'class': 'form-control input', 'placeholder': 'Email'}}) }}  
+    <br>  
+</div>  
+
+<div class="form-group col-sm-6">  
+    <label class="text-size" for="{{ form.fonctiongerant.vars.id }}">Fonction Gérante</label>  
+    {{ form_widget(form.fonctiongerant, {'attr': {'class': 'form-control input', 'placeholder': 'Fonction Gérante'}}) }}  
+    <br>  
+</div>  
+
+<div class="form-group col-sm-6">  
+    <label class="text-size" for="{{ form.nomentreprise.vars.id }}">Nom Entreprise</label>  
+    {{ form_widget(form.nomentreprise, {'attr': {'class': 'form-control input', 'placeholder': 'Nom Entreprise'}}) }}  
+    <br>  
+</div>  
+
+<div class="row">  
+    <div class="col-md-2">  
+        {{ form_row(form.save, {'label': 'Enregistrer', 'attr': {'class': 'btn bt-md btn-success fa fa-save'}}) }}  
+    </div>  
+    <div class="col-md-2">  
+        {{ form_row(form.saveAndAdd, {'label': 'Enregistrer ++', 'attr': {'class': 'btn btn-success fa fa-save'}}) }}  
+    </div>  
+    <div class="col-md-2">  
+        <a href="{{ path('app_entreprise_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a>  
+    </div>  
+</div>  
+
+{{ form_end(form) }}

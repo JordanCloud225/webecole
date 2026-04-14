@@ -1,0 +1,31 @@
+{# {% extends 'base.html.twig' %}
+
+{% block title %}Edit Modalitecptre{% endblock %}
+
+{% block body %}
+    <h1>Edit Modalitecptre</h1>
+
+    {{ include('modalitecptre/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_modalitecptre_index') }}">back to list</a>
+
+    {{ include('modalitecptre/_delete_form.html.twig') }}
+{% endblock %} #}
+
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Modalitecptre{% endblock %}
+
+{% block body %}
+      <div class="container-fluid">
+        <div class="form-group row">
+            <div class=" offset-5 col-sm-12 col-md-12 offset-5">
+                <span style="background-color:blue;color:white;width:300px;"><h1 class="text-black"><b><u>Modifier Modalitecptre</u></b></h1></span>
+            </div>
+        </div>
+    {{ include('modalitecptre/_form.html.twig', {'button_label': 'Modifier'}) }}
+
+
+    <a class="btn bt-md btn-success" href="{{ path('app_modalitecptre_index') }}">Revenir sur l'index</a>
+{% endblock %}

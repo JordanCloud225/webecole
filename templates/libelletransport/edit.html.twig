@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Libelletransport{% endblock %}
+
+{% block body %}
+   <div class="container">
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <h1 class="text-black">Modification libellé transport</h1>
+        </div>
+    </div>
+
+    {{ include('libelletransport/_form.html.twig', {'button_label': 'Update'}) }}
+
+  </div>
+{% endblock %}

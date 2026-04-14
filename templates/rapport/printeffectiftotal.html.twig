@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Liste Nominative des Etudiants</title>
+		{% block stylesheets %}
+
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.table3 tr th  {
+					border: 1px solid;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.gray {
+					font-size: 20px;
+				}
+				.info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 300px;
+					text-align: right;
+					font-size: 18px;
+				}
+				.table1 {
+					width: 450px;
+					margin: -30px 200px 30px 300px;
+				}
+				.table2 {
+					display: inline-table;
+					width: 200px;
+					margin: -50px 400px 0px 0px;
+				}
+				.table3 {
+					display: inline-table;
+					width: 250px;
+					margin: 0px 0px 0px 100px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+	<body>
+		<table>
+			<tr>
+				<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+				<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+			</tr>
+		</table>
+		<table width="100%" class="bordered">
+            <thead>
+                <tr colspan="3">
+                    <th><h2>{{titles}} </h2></th>
+                </tr>
+                <tr colspan="1">
+                    <th>Année Scolaire : {{ annee }}</th>
+                </tr>
+            </thead>
+			<tbody>
+                <tr>
+                    <td style="border:none;"></td>
+                    <td style="border:none;"></td>
+                    <td class="heading">TOTAL</td>
+                </tr>
+				<tr>
+					<td class="heading ">
+						<strong>NOMBRE DE GARCONS INSCRITS</strong>
+					</td>
+					<td class="heading ">
+						<strong>{{ sexeM }}</strong>
+					</td>
+                    <td rowspan="2" class="heading"> {{ total }} </td>
+					
+				</tr>
+                <tr>
+                    <td class="padded">
+                    <strong>NOMBRE DE FILLE INSCRITS</strong>
+                    </td>
+                    <td class="padded">
+                        {{ sexeF }}
+                    </td>
+                </tr>
+			</tbody>
+		</table>
+		<footer>
+			<h5 style="text-align:right">Imprimé le
+				{{ "now"|date("d/m/Y") }}
+				à
+				{{ "now"|date("H:i:s") }}
+
+			</h5>
+		</footer>
+	</body>
+</html>

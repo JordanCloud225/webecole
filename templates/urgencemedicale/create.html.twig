@@ -1,0 +1,198 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+{% block body %}
+<div class="container">
+  <div class="row">
+      {{ form_start(form) }}
+    <fieldset style="border: 1px solid #0d6efd;">
+    <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Urgence médicale</legend>    
+    <div class="container-fluid m-2">
+        <div class="row">
+        <h2>Etudiant</h2>
+        <fieldset class="fieldsets mb-2" style="border: 1px solid; padding-left: 50px;">
+            <div class="container" style = "width:100%">
+                <div class="row align-items-start" >
+                    <div class="form-group offset- col-md-3">
+                        <label class="text-size">Année scolaire</label>
+                        {{ form_widget(form.annescolaire, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                    <div class="form-group offset-1 col-md-3">
+                        <label class="text-size">Classe</label>
+                        {{ form_widget(form.codclass, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                    <div class="form-group offset-1 col-md-3">
+                        <label class="text-size">Filière</label>
+                        {{ form_widget(form.filiere, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label class="text-size">Matricule</label>
+                        {{ form_widget(form.matetud, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                     <div class="form-group offset-1 col-md-3">
+                        <label class="text-size">Nom </label>
+                        {{ form_widget(form.nometud, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                     <div class="form-group offset-1 col-md-3">
+                        <label class="text-size">Prenom</label>
+                        {{ form_widget(form.prenetud, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                </div>
+            </div>
+            </fieldset>  
+                <h2>Bilan santé</h2>
+            <fieldset class="fieldsets mb-2" style="border: 1px solid; padding-left: 50px;">
+                <div class="row align-items-start" >
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Taille (en cm) </label>
+                        {{ form_widget(form.tailletud, {'attr':{'class':'form-control input'}}) }}
+                    </div>                   
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Poids (en kg)</label>
+                        {{ form_widget(form.poids, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Groupe sanguin</label>
+                        {{ form_widget(form.groupesanguin, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                     <div class="form-group offset-2 col">
+                        {{ form_widget(form.rhesuspositif)}}
+                        <label class="text-size">Rhésus positif</label>
+                    </div>
+                     <div class="form-group col">
+                        {{ form_widget(form.rhesusnegatif)}}
+                        <label class="text-size">Rhésus négatif</label>
+                    </div>
+                </div>
+        </fieldset>
+        <H2>Maladie</h2>
+        <fieldset class="fieldsets mb-2" style="border: 1px solid; padding-left: 50px;">           
+        <div class="row align-items-start pt-4" >
+                    <div class="form-group col">
+                        {{ form_widget(form.asthme)}}
+                        <label class="text-size">Asthme</label>
+                    </div>
+                     <div class="form-group col">
+                        {{ form_widget(form.drepano)}}
+                        <label class="text-size">Drépano</label>
+                    </div>
+                     <div class="form-group col">
+                        {{ form_widget(form.diabete)}}
+                        <label class="text-size">Diabète</label>
+                    </div>
+                     <div class="form-group col">
+                        {{ form_widget(form.hta)}}
+                        <label class="text-size">HTA</label>
+                    </div>
+                     <div class="form-group-inline col">
+                        <label class="text-size">Pathologies</label>
+                        {{ form_widget(form.pathologies)}}
+                    </div>
+                </div>
+        </fieldset>        
+        <H2>Assurance</h2>
+        <fieldset class="fieldsets mb-2" style="border: 1px solid; padding-left: 50px;">           
+            <div class="row align-items-start pt-4">
+                    <div class="form-group col-2">
+                        {{ form_widget(form.assure)}}
+                        <label class="text-size">Assuré</label>
+                    </div>
+                    <div class="form-group col-3">
+                        {{ form_widget(form.nonassure)}}
+                        <label class="text-size">Non-assuré</label>
+                    </div>
+                    <div class="form-group col-2">
+                        {{ form_widget(form.chu)}}
+                        <label class="text-size">CHU</label>
+                    </div>
+                    <div class="form-group col-2">
+                        {{ form_widget(form.clinique)}}
+                        <label class="text-size">Clinique</label>
+                    </div>
+                    <div class="form-group col-2">
+                        {{ form_widget(form.preciser) }}
+                        <label class="text-size">Préciser</label>
+                    </div>
+                    <div class="form-group offset-1 col-md-3">
+                        <label class="text-size">Type assurance</label>
+                        {{ form_widget(form.typeassurance, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                    
+                    <div class="form-group offset-3 col-md-3">
+                        <label class="text-size">observation</label>
+                        {{ form_widget(form.observation, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+            </div>
+         </fieldset> 
+        <H2>Personne à contacter en cas d'urgence</h2>  
+        <fieldset class="fieldsets mb-2" style="border: 1px solid; padding-left: 50px;">                
+            <div class="row align-items-start">
+                    <div class="form-group col-md-4">
+                    <label class="text-size">Nom</label>
+                        {{ form_widget(form.nomurgence, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Prénom </label>
+                        {{ form_widget(form.prenomurgence, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                     <label class="text-size">Contact</label>
+                        {{ form_widget(form.contact, {'attr':{'class':'form-control  input'}})}}
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        </div>
+    </div>
+     <div class="offset-5 col-md-2 pt-3">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{ 'class':'btn bt-md btn-success fa fa-save'}}) }}
+        </div>
+</fieldset>
+      {{ form_end(form) }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script type="text/javascript">
+        function verifyDatacar(url, data) {
+            jQuery.ajax({
+                type: "POST",
+                url: url,
+                cache: false,
+                data: { 'mat': data },
+                success: function (reponse) {
+                    if (reponse.code === 3) {
+                        $("#loader").hide();
+                        alert(reponse.message);
+                    } else if (reponse.code === 2) {
+                        let nom = reponse.nom;
+                        let prenom = reponse.prenom;
+                        $('#urgencemedicale_nometud').val(nom);
+                        $('#urgencemedicale_prenetud').val(prenom);
+                    } else if (reponse.code === 1) {
+                        $("#loader").hide();
+                        alert(reponse.message);
+                    }
+                },
+                error: function (err) {
+                    $("#loader").hide();
+                },
+                beforeSend: function () {
+                    $("#loader").show();
+                },
+                complete: function () {
+                    $("#loader").hide();
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            $("#urgencemedicale_matetud").on("change", function (event) {
+                event.preventDefault();
+                let matricule = $(this).find('option:selected').text();
+                let url = '{{ path('verify_student_etudiants') }}';
+                verifyDatacar(url, matricule);
+            });
+        });
+    </script>
+{% endblock %}

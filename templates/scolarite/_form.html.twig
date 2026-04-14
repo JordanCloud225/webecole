@@ -1,0 +1,118 @@
+{{ form_start(form) }}
+
+{% for message in app.flashes('message') %}
+<div class="primary">
+    {{ message }}
+</div>
+{% endfor %}
+    
+
+
+<div class="row">
+<div class="form-group col-sm-4">
+        <label class="text-size" id="anneescolaire">Année academique</label>
+            {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input','placeholder':'Année académique'}}) }}
+       
+    </div>
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="filiere">Filière</label>
+            {{ form_widget(form.filiere, {'attr':{'class':'form-control input','placeholder':'Filière'}}) }}
+       
+    </div>
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="codeniveau">Code niveau</label>
+        {{ form_widget(form.codeniveau, {'attr':{'class':'form-control input','placeholder':'Code niveau'}}) }}
+
+    </div>
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="fraisinscription1">Frais d'inscription 1</label>
+              {{ form_widget(form.fraisinscription1, {'attr':{'class':'form-control input','placeholder':'Frais inscription 1'}}) }}
+        
+     </div>
+      <div class="form-group col-sm-4">
+        <label class="text-size" id="fraisinscription2">Frais inscription 2 </label>
+            {{ form_widget(form.fraisinscription2, {'attr':{'class':'form-control input','placeholder':'Frais inscription 2'}}) }}
+        </div>
+        
+
+        <div class="form-group col-sm-4">
+            <label class="text-size" id="scolarite1">Scolarité 1</label>
+                {{ form_widget(form.scolarite1, {'attr':{'class':'form-control input','placeholder':'Scolarit& 1'}}) }}
+      
+        </div>
+     
+    
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="scolarite2">Scolarité 2</label>
+            {{ form_widget(form.scolarite2, {'attr':{'class':'form-control input','placeholder':'Scolarité 3'}}) }}
+       
+    </div>
+    
+   <div class="form-group col-sm-4">
+        <label class="text-size" id="scolarite3">Scolarite3</label>
+            {{ form_widget(form.scolarite3, {'attr':{'class':'form-control input','placeholder':'Frais scolaire 3'}}) }}
+       
+    </div>
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="scolarite4">Scolarité 4</label>
+            {{ form_widget(form.scolarite4, {'attr':{'class':'form-control input','placeholder':'Scolarité '}}) }}
+       
+    </div>
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="scolarite5">Scolarité 5</label>
+            {{ form_widget(form.scolarite5, {'attr':{'class':'form-control input','placeholder':'Scolarité 5'}}) }}
+       
+    </div>
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="scolarite6">Scolarité 6</label>
+            {{ form_widget(form.scolarite6, {'attr':{'class':'form-control input','placeholder':'Scolarité 6'}}) }}
+       
+    </div>
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="scolarite7">Scolarité 7</label>
+            {{ form_widget(form.scolarite7, {'attr':{'class':'form-control input','placeholder':'Scolarité 7'}}) }}
+       
+    </div>
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="scolarite8">Scolarité 8</label>
+            {{ form_widget(form.scolarite8, {'attr':{'class':'form-control input','placeholder':'Scolarité 8'}}) }}
+       
+    </div>
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="scolarite">Scolarité </label>
+            {{ form_widget(form.scolarite, {'attr':{'class':'form-control input','placeholder':'Scolarité '}}) }}
+       
+    </div>
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="fraisinscription">Frais d'inscrption</label>
+            {{ form_widget(form.fraisinscription, {'attr':{'class':'form-control input','placeholder':'Frais inscription'}}) }}
+       
+    </div>
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="cycle">Cycle</label>
+            {{ form_widget(form.cycle, {'attr':{'class':'form-control input','placeholder':'Cycle'}}) }}
+       
+    </div>
+
+
+   <div class="form-group col-sm-4">
+        <label class="text-size" id="fraisdivers">Frais divers</label>
+            {{ form_widget(form.fraisdivers, {'attr':{'class':'form-control input','placeholder':'Frais divers'}}) }}
+       
+    </div>
+
+
+
+    
+</div>
+
+   
+      <div class="row"> 
+          <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+           <div class="col-md-2">
+      {{ form_row(form.saveAndAdd, {'label':'Enregistrer ++ ','attr':{'value':'saveAndAdd', 'class':'btn btn-success fa fa-save '}}) }}</div>
+          <div class="col-md-2"><a href="{{ path('app_scolarite_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a> </div>
+
+
+{{ form_end(form) }}

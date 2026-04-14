@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Libelletransport{% endblock %}
+
+{% block body %}
+    <h1>Libelletransport</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ libelletransport.id }}</td>
+            </tr>
+            <tr>
+                <th>Libelle</th>
+                <td>{{ libelletransport.libelle }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ libelletransport.createdAt ? libelletransport.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ libelletransport.updatedAt ? libelletransport.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ libelletransport.deletedAt ? libelletransport.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ libelletransport.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ libelletransport.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ libelletransport.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_libelletransport_index') }}">back to list</a>
+
+    <a href="{{ path('app_libelletransport_edit', {'id': libelletransport.id}) }}">edit</a>
+
+    {{ include('libelletransport/_delete_form.html.twig') }}
+{% endblock %}

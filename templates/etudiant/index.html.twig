@@ -1,0 +1,239 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Etudiant{% endblock %}
+
+{% block body %}
+    {% for label, messages in app.flashes(['success', 'warning']) %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+
+                <div class="text-black">
+                    {{ message }}
+                </div>
+
+            </div>
+
+        {% endfor %}
+    {% endfor %}
+    <div class="modal fade" id="staticBackdrop-delete" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger">
+                    <h1 class="modal-title fs-5 text-white" id="staticBackdropLabel">Suppression</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i> </button>
+                </div>
+                <form method="post" action="{{ path('app_etudiant_delete') }}" id="form-delete">
+                    <div class="modal-body container">
+
+                        <div class="form-group col-md-12 col-sm-12">
+                            <input type="hidden" class="form-control p-3" id="id-delete" name="id-delete" placeholder="id commune">
+                        </div>
+                        <div class="form-group col-md-12 col-sm-12">
+                            <label for="libelle" class="label"><b style="font-size: large;">Voulez-vous supprimer cet enregistrement ?</b></label><br>
+                            <span class="text-black-50 p-6"></span>
+                        </div>
+
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="reset" class="btn btn-sm btn-info" data-bs-dismiss="modal">Non</button>
+                        <button type="submit" class="btn btn-sm btn-danger" data-bs-dismiss="modal">Oui</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <h1>Liste des &eacute;tudiants</h1>
+    <p class="mb-2"><a href="{{ path('app_etudiant_new') }}"><button class="btn btn-info"><i class="fa fa-list"></i> Nouveau</button></a></p>
+
+
+
+    <table id="myTable" class="table table-sm table-bordered table-striped table-hover display" style="width:100%">
+        <thead class="bg-primary text-white text-bold">
+            <tr>
+                <th>Matricule</th>
+                <th>Nom</th>
+                <th>Prénom(s)</th>
+                <th>Date de naissance</th>
+                <th>Lieu de naissance</th>
+                <th>Genre</th>
+                <th>Nom du père</th>
+                <th>Adresse Père</th>
+                <th>Contact Père</th>
+                <th>Nom de la mère</th>
+                <th>Contact mère</th>
+                <th>Profession Père</th>
+                <th>Profession mère</th>
+                <th>Lieu de travail mère</th>
+                <th>Nom correspondant</th>
+                <th>Cel correspondant</th>
+                <th>Bac</th>
+                <th>Contact étudiant</th>
+                <th>Lieu travail père</th>
+                <th>Lieu travail correspondant</th>
+                <th>Matricule nationale</th>
+                <th>Année obtention bac</th>
+                <th>N° table</th>
+                <th>#</th>
+
+
+            </tr>
+        </thead>
+
+    </table>
+
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+
+    <script>
+
+        function deleteRow(value, libelle){
+
+            $('#id-delete').val(value)
+        }
+
+        function updateRow(value){
+
+            var url = window.location.href+ value+"/edit"
+            document.location.href=url
+        }
+        function iniTable(){
+            $('#myTable').DataTable({
+                select: true,
+                ordering: true,
+                paging: true,
+                processing: true,
+                serverSide: true,
+                searching: true,
+                ajax: {
+                    url: '{{ path("etudiant_lister") }}',
+                    type: 'GET',
+
+                },
+                columns: [
+                   { data : 'matetud'},
+                   { data : 'nometud'},
+                   { data : 'prenometud'},
+                   { data : 'datenaiss'},
+                   { data : 'lieunaiss'},
+                   { data : 'genreetud' },
+                   { data : 'mompere' },
+                   { data : 'adressepere' },
+                   { data : 'celpere'},
+                   { data : 'nommere'},
+                   { data : 'celmere'},
+                   { data : 'professionpere'},
+                   { data : 'professionmere'},
+                   { data : 'lieumere'},
+                   { data : 'nomcorrespondant'},
+                   { data : 'celcorrespondant'},
+                   { data : 'bac'},
+                   { data : 'contactetudiant'},
+                   { data : 'lieutravailpere'},
+                   { data : 'lieutravailcorrespondant'},
+                   { data : 'matnat'},
+                   { data : 'anneeobtbac'},
+                   { data : 'numtable'},
+                ],
+                columnDefs: [
+                    {
+                        targets: 10,
+                        visible: false,
+                    },
+                    {
+                        targets: 11,
+                        visible: false,
+                    },
+                    {
+                        targets: 12,
+                        visible: false,
+                    },
+                    {
+                        targets: 13,
+                        visible: false,
+                    },
+                    {
+                        targets: 14,
+                        visible: false,
+                    },
+                    {
+                        targets: 15,
+                        visible: false,
+                    },
+                    {
+                        targets: 16,
+                        visible: false,
+                    },
+                    {
+                        targets: 17,
+                        visible: false,
+                    },
+                    {
+                        targets: 18,
+                        visible: false,
+                    },
+                    {
+                        targets: 19,
+                        visible: false,
+                    },
+                    {
+                        targets: 20,
+                        visible: false,
+                    },
+                    {
+                        targets: 21,
+                        visible: false,
+                    },
+                    {
+                        targets: 22,
+                        visible: false,
+                    },
+                    {
+                        targets: 23,
+                        data: 'id',
+                        render: function (data, type, row, meta) {
+                            return '<button class="update btn btn-sm btn-success" onClick="javascript:updateRow('+ data + ')" title="Modifier"><i class="fa fa-edit"></i></button>\n\
+                <button class="delete btn btn-sm btn-danger" onClick="javascript:deleteRow('+ data + ')" title="Supprimer" data-bs-toggle="modal" data-bs-target="#staticBackdrop-delete"><i class="fa fa-trash"></i></button>';
+                        }
+                    }
+                ],
+                layout: {
+                    topStart: {
+                        pageLength: {
+                            menu: [10, 25, 50, 100]
+                        },
+                        buttons: {
+                            buttons:['copy','excel', 'pdf','colvis']
+                        }
+
+                    }
+                },
+                language: {
+                    url: '{{ asset("DataTables/fr-FR.json") }}',
+                }
+            });
+            // $('#myTable').on( 'draw.dt', function () {
+            //     $('#myTable').ajax.reload();
+            //     console.log('load')
+            // } );
+
+            // const alerts = document.querySelectorAll('[class*="alert-"]')
+            // for (const alert of alerts) {
+            //     setTimeout( function() {
+            //         const bootstrapAlert = bootstrap.Alert.getOrCreateInstance(alert);
+            //         bootstrapAlert.close();
+            //     }, 3000);
+            // }
+
+
+        }
+
+
+        $(document).ready(function(){
+            iniTable()
+
+        });
+    </script>
+{% endblock %}

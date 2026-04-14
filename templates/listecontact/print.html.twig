@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Liste de classe reprise</title>
+		{% block stylesheets %}
+
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+
+				.gray {
+					font-size: 20px;
+				}
+				.info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 300px;
+					text-align: right;
+					font-size: 18px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+	<body>
+	<table>
+		<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+		</tr>
+	</table>
+	<table width="100%" class="bordered">
+
+			<thead>
+				<tr>
+					<th colspan="9">
+						<h1>
+							{{  titles  }}</h1>
+					</th>
+				</tr>
+				<tr>
+					<th colspan="6">
+						<h3>Filière : {{  filiere  }}</h3>
+					</th>
+                    <th class="align-droite" colspan="2">Niveau :	{{ niveau }}</th>
+              
+				</tr>
+			</thead>
+
+			<tbody>
+				<tr>
+					<td class="heading ">
+						<strong>N°</strong>
+					</td>
+					<td class="heading ">
+						<strong>Matricule</strong>
+					</td>
+					<td class="heading ">
+						<strong>Nom</strong>
+					</td>
+					<td class="heading ">
+						<strong>Prénoms</strong>
+					</td>
+					<td class="heading ">
+						<strong>Filière</strong>
+					</td>
+					<td class="heading ">
+						<strong>Contact</strong>
+					</td>
+					<td class="heading ">
+						<strong>Contact du père</strong>
+					</td>
+					<td class="heading ">
+						<strong>Contact de la mère</strong>
+					</td>
+					<td class="heading ">
+						<strong>Contact Corresp.</strong>
+					</td>
+				</tr>
+				{% for inscriptions in inscription %}
+				<tr>
+					<td class="padded">
+						{{ loop.index }}
+					</td>
+					<td class="padded">
+						{{ inscriptions.matetud }}
+					</td>
+					<td class="padded">
+						{{ inscriptions.nometud  }}
+					</td>
+					<td class="padded">
+						{{ inscriptions.prenometud  }}
+					</td>
+					<td class="padded">
+						{{  inscriptions.filieres ? inscriptions.filieres.libellefiliere }}
+					</td>
+					<td class="padded">
+						{{  inscriptions.etudiants ? inscriptions.etudiants.contactetudiant }}
+					</td>
+					<td class="padded">
+						{{  inscriptions.etudiants ? inscriptions.etudiants.celpere }}
+					</td>
+					<td class="padded">
+						{{  inscriptions.etudiants ? inscriptions.etudiants.celmere }}
+					</td>
+					<td class="padded">
+						{{  inscriptions.etudiants ? inscriptions.etudiants.celcorrespondant }}
+					</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+		<footer>
+			<h5 style="text-align:right">Imprimé le
+				{{ "now"|date("d/m/Y") }}
+				à
+				{{ "now"|date("H:i:s") }}
+
+			</h5>
+		</footer>
+	</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>CONVOCATION</title>
+		{% block stylesheets %}
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: 17px;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+					text-align: center;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+					text-align: center;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+
+				.gray {
+					font-size: 20px;
+				}
+				.info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 275px;
+					text-align: right;
+					font-size: 18px;
+				}  
+			</style>
+		{% endblock %}
+	</head>
+		<table  style="padding-bottom: 10px;">
+        <tr>
+				<td class="align-gauche" style="width: 50%;" colspan="3">MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET LA RECHERCHE SCIENTIFIQUE</td>
+				<td style = "text_align: right;">
+					<span style="text-align:right" colspan="6">REPUBLIQUE DE COTE D'IVOIRE  Union_Discipline_Travail</span>
+				</td>
+			</tr>
+		</table>
+		<table style="padding-bottom: 10px;">
+			<tr>
+				<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+				<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+			</tr>
+		</table>
+		<table width="100%">
+			<thead>
+				<tr>
+					<th colspan="12">
+						<h1>CONVOCATION A L'EXAMEN</h1>
+					</th>
+				</tr>
+				<tr>
+					<th colspan="36">Valable jusqu'au {{ validite|date("d/m/Y") }}</th>
+				</tr>
+			</thead><br>
+			<tbody>
+				<tr>
+					<td colspan="5" >
+						<strong>Année Universitaire : {{ annee }}</strong>
+					</td><br><br>
+					<td rowspan="3" colspan="6" style="text-align:right;">
+						<img width="70px" height="70px" src="#" alt="Photo etudiant">
+						{# en attendant que le boss me montre comment afficher les images sur les prints #}
+					</td>
+				</tr>
+                <tr><td colspan="10" >Examen : {{ examen }}</td></tr><br>
+                <tr><td colspan="10" >Matricule : {{ etudiant.matetud }}</td></tr><br>
+                <tr><td colspan="10" >Nom et Prénom(s) : {{ etudiant.nometud }} {{ etudiant.prenometud }}</td></tr><br>
+                <tr><td colspan="10" >Né(e) le  {{ etudiant.datenaiss|date("d/m/Y") }} à {{ etudiant.lieunaiss }} </td></tr><br>
+                <tr><td colspan="10" >Faculté : {{ faculte }}</td></tr><br>
+                <tr><td colspan="10" >Département : {{ departement }}<</td></tr><br>
+                <tr><td colspan="10" >Classe : {{ classe }}</td></tr><br>
+                <tr><td colspan="12">Est prié de se présenter à la session d'examen sus-mentionnée</td> </tr><br><br><br>
+                <tr>
+                	<td  colspan="4" rowspan="2"><img width="70px" height="70px" src="{{ asset('img/qrcode.png') }}" alt="Qr code"></td><br><br>
+					{# en attendant que le boss me montre comment afficher les images sur les prints #}
+					{# la propriété mt_convo est censé etre afficher sur l'etat mais je ne la vois pas dans le windev, a quoi sert il donc dans la requete? #}
+                    <td style="text-align:right" colspan="12">Fait à Abidjan, le {{ "now"|date("d/m/Y") }}</td>
+                </tr><br> <br>               
+					<td colspan="7" style="text-align:right" ><strong>Commission d'Examen</strong></td>
+				</tr><br><br><br>
+                <tr>NB: <td colspan="12"><strong>Il n'est délivré qu'une seule attestation.</strong> L'intéressé lui même doit établir des copies qu'il fera certifier conforme à l'originale auprès de l'autorité compétente.</td></tr>
+			</tbody>
+</html>

@@ -1,0 +1,13 @@
+//
+//        $nb_param = count ( $listparam ) ;
+//
+//        // on associe les valeurs
+//        for ( $i=0 ; $i<$nb_param ; $i++)  {
+//            $param = explode ( '=' , $listparam[$i] ) ;
+//            $paramname = $param[0];
+//            $paramvalue = $param[1];
+//            $$paramname = $paramvalue;
+//        }
+
+
+

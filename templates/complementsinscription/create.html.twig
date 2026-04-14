@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un nouveau complément d'inscription{% endblock %}
+
+{% block body %}
+    <h1 class="text-primary">Créer un nouveau complément d'inscription</h1>
+
+    <div class="mb-3">
+        <a href="{{ path('app_complementsinscription_index') }}" class="btn btn-secondary">
+            <i class="fa fa-arrow-left"></i> Retour à la liste
+        </a>
+    </div>
+
+    <div class="card shadow-lg">
+        <div class="card-header text-white bg-primary">
+            <h4 class="mb-0">Formulaire de Complément d'Inscription</h4>
+        </div>
+        <div class="card-body bg-light">
+            {{ form_start(form) }}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form_label(form.anneescolaire, 'Année scolaire', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.anneescolaire, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.numrecu, 'Numéro de reçu', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.numrecu, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.matetud, 'Matricule', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.matetud, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.identetud, 'Identifiant étudiant', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.identetud, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.dates, 'Date', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.dates, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.montantverse, 'Montant versé', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.montantverse, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.cheque, 'Chèque', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.cheque, {'attr': {'class': 'form-check-input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.espece, 'Espèce', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.espece, {'attr': {'class': 'form-check-input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.virement, 'Virement', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.virement, {'attr': {'class': 'form-check-input'}}) }}
+                        </div>
+                        
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form_label(form.enreglmt, 'Enregistrement', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.enreglmt, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        
+                        <div class="form-group">
+                            {{ form_label(form.autre, 'Autre', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.autre, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.mtcheque, 'Montant Chèque', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.mtcheque, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.mtespece, 'Montant Espèce', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.mtespece, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.mtvirement, 'Montant Virement', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.mtvirement, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.mtautre, 'Montant Autre', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.mtautre, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.numvirement, 'Numéro Virement', {'label_attr': {'class': 'text-primary'}}) }}
+                            {{ form_widget(form.numvirement, {'attr': {'class': 'form-control input'}}) }}
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <div class="form-group mt-3 text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-save"></i> Enregistrer
+                    </button>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

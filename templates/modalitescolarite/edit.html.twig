@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Modalitescolarite{% endblock %}
+
+{% block body %}
+     <div class="container">
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <h1 class="text-black">Modification modalité scolarité</h1>
+        </div>
+    </div>
+
+    {{ include('modalitescolarite/_form.html.twig', {'button_label': 'Update'}) }}
+
+</div>
+{% endblock %}

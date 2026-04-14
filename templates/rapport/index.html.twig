@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Etat Solde classe!{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row ">
+			<div class="col-md-3">
+				<a href="{{ path('app_rapport_listenominatif') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Liste Nominatif des Etudiants </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_rapport_recensementetud') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Recensement des Etudiants</button></a>
+			</div>
+            <div class="col-md-3">
+				<a href="{{ path('app_rapport_recensementnieau') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Recensement par Niveau</button></a>
+			</div>
+            <div class="col-md-3">
+				<a href="{{ path('app_rapport_effectiftotal') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Effectif Total</button></a>
+			</div>
+            <div class="col-md-3">
+				<a href="{{ path('app_rapport_statiseffectif') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Statistiques des Effectifs</button></a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

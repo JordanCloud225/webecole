@@ -1,0 +1,210 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Recensement des Etudiants</title>
+		{% block stylesheets %}
+
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.table3 tr th  {
+					border: 1px solid;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.gray {
+					font-size: 20px;
+				}
+				.info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 450px;
+					text-align: right;
+					font-size: 18px;
+				}
+				.table1 {
+					width: 450px;
+					margin: -30px 200px 30px 300px;
+				}
+				.table2 {
+					display: inline-table;
+					width: 200px;
+					margin: -50px 400px 0px 0px;
+				}
+				.table3 {
+					display: inline-table;
+					width: 250px;
+					margin: 0px 0px 0px 100px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+	<body>
+		<table>
+			<tr>
+				<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+				<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+			</tr>
+		</table>
+        <div style="width:100%; text-align:center; padding-top: 50px; ">
+		<table class="table1"><tr><span style="background-color:gray; font-size:25px; ">{{ titles }}</span><tr></table>
+        <table class="table2">
+            <tr><th>Année scolaire: </th><th>XXXXXX</th></tr>
+            <tr><th>Niveau: </th><th>XXXXXX</th></tr>
+            <tr><th>Filière: </th><th>XXXXXX</th></tr>
+            <tr><th>Classe: </th><th>XXXXXX</th></tr>
+        </table>
+         <table class="table3">
+            <tr>
+                <th style="border:none;"></th>
+                <th>IV</th>
+                <th>Non IV</th>
+                <th>TOTAL</th>
+            </tr>
+            <tr>
+                <th>Garçon </th>
+                <th></th>
+                <th></th>
+                <th></th>
+            </tr>
+            <tr>
+                <th>Fille</th>
+                <th></th>
+                <th> </th>
+                <th></th>
+            </tr>
+        </table>
+        </div>
+		<table width="100%" class="bordered">
+			<tbody>
+				<tr>
+					<td class="heading ">
+						<strong>N°</strong>
+					</td>
+					<td class="heading ">
+						<strong>Mat.Mesrs</strong>
+					</td>
+					<td class="heading ">
+						<strong>Mat.Nat</strong>
+					</td>
+					<td class="heading ">
+						<strong>Statut</strong>
+					</td>
+					<td class="heading ">
+						<strong>Redoublant</strong>
+					</td>
+                    <td class="heading ">
+						<strong>Nom</strong>
+					</td>
+					<td class="heading ">
+						<strong>Prénoms</strong>
+					</td>
+					<td class="heading ">
+						<strong>Sexe</strong>
+					</td>
+					<td class="heading ">
+						<strong>Date de Naiss</strong>
+					</td>
+					<td class="heading ">
+						<strong>Année Pr. Ins.</strong>
+					</td>
+                    <td class="heading ">
+						<strong>Nationalité</strong>
+					</td>
+                    <td class="heading ">
+						<strong>Filière</strong>
+					</td>
+                    <td class="heading ">
+						<strong>Type</strong>
+					</td>
+                    <td class="heading ">
+						<strong>R. F. A.</strong>
+					</td>
+				</tr>
+				{% for inscriptions in inscription %}
+					<tr>
+						<td class="padded">
+							{{ loop.index }}
+						</td>
+						<td class="padded">
+							{{ inscriptions.etudiants ? inscriptions.etudiants.mesrs  }}
+						</td>
+						<td class="padded">
+							{{ inscriptions.etudiants ? inscriptions.etudiants.matnat  }}
+						</td>
+						<td class="padded">
+							{{ inscriptions.statut  }}
+						</td>
+						<td class="padded">
+							{{ inscriptions.redoublant  }}
+						</td>
+						<td class="padded">
+							{{ inscriptions.etudiants ? inscriptions.etudiants.nometud  }}
+						</td>
+						<td class="padded">
+							{{ inscriptions.etudiants ? inscriptions.etudiants.prenometud  }}
+						</td>
+                        <td class="padded">
+							{{ inscriptions.etudiants ? inscriptions.etudiants.genreetud  }}
+						</td>
+                        <td class="padded">
+							{{ inscriptions.etudiants ? inscriptions.etudiants.datenaiss|date("d/m/Y") }}
+						</td>
+                        <td class="padded">
+							{{ inscriptions.etudiants ? inscriptions.etudiants.anneeobtention  }}
+						</td>
+                          <td class="padded">
+							{{ inscriptions.etudiants ? inscriptions.etudiants.nationalite  }}
+						</td>
+                          <td class="padded">
+							{{ inscriptions.filieres ? inscriptions.filieres.codefiliere  }}
+						</td>
+                          <td class="padded">
+							{{ inscriptions.statut  }}
+						</td>
+                          <td class="padded">
+							{{ inscriptions.statut  }}
+						</td>
+					</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+		<footer>
+			<h5 style="text-align:right">Imprimé le
+				{{ "now"|date("d/m/Y") }}
+				à
+				{{ "now"|date("H:i:s") }}
+
+			</h5>
+		</footer>
+	</body>
+</html>

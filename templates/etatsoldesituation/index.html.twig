@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Etat Solde classe!{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row ">
+			<div class="col-md-3">
+				<a href="{{ path('app_etatsoldesituation_situation') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> SITUATION </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_etatsolde_classe') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Par Classe </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_etatsoldeetudiants') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Des Etudiants </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_etatsolde_formationcontinue') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Solde Formation Continue </button></a>
+			</div>
+		</div>
+		<div class="row pt-4">
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_etatsoldeclasse_departement') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Par Départements </button></a>
+			</div>
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_etatsoldenegatif_index') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Solde négatif </button></a>
+			</div>
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_etatsoldeclasse_parcoursperiodique') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Parcours périodique </button></a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

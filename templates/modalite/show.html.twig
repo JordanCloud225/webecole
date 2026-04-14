@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modalite{% endblock %}
+
+{% block body %}
+    <h1>Modalite</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ modalite.id }}</td>
+            </tr>
+            <tr>
+                <th>Codemodalite</th>
+                <td>{{ modalite.codemodalite }}</td>
+            </tr>
+            <tr>
+                <th>Periodedebut</th>
+                <td>{{ modalite.periodedebut ? modalite.periodedebut|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Periodefin</th>
+                <td>{{ modalite.periodefin ? modalite.periodefin|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ modalite.createdAt ? modalite.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ modalite.updatedAt ? modalite.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ modalite.deletedAt ? modalite.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ modalite.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ modalite.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ modalite.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_modalite_index') }}">back to list</a>
+
+    <a href="{{ path('app_modalite_edit', {'id': modalite.id}) }}">edit</a>
+
+    {{ include('modalite/_delete_form.html.twig') }}
+{% endblock %}

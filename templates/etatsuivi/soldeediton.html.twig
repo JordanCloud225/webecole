@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Solde Edition{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row">
+      {{ form_start(form, {'attr': {'target': '_blank'}}) }}
+        <div class="form-group">  
+            {{ form_label(form.anneescolaire, 'Année Scolaire') }}  
+            {{ form_widget(form.anneescolaire, {'attr': {'class': 'form-control input', 'id': 'anneescolaire'}}) }}  
+        </div>  
+
+        <div class="form-group">  
+            {{ form_label(form.matetud, 'Matricule Étudiant') }}  
+            {{ form_widget(form.matetud, {'attr': {'class': 'form-control input', 'id': 'matricule'}}) }}  
+        </div>  
+
+        <div class="form-group">  
+            {{ form_label(form.identite, 'Identité') }}  
+            {{ form_widget(form.identite, {'attr': {'class': 'form-control input', 'id': 'identite', 'readonly': true}}) }}  
+        </div> 
+                    <button type="submit" class="offset-4 col-md-3 btn bt-md bg-info bg-gradient fa fa-print" name="action" value="individuel">Ok...</button>
+                </div>
+            </fieldset>
+            </div>
+        </div>
+        </fieldset>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        $(document).ready(function () {
+            $("#etatsuivi_matetud").on("change", function () {
+                let matricule = $(this).find('option:selected').text();
+                let url = '{{ path('verify_student_etudiants') }}';
+                verifyDatacons(url, matricule);
+            });
+            function verifyDatacons(url, data) {
+                jQuery.ajax({
+                    type: "POST",
+                    url: url,
+                    cache: false,
+                    data: { 'mat': data },
+                    success: function (reponse) {
+                        if (reponse.code === 3) {
+                            $("#loader").hide();
+                            alert(reponse.message);
+                        } else if (reponse.code === 2) {
+                            let nom = reponse.nom;
+                            let prenom = reponse.prenom;
+                            $('#etatsuivi_identite').val(nom + ' ' + prenom);
+                        } else if (reponse.code === 1) {
+                            $("#loader").hide();
+                            alert(reponse.message);
+                        }
+                    },
+                    error: function (err) {
+                        $("#loader").hide();
+                        alert("Une erreur s'est produite lors de la requête.");
+                    },
+                    beforeSend: function () {
+                        $("#loader").show();
+                    },
+                    complete: function () {
+                        $("#loader").hide();
+                    }
+                });
+            }
+        }); 
+    </script>        
+{% endblock %}

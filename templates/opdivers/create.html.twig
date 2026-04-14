@@ -1,0 +1,123 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+{% block body %}
+<div class="container">
+  <div class="row">
+      {{ form_start(form) }}
+    <fieldset style="border: 1px solid #0d6efd;">
+    <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Fiche nouveau paiements</legend>    
+    <div class="container-fluid m-2">
+        <div class="row">
+        <h2>paiements</h2>
+        <fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+            <div class="container" style = "width:100%">
+                <div class="row align-items-start" >
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Année académique</label>
+                        {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Nom_Prénoms(s)</label>
+                        {{ form_widget(form.nom, {'attr':{'class':'form-control input','placeholder':'Matricule etudiant'}}) }}
+                    </div>
+                </div>
+                <div class="row align-items-start" >
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Nom et prénom </label>
+                        {{ form_widget(form.prenom, {'attr':{'class':'form-control input','placeholder':'Nom Etudiant'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">mATRICULE </label>
+                        {{ form_widget(form.matetud, {'attr':{'class':'form-control input','placeholder':'Libelle'}}) }}
+                    </div>
+                </div>  
+                <div class="row align-items-start" >
+                    <div class="form-group col-md-4"></div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">Montant</label>
+                        {{ form_widget(form.mtmontant, {'attr':{'class':'form-control input','placeholder':'Prénom etudiant'}}) }}
+                    </div>
+                </div>
+                <div class="row align-items-start" >
+                    <div class="form-group col-md-4">
+                       <label class="text-size">Date</label>
+                        {{ form_widget(form.dates, {'attr':{'class':'form-control input','placeholder':'Prénom etudiant'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">solde</label>
+                        {{ form_widget(form.fraiscolarite, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="row align-items-start" >
+                    <div class="form-group col-md-4">
+                       <label class="text-size">Date</label>
+                        {{ form_widget(form.montantverse, {'attr':{'class':'form-control input','placeholder':'Prénom etudiant'}}) }}
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-size">solde</label>
+                        {{ form_widget(form.opimpaye, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                </div>
+               
+            </div>
+        </fieldset>
+        <H2>Mode de paiement</h2>
+        <fieldset class="fieldsets mb-2" style="border: 1px solid; padding-left: 50px;">           
+             <div class="row align-items-start" >
+                    <div class="form-group col">
+                        {{ form_widget(form.espece)}}
+                        <label class="text-size">Espèce</label>
+                    </div>
+                    <div class="form-group col">
+                        {{ form_widget(form.cheque)}}
+                        <label class="text-size">Chèque</label>
+                    </div>
+                    <div class="form-group col">
+                        {{ form_widget(form.virement)}}
+                        <label class="text-size">Virement</label>
+                    </div>
+                    <div class="form-group col">
+                        {{ form_widget(form.autre)}}
+                        <label class="text-size">autres</label>
+                    </div>
+                    <div class="form-group col">
+                        {{ form_widget(form.numcheque)}}
+                        <label class="text-size">N°Cheque</label>
+                    </div>
+                    <div class="form-group col">
+                        {{ form_widget(form.banque)}}
+                        <label class="text-size">Banque</label>
+                    </div>
+                    <div class="form-group col">
+                        {{ form_widget(form.numvirement)}}
+                        <label class="text-size">N°Virement</label>
+                    </div>
+            </div>
+            <div class="row align-items-start" >
+                    <div class="form-group col">
+                        {{ form_widget(form.enresuppr)}}
+                        <label class="text-size">PCHMES</label>
+                    </div>
+                    <div class="form-group col">
+                        {{ form_widget(form.reajust)}}
+                        <label class="text-size">PCHMD</label>
+                    </div>
+                    <div class="form-group col">
+                        {{ form_widget(form.verification)}}
+                        <label class="text-size">PCHCP</label>
+                    </div>
+            </div>
+        </fieldset>
+        </div>
+    </div>
+            
+    </fieldset>
+            </div>
+        </div>
+   </div>
+                 <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+</fieldset>
+      {{ form_end(form) }}
+{% endblock %}

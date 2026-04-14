@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Etat Solde classe!{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row ">
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_car_recette') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> RECETTE </button></a>
+			</div>
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_car_recettemois') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> RECETTE MOIS </button></a>
+			</div>
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_car_recette_journalcar') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> JOURNAL LIGNE CAR </button></a>
+			</div>
+		</div>
+			<div class="row pt-4">
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_car_listeabonne') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> LISTE ABONNEE CAR</button></a>
+			</div>
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_car_suivicar') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> SUIVI </button></a>
+			</div>
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_car_nombreetud') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> NOMBRE D'ETUDIANT PAR LIGNE </button></a>
+			</div>
+		</div>
+		<div class="row pt-4">
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_car_lignecar') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> ETAT LIGNE CAR </button></a>
+			</div>
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_car_parcar') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> ETAT CAR </button></a>
+			</div>
+			<div class="col-md-3 offset-1">
+				<a href="{{ path('app_car_carannee') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> ETAT CAR ANNEE</button></a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

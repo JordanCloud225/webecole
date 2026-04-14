@@ -1,0 +1,346 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paiement{% endblock %}
+
+{% block body %}
+    <h1>Paiement</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ paiement.id }}</td>
+            </tr>
+            <tr>
+                <th>Codeanneescolaire</th>
+                <td>{{ paiement.codeanneescolaire }}</td>
+            </tr>
+            <tr>
+                <th>Matetud</th>
+                <td>{{ paiement.matetud }}</td>
+            </tr>
+            <tr>
+                <th>Ordmois</th>
+                <td>{{ paiement.ordmois }}</td>
+            </tr>
+            <tr>
+                <th>Codtranchmois</th>
+                <td>{{ paiement.codtranchmois }}</td>
+            </tr>
+            <tr>
+                <th>Montantverse</th>
+                <td>{{ paiement.montantverse }}</td>
+            </tr>
+            <tr>
+                <th>Coderecu</th>
+                <td>{{ paiement.coderecu }}</td>
+            </tr>
+            <tr>
+                <th>Datepaiement</th>
+                <td>{{ paiement.datepaiement ? paiement.datepaiement|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Codclass</th>
+                <td>{{ paiement.codclass }}</td>
+            </tr>
+            <tr>
+                <th>Numrecu</th>
+                <td>{{ paiement.numrecu }}</td>
+            </tr>
+            <tr>
+                <th>Identetud</th>
+                <td>{{ paiement.identetud }}</td>
+            </tr>
+            <tr>
+                <th>Cheque</th>
+                <td>{{ paiement.cheque ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Espece</th>
+                <td>{{ paiement.espece ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Enreglemt</th>
+                <td>{{ paiement.enreglemt }}</td>
+            </tr>
+            <tr>
+                <th>Numcheque</th>
+                <td>{{ paiement.numcheque }}</td>
+            </tr>
+            <tr>
+                <th>Banque</th>
+                <td>{{ paiement.banque }}</td>
+            </tr>
+            <tr>
+                <th>Virement</th>
+                <td>{{ paiement.virement ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Autres</th>
+                <td>{{ paiement.autres ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Mtcheque</th>
+                <td>{{ paiement.mtcheque }}</td>
+            </tr>
+            <tr>
+                <th>Mtespece</th>
+                <td>{{ paiement.mtespece }}</td>
+            </tr>
+            <tr>
+                <th>Mtvirement</th>
+                <td>{{ paiement.mtvirement }}</td>
+            </tr>
+            <tr>
+                <th>Mtautres</th>
+                <td>{{ paiement.mtautres }}</td>
+            </tr>
+            <tr>
+                <th>Operateur</th>
+                <td>{{ paiement.operateur }}</td>
+            </tr>
+            <tr>
+                <th>Entreesuppr</th>
+                <td>{{ paiement.entreesuppr ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Reajust</th>
+                <td>{{ paiement.reajust ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Fraisinscriptionp</th>
+                <td>{{ paiement.fraisinscriptionp }}</td>
+            </tr>
+            <tr>
+                <th>Fraisannexep</th>
+                <td>{{ paiement.fraisannexep }}</td>
+            </tr>
+            <tr>
+                <th>Fraisscolarite</th>
+                <td>{{ paiement.fraisscolarite }}</td>
+            </tr>
+            <tr>
+                <th>Operateursuppr</th>
+                <td>{{ paiement.operateursuppr }}</td>
+            </tr>
+            <tr>
+                <th>Heures</th>
+                <td>{{ paiement.heures ? paiement.heures|date('H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Datemotif</th>
+                <td>{{ paiement.datemotif ? paiement.datemotif|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Objetsuppr</th>
+                <td>{{ paiement.objetsuppr }}</td>
+            </tr>
+            <tr>
+                <th>Verification</th>
+                <td>{{ paiement.verification ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Mtchequech</th>
+                <td>{{ paiement.mtchequech }}</td>
+            </tr>
+            <tr>
+                <th>Mtespecech</th>
+                <td>{{ paiement.mtespecech }}</td>
+            </tr>
+            <tr>
+                <th>Mtvirementch</th>
+                <td>{{ paiement.mtvirementch }}</td>
+            </tr>
+            <tr>
+                <th>Mtautresch</th>
+                <td>{{ paiement.mtautresch }}</td>
+            </tr>
+            <tr>
+                <th>Numcptecaisse</th>
+                <td>{{ paiement.numcptecaisse }}</td>
+            </tr>
+            <tr>
+                <th>Numcptecheque</th>
+                <td>{{ paiement.numcptecheque }}</td>
+            </tr>
+            <tr>
+                <th>Numcptevirement</th>
+                <td>{{ paiement.numcptevirement }}</td>
+            </tr>
+            <tr>
+                <th>Numcpteautre</th>
+                <td>{{ paiement.numcpteautre }}</td>
+            </tr>
+            <tr>
+                <th>Codeclasscolp</th>
+                <td>{{ paiement.codeclasscolp }}</td>
+            </tr>
+            <tr>
+                <th>Montantinscription</th>
+                <td>{{ paiement.montantinscription }}</td>
+            </tr>
+            <tr>
+                <th>Comptecltp</th>
+                <td>{{ paiement.comptecltp }}</td>
+            </tr>
+            <tr>
+                <th>Montantcaisse</th>
+                <td>{{ paiement.montantcaisse }}</td>
+            </tr>
+            <tr>
+                <th>Codeimpot</th>
+                <td>{{ paiement.codeimpot }}</td>
+            </tr>
+            <tr>
+                <th>Mtimpaye</th>
+                <td>{{ paiement.mtimpaye }}</td>
+            </tr>
+            <tr>
+                <th>Opimpaye</th>
+                <td>{{ paiement.opimpaye }}</td>
+            </tr>
+            <tr>
+                <th>Mtlettre</th>
+                <td>{{ paiement.mtlettre }}</td>
+            </tr>
+            <tr>
+                <th>Mtimpot</th>
+                <td>{{ paiement.mtimpot }}</td>
+            </tr>
+            <tr>
+                <th>Mtimpayech</th>
+                <td>{{ paiement.mtimpayech }}</td>
+            </tr>
+            <tr>
+                <th>Dateimpaye</th>
+                <td>{{ paiement.dateimpaye ? paiement.dateimpaye|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Codeniveau</th>
+                <td>{{ paiement.codeniveau }}</td>
+            </tr>
+            <tr>
+                <th>Codedepartment</th>
+                <td>{{ paiement.codedepartment }}</td>
+            </tr>
+            <tr>
+                <th>Reports</th>
+                <td>{{ paiement.reports }}</td>
+            </tr>
+            <tr>
+                <th>Operateurmodif</th>
+                <td>{{ paiement.operateurmodif }}</td>
+            </tr>
+            <tr>
+                <th>Montantmodif</th>
+                <td>{{ paiement.montantmodif }}</td>
+            </tr>
+            <tr>
+                <th>Datemodif</th>
+                <td>{{ paiement.datemodif ? paiement.datemodif|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Heuremodif</th>
+                <td>{{ paiement.heuremodif ? paiement.heuremodif|date('H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Reportint</th>
+                <td>{{ paiement.reportint ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Nonmodifmt</th>
+                <td>{{ paiement.nonmodifmt ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Pchmes</th>
+                <td>{{ paiement.pchmes ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Pchmd</th>
+                <td>{{ paiement.pchmd ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Pcorgint</th>
+                <td>{{ paiement.pcorgint ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Mtpchmes</th>
+                <td>{{ paiement.mtpchmes }}</td>
+            </tr>
+            <tr>
+                <th>Mtpchmd</th>
+                <td>{{ paiement.mtpchmd }}</td>
+            </tr>
+            <tr>
+                <th>Mtpchcp</th>
+                <td>{{ paiement.mtpchcp }}</td>
+            </tr>
+            <tr>
+                <th>Mtpcorgint</th>
+                <td>{{ paiement.mtpcorgint }}</td>
+            </tr>
+            <tr>
+                <th>Mtpchmesch</th>
+                <td>{{ paiement.mtpchmesch }}</td>
+            </tr>
+            <tr>
+                <th>Mtpchmdch</th>
+                <td>{{ paiement.mtpchmdch }}</td>
+            </tr>
+            <tr>
+                <th>Mtpchcph</th>
+                <td>{{ paiement.mtpchcph }}</td>
+            </tr>
+            <tr>
+                <th>Mtpchorginttch</th>
+                <td>{{ paiement.mtpchorginttch }}</td>
+            </tr>
+            <tr>
+                <th>Numcptepchmes</th>
+                <td>{{ paiement.numcptepchmes }}</td>
+            </tr>
+            <tr>
+                <th>Numcptepchmd</th>
+                <td>{{ paiement.numcptepchmd }}</td>
+            </tr>
+            <tr>
+                <th>Numcptepchcp</th>
+                <td>{{ paiement.numcptepchcp }}</td>
+            </tr>
+            <tr>
+                <th>Numcptepchorgint</th>
+                <td>{{ paiement.numcptepchorgint }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ paiement.createdAt ? paiement.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ paiement.updatedAt ? paiement.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ paiement.deletedAt ? paiement.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ paiement.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ paiement.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ paiement.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_paiement_index') }}">back to list</a>
+
+    <a href="{{ path('app_paiement_edit', {'id': paiement.id}) }}">edit</a>
+
+    {{ include('paiement/_delete_form.html.twig') }}
+{% endblock %}

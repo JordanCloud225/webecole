@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edition Contrat !{% endblock %}
+
+{% block body %}
+
+<div class="example-wrapper">
+            <h1>Edition Contrat !</h1>
+            {{ form_start(form, {'attr': {'target': '_blank'}}) }}
+    
+            <div class="form-group">
+                {{ form_widget(form.anneescolaire, {'attr': {'class': 'form-control input'}}) }}
+            </div>
+
+                <button class="btn bt-md bg-info bg-gradient fa fa-print">Valider</button>
+             {{ form_end(form) }}
+
+</div>
+{% endblock %}

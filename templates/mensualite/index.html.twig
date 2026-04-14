@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Mensualité!{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row ">
+			<div class="col-md-3">
+				<a href="{{ path('app_mensualite_annee') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Par année </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_mensualite_classe') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Par Classe </button></a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}!{% endblock %}
+
+{% block body %}
+<style>
+    .fieldsets {
+        border: 1px solid #0e5a62;
+        padding-left: 50px;
+    }
+    .space {
+        margin: 20px;
+    }
+</style>
+
+<div class="container">
+  <div class="row">
+      {{ form_start(form, {'attr': {'target': '_blank'}}) }}
+      <fieldset style="border: 1px solid #0d6efd;">
+          <legend style="border: 1px solid #771e1a;background-color: #771e1a;color: #FFFFFF;" class="pb-2">Impression de badge</legend>
+          <div class="container-fluid m-2">
+              <div class="row">
+                  <div class="col-sm-6 col-md-3 space">
+                      <label class="text-size">Année académique</label>
+                      {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}}) }}
+                    </div>
+                  <div class="col-sm-6 col-md-3 space">
+                      <label class="text-size">Matricule</label>
+                      {{ form_widget(form.matricule, {'attr':{'class':'form-control input'}}) }}
+                  </div>
+
+                  <div class="col-md-3 offset-3" style="border: 1px solid; height:225px; width:200px; position:absolute; margin: 0 0 0 800px;">
+                               {# <span class="image-photo" id="image-photo">Image</span> #}
+                               <input type="file" class="form-control" id="photo" name="photo">
+                          </div>
+
+              </div>
+              <div class="row">
+
+                                 <div class="col-sm-6 col-md-3 space">
+                      <label class="text-size">Lieu de naissance</label>
+                      {{ form_widget(form.Lieunaissance, {'attr':{'class':'form-control input'}}) }}
+
+                  </div>
+
+
+                  <div class="col-sm-6 col-md-4 space">
+                      <label class="text-size">Nom et prénom(s)</label>
+                      {{ form_widget(form.nom, {'attr':{'class':'form-control input'}}) }}
+
+                  </div>
+              </div>
+              <div class="row mt-2">
+                  <div class="col-md-2 space">
+                      <button class="btn btn-success" id="btn-recherche"><i class="fa fa-search"></i>Rechercher</button>
+                  </div>
+              </div>
+          </div>
+      </fieldset>
+      {{ form_end(form) }}
+  </div>
+</div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        function getEtudiant(matricule, url){
+            jQuery.ajax({
+                type: "POST",
+                url: url,
+                data: {'matricule': matricule},
+                success: function (reponse) {
+                    if (reponse.code === 1) {
+                        $('#badge_nom').val(reponse.rows.nometud+" "+reponse.rows.prenometud);
+                        $('#badge_Lieunaissance').val(reponse.rows.lieunaiss);
+
+                        if(!reponse.rows.photoetud.isNull() && reponse.rows.photoetud !== ""){
+                            var imagesrecto = reponse.rows.photoetud
+                            var imagejavascript1 = document.createElement("img");
+                            var urlimage = window.location.origin;
+
+                            imagejavascript1.src      = urlimage+"/uploads/brochures/"+imagesrecto;
+                            imagejavascript1.width    = "250";
+                            imagejavascript1.height   = "300";
+
+                            document.getElementById('image-recto').appendChild(imagejavascript1)
+                        }
+
+
+                    }else{
+                      alert("Erreur, Veuillez rééssayer plus tard !")
+
+                    }
+
+                },
+                error: function (err) {
+                    alert("Erreur, Veuillez rééssayer plus tard !")
+                    //alert_error(err)
+                    // $formObject.removeAttr("disabled");
+                    // $ajoutLoader.hide();
+                }
+
+            });
+        }
+            function verifyDatannee_matetud(url, idannee) {
+            jQuery.ajax({
+                type:"POST",
+                url:url,
+                cache:false,
+                data: {'ans': idannee},
+                success: function(reponse) {
+                    if(reponse.code === 1) {
+                        $("#loader").hide();
+                        alert(reponse.message);
+                    } else if (reponse.code === 2){
+                        let matetud = reponse.matetud;
+						$('#badge_matricule').empty();
+						$('#badge_matricule').append('<option >--Selectionnez le matricule--</option>');
+                        matetud.forEach(function (matetud) {
+                            $('#badge_matricule').append('<option value="' + matetud + '">' + matetud + '</option>');
+                        });
+                        $("#loader").hide();    
+                    }
+                },
+                error: function (err) {
+                    $("#loader").hide();
+                    alert("Une erreur s'est produite lors de la requête.");
+                    callback();  // Toujours appeler le callback, même en cas d'erreur
+                },
+                beforeSend: function () {
+                    $("#loader").show();
+                },
+                complete: function () {
+                    $("#loader").hide();
+                }
+            });
+        }
+        $(function(){
+            $("#badge_matricule").change(function (event) {
+                event.preventDefault()
+                let matricule = $("#badge_matricule").val();
+                let url = '{{ path('bilan_badge_etudiant') }}'
+                getEtudiant(matricule,url);
+            });
+            $('#badge_anneescolaire').on('change', function () {
+			event.preventDefault();
+                let idannee = $(this).find('option:selected').val();
+                let url = '{{ path('app_filtre_annee_matetud') }}';
+                verifyDatannee_matetud(url, idannee);
+		})
+        })
+        
+    </script>
+{% endblock %}

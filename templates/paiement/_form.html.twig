@@ -1,0 +1,160 @@
+{{ form_start(form) }}
+     {% for message in app.flashes('message') %}
+         <div class="primary">
+             {{ message }}
+         </div>
+     {% endfor %}
+<style>
+    .fieldsets{
+        border: 1px solid #0e5a62;
+        padding-left: 50px;
+    }
+</style>
+<fieldset style="border: 1px solid #0d6efd;">
+    <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Fiche de paie</legend>
+    <div class="container-fluid m-2">
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size">Année académique</label>
+                {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size">Matricule</label>
+                {{ form_widget(form.matricule, {'attr':{'class':'form-control input','placeholder':'Matricule etudiant'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-6">
+                <label class="text-size">Nom et prénom(s)</label>
+                {{ form_widget(form.identetud, {'attr':{'class':'form-control input','placeholder':'Nom Etudiant'}}) }}
+
+            </div>
+
+
+        </div>
+        <div class="row">
+
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="date">Date</label>
+                {{ form_widget(form.datepaiement, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="filiere">Versement</label>
+                {{ form_widget(form.montantverse, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-md-3 col-sm-12">
+                <label class="text-size">En reglement</label>
+                {{ form_widget(form.enreglemt, {'attr':{'class':'form-control input'}}) }}
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="classe">Montant</label>
+                {{ form_widget(form.montant, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size">Solde</label>
+                {{ form_widget(form.solde, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="classe">Total Payé</label>
+                {{ form_widget(form.totalpaye, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+
+            <div class="form-group col-sm-12 col-md-6">
+                <label class="text-size">Classe</label>
+                {{ form_widget(form.codclass, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="container-fluid m-2">
+
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <fieldset class="fieldsets mb-2">
+                    <legend>Mode paiement</legend>
+                    <div class="row"  style="font-weight: bold;color: #771e1a;font-size: 18px;">
+                        <div class="col-sm-12 col-md-12">
+                            <div CLASS="form-check">
+                                {{ form_widget(form.modepaiement) }}
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-sm-6 col-md-3">
+                            <label class="text-size" id="paiement_cheque">N° Chèque</label>
+                            {{ form_widget(form.numcheque, {'attr':{'class':'form-control input'}}) }}
+
+                        </div>
+                        <div class="form-group col-sm-6 col-md-3">
+                            <label class="text-size" id="paiement_banques">Banque</label>
+                            {{ form_widget(form.banque, {'attr':{'class':'form-control input'}}) }}
+
+                        </div>
+                        <div class="form-group col-sm-6 col-md-3">
+                            <label class="text-size" id="paiement_virement">N°Virement</label>
+                            {{ form_widget(form.numcptevirement, {'attr':{'class':'form-control input'}}) }}
+
+                        </div>
+                    </div>
+
+                </fieldset>
+
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <fieldset class="fieldsets mb-2">
+                    <legend>Situation</legend>
+{#                    <div class="row">#}
+
+{#                        <div class="col-md-3 col-sm-12">#}
+{#                            <label class="text-size">Réajustement</label>#}
+{#                            {{ form_widget(form.reajust) }}#}
+{#                        </div>#}
+{#                        <div class="col-md-3 col-sm-12">#}
+{#                            <label class="text-size">Code impot</label>#}
+{#                            {{ form_widget(form.codeimpot, {'attr':{'class':'form-control input'}}) }}#}
+{#                        </div>#}
+{#                    </div>#}
+                    <div class="row mb-2">
+                        <div class="col-md-3 col-sm-12">
+                            <label class="text-size">Total Scolarité</label>
+                            {{ form_widget(form.totalscolarite, {'attr':{'class':'form-control input text-success'}}) }}
+                        </div>
+                        <div class="col-md-3 col-sm-12">
+                            <label class="text-size">Montant Total Payé</label>
+                            {{ form_widget(form.totalpayemt, {'attr':{'class':'form-control input text-success'}}) }}
+                        </div>
+                        <div class="col-md-3 col-sm-12">
+                            <label class="text-size">Reste à payer</label>
+                            {{ form_widget(form.restepaye, {'attr':{'class':'form-control input text-success'}}) }}
+                        </div>
+                    </div>
+
+
+                </fieldset>
+            </div>
+
+        </div>
+   </div>
+</fieldset>
+
+<div class="row pt-2 m-2">
+    <div class="col-md-2">
+        {{ form_widget(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+
+    <div class="col-md-2"><a href="{{ path('app_paiement_index') }}" class="btn btn-primary"><i class=" fa fa-list"></i> Afficher la liste</a> </div>
+</div>
+{{ form_end(form) }}
+

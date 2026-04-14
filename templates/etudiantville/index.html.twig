@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Etudiant Ville{% endblock %}
+
+{% block body %}
+    <div class="example-wrapper">
+        <h1>Etudiant Ville</h1>
+        {{ form_start(form, {'attr': {'target': '_blank'}}) }}
+        <div class="form-group">
+            {{ form_label(form.anneescolaire, 'Année Scolaire') }}
+            {{ form_widget(form.anneescolaire, {'attr': {'class': 'form-control input'}}) }}
+        </div>
+        <button type="submit" class="col-md-3 btn bt-md bg-info bg-gradient fa fa-print" name="action" value="inscription">Inscription</button>
+        <button type="submit" class="offset-1 col-md-3 btn bt-md bg-info bg-gradient fa fa-print" name="action" value="reinscription">Réinscription</button>
+        <button type="submit" class="offset-1 col-md-3 btn bt-md bg-info bg-gradient fa fa-print" name="action" value="tous">Tous</button>
+    </div>
+{{ form_end(form) }}
+{% endblock %}

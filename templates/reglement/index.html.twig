@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reglement index{% endblock %}
+
+{% block body %}
+    <h1>Reglement index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Codereglement</th>
+                <th>CreatedAt</th>
+                <th>UpdatedAt</th>
+                <th>DeletedAt</th>
+                <th>CreatedBy</th>
+                <th>UpdatedBy</th>
+                <th>DeletedBy</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for reglement in reglements %}
+            <tr>
+                <td>{{ reglement.id }}</td>
+                <td>{{ reglement.codereglement }}</td>
+                <td>{{ reglement.createdAt ? reglement.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ reglement.updatedAt ? reglement.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ reglement.deletedAt ? reglement.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ reglement.createdBy }}</td>
+                <td>{{ reglement.updatedBy }}</td>
+                <td>{{ reglement.deletedBy }}</td>
+                <td>
+                    <a href="{{ path('app_reglement_show', {'id': reglement.id}) }}">show</a>
+                    <a href="{{ path('app_reglement_edit', {'id': reglement.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_reglement_new') }}">Create new</a>
+{% endblock %}

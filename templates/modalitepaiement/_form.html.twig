@@ -1,0 +1,71 @@
+{{ form_start(form) }}
+
+
+{% for message in app.flashes('message') %}
+<div class="primary">
+    {{ message }}
+</div>
+{% endfor %}
+ <div class="row">
+      <div class="form-group col-sm-4">
+          <label class="text-size" id="codetab">Etablissement</label>
+              {{ form_widget(form.codetab, {'attr':{'class':'form-control input','placeholder':'Etablissement'}}) }}
+          <br>
+      </div>
+
+      <div class="form-group col-sm-4">
+        <label class="text-size" id="anneescolaire">Année academique</label>
+            {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input','placeholder':'Année scolaire'}}) }}
+        <br>
+    </div>
+       <div class="form-group col-sm-4">
+        <label class="text-size" id="etudiants"> Choix etudiants</label>
+            {{ form_widget(form.etudiants, {'attr':{'class':'form-control input','placeholder':'Etudiants'}}) }}
+        <br>
+    </div>
+    
+    </div> 
+    <div class="row">
+      <div class="form-group col-sm-4">
+          <label class="text-size" id="matetud">Matricule</label>
+              {{ form_widget(form.matetud, {'attr':{'class':'form-control input','placeholder':'AZERTY00123'}}) }}
+          <br>
+      </div>
+
+      <div class="form-group col-sm-4">
+        <label class="text-size" id="codeclass">Code classe</label>
+            {{ form_widget(form.codeclass, {'attr':{'class':'form-control input','placeholder':'Code classe'}}) }}
+        <br>
+    </div>
+       <div class="form-group col-sm-4">
+        <label class="text-size" id="codtranchmois"> Code mois paiement</label>
+            {{ form_widget(form.codtranchmois, {'attr':{'class':'form-control input','placeholder':'Code tranche du mois'}}) }}
+        <br>
+    </div>
+    </div> 
+   <div class="row">
+   
+
+     <div class="form-group col-sm-4">
+        <label class="text-size" id="Ordremois">Ordre de la classe</label>
+            {{ form_widget(form.Ordremois, {'attr':{'class':'form-control input','placeholder':'Code classe'}}) }}
+        <br>
+    </div>
+      <div class="form-group col-sm-4">
+        <label class="text-size" id="montantranch"> Montant tranche paiement</label>
+            {{ form_widget(form.montantranch, {'attr':{'class':'form-control input','placeholder':'Montant '}}) }}
+        <br>
+    </div>
+   
+         
+        <div class="row">
+          <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+           <div class="col-md-2">
+      {{ form_row(form.saveAndAdd, {'label':'Enregistrer ++ ','attr':{'value':'saveAndAdd', 'class':'btn btn-success fa fa-save '}}) }}</div>
+          <div class="col-md-2"><a href="{{ path('app_modalitepaiement_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a> </div>
+
+ </div>
+
+
+{{ form_end(form) }}

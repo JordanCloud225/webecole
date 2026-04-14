@@ -1,0 +1,102 @@
+<!DOCTYPE html>  
+<html lang="fr">  
+<head>  
+    <meta charset="UTF-8">  
+    <title>Liste des Étudiants</title>  
+    <style>  
+        /* Styles pour le PDF */  
+        body {  
+            font-family: Arial, sans-serif;  
+            padding: 20px;  
+        }  
+        h1 {  
+            text-align: center;  
+            margin-bottom: 20px;  
+        }  
+        .header {  
+            text-align: center;  
+            margin-bottom: 30px;  
+            font-weight: bold;  
+        }  
+        table {  
+            width: 70%;  
+            border-collapse: collapse;  
+            margin-top: 20px;  
+        }  
+        th, td {  
+            border: 1px solid black;  
+            padding: 8px;  
+            text-align: left;  
+        }  
+        th {  
+            background-color: #f0f0f0;  
+            font-weight: bold;  
+        }  
+        .footer {  
+            text-align: right;  
+            margin-top: 20px;  
+            font-size: 12px;  
+        }  
+    </style>  
+</head>  
+<body>  
+    <h1>LISTING MINISTERE</h1>  
+    <div class="header">  
+        <p>Classe: {{ codclass.getCodegrclass }}</p>  
+        <p>Année scolaire: {{ anneescolaires.libelleannee }}</p>  
+    </div>  
+
+    <table>  
+        <thead>  
+            <tr>  
+                <th>Mat.MESRS</th>  
+                <th>Mat</th>  
+                <th>Nom de l'étudiant</th>  
+                <th>Genre</th>  
+                <th>Date de naiss</th>  
+                <th>Nationalité</th>  
+                <th>Année Ob bac</th>  
+                <th>BAC</th>  
+                <th>Année 1ère inscr</th>  
+                <th>Cod Niveau</th>  
+                <th>Typ Hand</th>  
+                <th>Cod Filière</th>  
+                <th>Redoublant</th>  
+                <th>Statut</th>  
+                <th>Typ Form</th>  
+                <th>Résultat fin</th>  
+            </tr>  
+        </thead>  
+        <tbody>  
+            {% for inscriptions in  inscription %}  
+                <tr>  
+                    <td>{{ loop.index }}</td>  
+                    <td>{{ inscriptions.matetud }}</td>  
+                    <td>{{ inscriptions.nometud }} {{ inscriptions.prenometud }}</td>  
+                    <td>{{ inscriptions.genreetud }}</td>  
+                    <td>{{ inscriptions.datenaiss|date('d/m/Y') }}</td>  
+                    <td>{{ inscriptions.nationalite }}</td>  
+                    <td>{{ inscriptions.anneeobtbac }}</td>  
+                    <td>{{ inscriptions.bac }}</td>  
+                    <td>{{ inscriptions.anneeobtention }}</td>  
+                    <td>{{ inscriptions.niveaus ? inscriptions.niveaus.libelleniveau }}</td>  
+                    <td>{{ inscriptions.dateinscription|date('d/m/Y') }}</td>  
+                    <td>{{ inscriptions.filiere }}</td>  
+                    <td>{{ inscriptions.redoublant }}</td>  
+                    <td>{{ inscriptions.statut }}</td>  
+                    <td>{{ inscriptions.solde }}</td>  
+                    <td>{{ inscriptions.montant }}</td>  
+                </tr>  
+            {% else %}  
+                <tr>  
+                    <td colspan="16" style="text-align: center;">Aucun étudiant trouvé</td>  
+                </tr>  
+            {% endfor %}  
+        </tbody>  
+    </table>  
+
+    <div class="footer">  
+        <p>Date d'impression: {{ "now"|date("d/m/Y") }}</p>  
+    </div>  
+</body>  
+</html>

@@ -1,0 +1,213 @@
+{{ form_start(form) }}
+  
+    {% for message in app.flashes('message') %}
+    <div class="primary">
+        {{ message }}
+    </div>
+    {% endfor %}
+
+<fieldset style="border: 1px solid #0d6efd;">
+    <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Information &eacute;tudiant</legend>
+    <div class="container-fluid m-2">
+         <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="libelle">Matricule</label>
+                {{ form_widget(form.matetud, {'attr':{'class':'form-control input','placeholder':'Matricule etudiant'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="libelle">Nom</label>
+                {{ form_widget(form.nometud, {'attr':{'class':'form-control input','placeholder':'Nom Etudiant'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="libelle">Pr&eacutenom(s)</label>
+                {{ form_widget(form.prenometud, {'attr':{'class':'form-control input','placeholder':'Pr&eacutenom de l\'Etudiant'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="libelle">Date de naissance</label>
+                {{ form_widget(form.datenaiss, {'attr':{'class':'form-control input','placeholder':'Date de l\'Etudiant'}}) }}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="libelle">Lieu de naissance</label>
+                {{ form_widget(form.lieunaiss, {'attr':{'class':'form-control input','placeholder':'Lieu etudiant'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="libelle">Nationalit&eacute;</label>
+                {{ form_widget(form.nationalite, {'attr':{'class':'form-control input','placeholder':'Nationalit&eacute;'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="cwhatsapp">Contact Whatsapp</label>
+                {{ form_widget(form.contactwhatetud, {'attr':{'class':'form-control input','placeholder':'Contact whatsapp de l\'Etudiant'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="libelle">Email Etudiant IUA</label>
+                {{ form_widget(form.emailiua, {'attr':{'class':'form-control input','placeholder':'Email de l\'Etudiant'}}) }}
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="genre">Genre</label>
+                {{ form_widget(form.genreetud, {'attr':{'class':'form-control input','placeholder':'Genre'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="acte">N° acte de naissance</label>
+                {{ form_widget(form.mumactenaiss, {'attr':{'class':'form-control input','placeholder':'N° acte de naissance'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="seriebac">Série du BAC</label>
+                {{ form_widget(form.bac, {'attr':{'class':'form-control input','placeholder':'SÉRIE DU BAC'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="anneeobtention">Année Obtention Bac</label>
+                {{ form_widget(form.anneeobtbac, {'attr':{'class':'form-control input','placeholder':'Année Obtention Bac'}}) }}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="villebac">Ville Obtention BAC</label>
+                {{ form_widget(form.villebac, {'attr':{'class':'form-control input','placeholder':'Ville obtention BAC'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="acte">Ecole de provenance</label>
+                {{ form_widget(form.ecoleprove, {'attr':{'class':'form-control input','placeholder':'Ecole de provenance'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="matnat">Matricule nationale</label>
+                {{ form_widget(form.matnat, {'attr':{'class':'form-control input','placeholder':'Matricule nationale'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="numtable">N Table BAC</label>
+                {{ form_widget(form.numtable, {'attr':{'class':'form-control input','placeholder':'N° Table Bac'}}) }}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="numtable">Matricule MESRS</label>
+                {{ form_widget(form.mesrs, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="genre">Email Etudiant</label>
+                {{ form_widget(form.mailetud, {'attr':{'class':'form-control input','placeholder':'Email etudiant'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="photo">Photo</label>
+                {{ form_widget(form.photoetud, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="contactetud">Contact etudiant</label>
+                {{ form_widget(form.contactetudiant, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+
+        </div>
+    </div>
+
+</fieldset>
+<fieldset style="border: 1px solid #0d6efd;">
+    <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Information Parents et Correspondants</legend>
+    <div class="container-fluid m-2">
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="pere">Nom du père</label>
+                {{ form_widget(form.mompere, {'attr':{'class':'form-control input','placeholder':'Matricule etudiant'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="profession">Profession</label>
+                {{ form_widget(form.professionpere, {'attr':{'class':'form-control input','placeholder':'Profession du pere'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="lieutravail">Lieu de travail</label>
+                {{ form_widget(form.lieutravailpere, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="contactpere">Contact</label>
+                {{ form_widget(form.celpere, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="pere">Nom de la mère</label>
+                {{ form_widget(form.nommere, {'attr':{'class':'form-control input','placeholder':'Matricule etudiant'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="professionmere">Profession</label>
+                {{ form_widget(form.professionmere, {'attr':{'class':'form-control input','placeholder':'Profession mere'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="lieumere">Lieu de travail</label>
+                {{ form_widget(form.lieumere, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="contactmere">Contact</label>Nom de la mère
+                {{ form_widget(form.celmere, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="nomcorrespondant">Nom correspondant</label>
+                {{ form_widget(form.nomcorrespondant, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="professioncorres">Profession</label>
+                {{ form_widget(form.professioncorrespondant, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="lieucorrespond">Lieu de travail</label>
+                {{ form_widget(form.lieutravailcorrespondant, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="contactcorres">Contact</label>Nom de la mère
+                {{ form_widget(form.celcorrespondant, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-12 col-md-12">
+                <label class="text-size" id="adressepere">Adresse des parents ou du tuteur</label>
+                {{ form_widget(form.adressepere, {'attr':{'class':'form-control input','placeholder':'Adresse parent'}}) }}
+
+            </div>
+
+        </div>
+    </div>
+</fieldset>
+
+      <div class="row pt-2 m-2">
+          <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+    
+          <div class="col-md-2"><a href="{{ path('app_etudiant_index') }}" class="btn btn-primary"><i class=" fa fa-list"></i> Afficher la liste</a> </div>
+      </div>
+{{ form_end(form) }}

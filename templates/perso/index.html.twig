@@ -1,0 +1,204 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Table perso{% endblock %}
+
+{% block body %}
+    <h1>saisie d'un client ou personnel</h1> 
+     <div class="d-flex justify-content-start align-items-center gap-2">
+    <a href="{{ path('app_opdivers') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-right-circle"></i> Opérations Diverses
+    </a>
+    <a href="{{ path('app_complementsinscription_index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-right-circle"></i> Paiements Opdivers Compléments Inscription
+    </a>
+    <a href="{{ path('app_recettesdiverses_compt') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-right-circle"></i> Recettes Diverses
+    </a>
+</div>
+
+
+       <div class="mb-3">
+        <a href="{{ path('app_perso_create') }}" class="btn btn-primary">
+            <i class="fa fa-plus"></i> Ajouter
+        </a>
+        <a href="{{ path('app_perso_print_all') }}" class="btn btn-info">
+            <i class="fa fa-print"></i> Imprimer
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered table-striped table-hover">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>Code Tab</th>
+                    <th>Matricule</th>
+                    <th>Nom</th>
+                    <th>Prenom</th>
+                    <th>Date de Naissance</th>
+                    <th>Lieu de Naissance</th>
+                    <th>Genre</th>
+                    <th>N° acte de Naissance</th>
+                    <th>Nationalité</th>
+                    <th>Nom du père</th>
+                    <th>prenom du père</th>
+                    <th>profession du père</th>
+                    <th>Adresse du père</th>
+                    <th>Domicile du père</th>
+                    <th>tel domicile du père</th>
+                    <th>tel bureau du père</th>
+                    <th>cel du père</th>
+                    <th>Nom de la mère</th>
+                    <th>prenom de la mère</th>
+                    <th>adresse de la mère</th>
+                    <th>domicile de la mère</th>
+                    <th>tel domicile de la mère</th>
+                    <th>tel bureau de la mère</th>
+                    <th>cel de la mère</th>
+                    <th>Nom du correspondant</th>
+                    <th>prenom du correspondant</th>
+                    <th>Adresse du correspondant</th>
+                    <th>Domicile du correspondant</th>
+                    <th>Tel Domicile du correspondant</th>
+                    <th>Tel bureau du correspondant</th>
+                    <th>cel du correspondant</th>
+                    <th>matpc</th>
+                    <th>BAC</th>
+                    <th>Annee</th>
+                    <th>Domicile</th>
+                    <th>Adresse Etudiant</th>
+                    <th>Lieu travail du Père</th>
+                    <th>Lieu travail de la Mère</th>
+                    <th>Lieu travail du correspondant</th>
+                    <th>Tel bureau</th>
+                    <th>Tel Ext</th>
+                    <th>matnat</th>
+                    <th>numero de transfert</th>
+                    <th>numsebo</th>
+                    <th>Ancien Matricule</th>
+                    <th>Inscrire</th>
+                    <th>iddossier</th>
+                    <th>piece1</th>
+                    <th>piece2</th>
+                    <th>piece3</th>
+                    <th>piece4</th>
+                    <th>piece5</th>
+                    <th>Date depot dossier</th>
+                    <th>Année obtention BAC</th>
+                    <th>contactetud</th>
+                    <th>profession de la mère</th>
+                    <th>profession du correspondant</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for perso in persos %}
+                    <tr>
+                        <td>{{ perso.codetab }}</td>
+                        <td>{{ perso.matetud }}</td>
+                        <td>{{ perso.nometud }}</td>
+                        <td>{{ perso.prenetud }}</td>
+                        <td>{{ perso.datnaissetud ? perso.datnaissetud|date("d/m/Y") }}</td>
+                        <td>{{ perso.lnaissetud }}</td>
+                        <td>{{ perso.genretud }}</td>
+                        <td>{{ perso.numactedenaiss }}</td>
+                        <td>{{ perso.nationalite }}</td>
+                        <td>{{ perso.nompere }}</td>
+                        <td>{{ perso.prenompere }}</td>
+                        <td>{{ perso.professionpere }}</td>
+                        <td>{{ perso.adressepere }}</td>
+                        <td>{{ perso.domicilepere }}</td>
+                        <td>{{ perso.teldomicilpere }}</td>
+                        <td>{{ perso.telbureaupere }}</td>
+                        <td>{{ perso.celpere }}</td>
+                        <td>{{ perso.nommere }}</td>
+                        <td>{{ perso.prenommere }}</td>
+                        <td>{{ perso.adressemere }}</td>
+                        <td>{{ perso.domicilemere }}</td>
+                        <td>{{ perso.teldomicilemere }}</td>
+                        <td>{{ perso.telbureaumere }}</td>
+                        <td>{{ perso.celmere }}</td>
+                        <td>{{ perso.nomcorrespondant }}</td>
+                        <td>{{ perso.penomcorrespondant }}</td>
+                        <td>{{ perso.adressecorrespondant }}</td>
+                        <td>{{ perso.domicilecorrespondant }}</td>
+                        <td>{{ perso.teldomicilecorresp }}</td>
+                        <td>{{ perso.telbureaucorresp }}</td>
+                        <td>{{ perso.celcorrespondant }}</td>
+                        <td>{{ perso.matpc }}</td>
+                        <td>{{ perso.bac }}</td>
+                        <td>{{ perso.annee }}</td>
+                        <td>{{ perso.domicile }}</td>
+                        <td>{{ perso.adresseetud }}</td>
+                        <td>{{ perso.lieutravailpere }}</td>
+                        <td>{{ perso.lieutravailmere }}</td>
+                        <td>{{ perso.lieutravailcorresp }}</td>
+                        <td>{{ perso.telbur }}</td>
+                        <td>{{ perso.telext }}</td>
+                        <td>{{ perso.matnat }}</td>
+                        <td>{{ perso.numtransfert }}</td>
+                        <td>{{ perso.numsebo }}</td>
+                        <td>{{ perso.ancienmat }}</td>
+                        <td>{{ perso.inscrire }}</td>
+                        <td>{{ perso.iddossier }}</td>
+                        <td>{{ perso.piece1 }}</td>
+                        <td>{{ perso.piece2 }}</td>
+                        <td>{{ perso.piece3 }}</td>
+                        <td>{{ perso.piece4 }}</td>
+                        <td>{{ perso.piece5 }}</td>
+                        <td>{{ perso.datedepotdoss|date("d/m/Y") }}</td>
+                        <td>{{ perso.anneeobtentionbac }}</td>
+                        <td>{{ perso.contactetud }}</td>
+                        <td>{{ perso.professionmere }}</td>
+                        <td>{{ perso.professioncorresp }}</td>
+                        <td>{{ perso.statut }}</td>
+                        <td>
+                            <a href="{{ path('app_perso_edit', { id: perso.id }) }}" class="btn btn-sm btn-success" title="Modifier">
+                                <i class="fa fa-edit"></i>
+                            </a> 
+                           
+                            </a>
+                            <button class="btn btn-sm btn-danger" onclick="deleteRow({{ perso.id }})" title="Supprimer" data-bs-toggle="modal" data-bs-target="#staticBackdrop-delete">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">Aucune donnée disponible</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal de suppression -->
+    <div class="modal fade" id="staticBackdrop-delete" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger">
+                    <h5 class="modal-title text-white">Suppression</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Voulez-vous vraiment supprimer cet enregistrement ?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete">Supprimer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script type="text/javascript">
+        function deleteRow(id) {
+            document.getElementById('confirm-delete').onclick = function () {
+                window.location.href = `/perso/${id}/delete`; // Redirige vers la route de suppression
+            };
+        }
+    </script>
+{% endblock %}

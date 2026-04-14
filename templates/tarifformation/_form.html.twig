@@ -1,0 +1,54 @@
+{{ form_start(form) }}
+
+{% for message in app.flashes('message') %}
+<div class="primary">
+    {{ message }}
+</div>
+{% endfor %}
+    
+<div class="row">
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="anneescolaire">Année scolaire</label>
+              {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input','placeholder':'Choix annee scolaire'}}) }}
+        
+     </div>
+      <div class="form-group col-sm-4">
+        <label class="text-size" id="tarifeutidantuia">Tarif Etudiant UIA</label>
+            {{ form_widget(form.tarifeutidantuia, {'attr':{'class':'form-control input','placeholder':'Montant pour etudiant UIA'}}) }}
+        </div>
+        
+
+        <div class="form-group col-sm-4">
+            <label class="text-size" id="tarifeutudiantext">Etudiant Externe</label>
+                {{ form_widget(form.tarifeutudiantext, {'attr':{'class':'form-control input','placeholder':'Tarif pour etudiant externe'}}) }}
+      
+        </div>
+     
+    </div>
+    <div class="row">
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="tarifprofessionnel">Tarif professionnel</label>
+            {{ form_widget(form.tarifprofessionnel, {'attr':{'class':'form-control input','placeholder':'Tarif professionnel'}}) }}
+        <br>
+    </div>
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="tarifentreprise">Tarif entreprise</label>
+            {{ form_widget(form.tarifentreprise, {'attr':{'class':'form-control input','placeholder':'Tarif entreprise'}}) }}
+        <br>
+    </div>
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="libelle">Formation</label>
+            {{ form_widget(form.libelle, {'attr':{'class':'form-control input','placeholder':'Libelleé formation'}}) }}
+        <br>
+    </div>
+</div>
+
+      <div class="row"> 
+          <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+           <div class="col-md-2">
+      {{ form_row(form.saveAndAdd, {'label':'Enregistrer ++ ','attr':{'value':'saveAndAdd', 'class':'btn btn-success fa fa-save '}}) }}</div>
+          <div class="col-md-2"><a href="{{ path('app_tarifformation_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a> </div>
+
+
+{{ form_end(form) }}

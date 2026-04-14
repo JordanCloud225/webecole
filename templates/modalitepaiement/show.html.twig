@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modalitepaiement{% endblock %}
+
+{% block body %}
+    <h1>Modalitepaiement</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ modalitepaiement.id }}</td>
+            </tr>
+            <tr>
+                <th>Matetud</th>
+                <td>{{ modalitepaiement.matetud }}</td>
+            </tr>
+            <tr>
+                <th>Codeclass</th>
+                <td>{{ modalitepaiement.codeclass }}</td>
+            </tr>
+            <tr>
+                <th>Codtranchmois</th>
+                <td>{{ modalitepaiement.codtranchmois }}</td>
+            </tr>
+            <tr>
+                <th>Ordremois</th>
+                <td>{{ modalitepaiement.Ordremois }}</td>
+            </tr>
+            <tr>
+                <th>Montantranch</th>
+                <td>{{ modalitepaiement.montantranch }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ modalitepaiement.createdAt ? modalitepaiement.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ modalitepaiement.updatedAt ? modalitepaiement.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ modalitepaiement.deletedAt ? modalitepaiement.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ modalitepaiement.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ modalitepaiement.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ modalitepaiement.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_modalitepaiement_index') }}">back to list</a>
+
+    <a href="{{ path('app_modalitepaiement_edit', {'id': modalitepaiement.id}) }}">edit</a>
+
+    {{ include('modalitepaiement/_delete_form.html.twig') }}
+{% endblock %}

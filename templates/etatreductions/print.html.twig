@@ -1,0 +1,72 @@
+<!DOCTYPE html>  
+<html lang="fr">  
+<head>  
+    <meta charset="UTF-8">  
+    <title>État des Réductions</title>  
+    <style>  
+        body { font-family: Arial, sans-serif; margin: 20px; }  
+        h1, h2, h3 { text-align: center; margin: 0; }  
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }  
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }  
+        th { background-color: #f2f2f2; }  
+        tfoot td { font-weight: bold; }  
+        .header { margin-bottom: 20px; }  
+        .total-row { text-align: right; }  
+        .headl { font-size: 10px; border:none; text-align: left; padding: none; margin-bottom: 40px; }
+        .headr { font-size: 10px; border: none; text-align: right; padding-left: 20px; }
+    </style>  
+</head>  
+<body>  
+    <table>
+        <tr>
+            <td class="headl"><h4>INSTITUT UNIVERSITAIRE D'ABIDJAN</h4> </td>
+            <td class="headr"> <h3>Année Scolaire {{ anneescolaire.libelleannee }}</h3> </td>
+        </tr>
+        <tr>
+        <td colspan="2" class="headl" > &nbsp; &nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; II Plateaux 7e tranche  </td>
+        </tr>
+    </table>
+    <div class="header">  
+        <h2>Institut Universitaire d'Abidjan</h2>  
+        <h3>Année Scolaire {{ anneescolaire.libelleannee }}</h3>  
+    </div>  
+
+    <h3>LISTE DES REDUCTIONS</h3>  
+
+    <table>  
+        <thead>  
+            <tr>  
+                <th>N°</th>  
+                <th>Matricule</th>  
+                <th>Nom</th>  
+                <th>Prénoms</th>  
+                <th>Classe</th>  
+                <th>Réductions</th>  
+            </tr>  
+        </thead>  
+        <tbody>  
+            {% for reduction in reductions %}  
+                <tr>  
+                    <td>{{ loop.index }}</td>  
+                    <td>{{ reduction.matetud }}</td>  
+                    <td>{{ reduction.nometud }}</td>  
+                    <td>{{ reduction.prenometud }}</td>  
+                    <td>{{ reduction.codclass }}</td>  
+                    <td>{{ reduction.mtreduction | number_format(2, '.', ',') }} F cfa</td>  
+                </tr>  
+            {% endfor %}  
+        </tbody>  
+        <tfoot>  
+            <tr class="total-row">  
+                <td colspan="5">Total</td>  
+                <td>{{ totalReductions | number_format(2, '.', ',') }} F cfa</td>  
+            </tr>  
+        </tfoot>  
+    </table>  
+    	<h5 style="text-align:right">Imprimé le
+			{{ "now"|date("d/m/Y") }}
+			à
+			{{ "now"|date("H:i:s") }}
+		</h5>
+</body>  
+</html>

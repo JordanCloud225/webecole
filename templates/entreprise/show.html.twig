@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}  
+
+{% block title %}Détails de l'Entreprise{% endblock %}  
+
+{% block body %}  
+    <h1>Détails de l'Entreprise</h1>  
+
+    <table class="table">  
+        <tbody>  
+            <tr>  
+                <th>ID</th>  
+                <td>{{ entreprise.id }}</td>  
+            </tr>  
+            <tr>  
+                <th>Désignation</th>  
+                <td>{{ entreprise.designation }}</td>  
+            </tr>  
+            <tr>  
+                <th>Situation Géographique</th>  
+                <td>{{ entreprise.situationgeo }}</td>  
+            </tr>  
+            <tr>  
+                <th>Nom Gérante</th>  
+                <td>{{ entreprise.nomgerant }}</td>  
+            </tr>  
+            <tr>  
+                <th>Prénom Gérante</th>  
+                <td>{{ entreprise.prenomgerant }}</td>  
+            </tr>  
+            <tr>  
+                <th>Téléphone Bureau</th>  
+                <td>{{ entreprise.telbur }}</td>  
+            </tr>  
+            <tr>  
+                <th>Téléphone Correspondant</th>  
+                <td>{{ entreprise.celcorrespondant }}</td>  
+            </tr>  
+            <tr>  
+                <th>Email</th>  
+                <td>{{ entreprise.email }}</td>  
+            </tr>  
+            <tr>  
+                <th>Fonction Gérante</th>  
+                <td>{{ entreprise.fonctiongerant }}</td>  
+            </tr>  
+            <tr>  
+                <th>Nom Entreprise</th>  
+                <td>{{ entreprise.nomentreprise }}</td>  
+            </tr>  
+        </tbody>  
+    </table>  
+
+    <a href="{{ path('app_entreprise_index') }}">Retour à la liste</a>  
+
+    <a href="{{ path('app_entreprise_edit', {'id': entreprise.id}) }}">Modifier</a>  
+
+    {{ include('entreprise/_delete_form.html.twig') }}  
+{% endblock %}

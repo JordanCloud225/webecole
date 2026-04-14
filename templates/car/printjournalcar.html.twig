@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style type="text/css">
+        * {
+            font-family: Verdana, Arial, sans-serif;
+        }
+        table {
+            font-size: x-small;
+            border: 1px solid #ddd;
+        }
+        tfoot tr td {
+            font-weight: bold;
+            font-size: x-small;
+            text-align: center;
+            border: 1px solid #ddd;
+
+        }
+        th {
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        td {
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        .bordered {
+            border: 1px solid #ddd;
+
+        }
+        .tablesl {
+            width:50%;
+            float:right;
+        }
+        .tablesr {
+            width:50%;
+            float:right;
+        }
+        .padded {
+            padding: 5px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+            background-color: #fffafa;
+        }
+        .heading {
+            background-color: #f2f2f2;
+            padding: 5px;
+            border: 1px solid #ddd;
+        }
+        .foot {
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .vide { border: 1px solid #ddd; padding: 8px; height:30px }
+        .tfoot { border: 1px solid #ddd; padding: 8px; text-align: center; }
+    </style>
+</head>
+
+<table >
+        <tr>
+            <td class="align-gauche" style="width: 75px;"><img width="70px" height="70px" src="{{ base_url }}" alt="Mon logo"></td>
+            <td>
+                <span style="vertical-align: center;height: 70px;" class="align-gauche">{{ siteiua.designation }}</span>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" class="align-gauche">{{ siteiua.telsite }}</td>
+            <td class="align-gauche">{{ siteiua.adresse }}</td>
+        </tr>
+</table>
+<table >
+    <tr>
+    </tr>
+<table>
+
+    <table style="width:100%" >
+        <thead>
+        <tr >
+            <th>JOURNAL DE BORD DU CAR DU MOIS DE *mois*</td>
+        </tr>
+        <tr>
+            <th colspan="3">IDENTIFICATION</th>
+            <th colspan="3">PERIODE DU : *datdeb* AU *datfin*</th>
+        </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td >VEHICULE</td>
+                <td >MARQUE<br>IMMATRICULATION</td>
+                <td ></td>
+                <td >*nomtud*</td>
+                <td >*prenometud*</td>
+                <td > *matetud*</td>
+            </tr>
+            <tr>
+                <td >CONDUCTEUR</td>
+                <td >NOM ET PRENOM <br> TELEPHONE</td>
+                <td ></td>
+                <td >*lIGNE CAR*</td>
+                <td ></td>
+                <td ></td>
+            </tr>
+        </tbody>
+    </table>
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th rowspan="2">Nom et Prénoms</th>
+                <th colspan="2">Contact</th>
+                <th>Lieu de </th>
+                <th colspan="2">Lundi</th>
+                <th colspan="2">Mardi</th>
+                <th colspan="2">Mercredi</th>
+                <th colspan="2">Jeudi</th>
+                <th colspan="2">Vendredi</th>
+            </tr>
+            <tr>
+                <th></th>
+                <th></th>
+                <th>Etudiant</th>
+                <th>Parent</th>
+                <th>RAM/DESCENTE</th>
+                <th>M</th>
+                <th>S</th>
+                <th>M</th>
+                <th>S</th>
+                <th>M</th>
+                <th>S</th>
+                <th>M</th>
+                <th>S</th>
+                <th>M</th>
+                <th>S</th>                
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+</html>

@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Libelleformation{% endblock %}
+
+{% block body %}
+    <div class="container">
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <h1 class="text-black">Enregistrement libellé formation</h1>
+        </div>
+    </div>
+
+    {{ include('libelleformation/_form.html.twig') }}
+</div>
+{% endblock %}

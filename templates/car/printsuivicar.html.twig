@@ -1,0 +1,142 @@
+ <!DOCTYPE html>  
+<html lang="fr">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Suivi des Versements</title>  
+    <style>  
+        body {  
+            font-family: Arial, sans-serif;  
+            font-size: 12px;  
+            margin: 0;  
+            padding: 20px;  
+        }  
+
+        h1 {  
+            text-align: center;  
+            font-size: 24px;  
+            color: black;  
+            margin-bottom: 20px;  
+        }  
+
+        .header {  
+            text-align: center;  
+            margin-bottom: 30px;  
+        }  
+
+        .annee-scolaire {  
+            text-align: center;  
+            font-size: 16px;  
+            margin-top: 10px;  
+        }  
+
+        table {  
+            width: 100%;  
+            border-collapse: collapse;  
+            border: 1px solid ;  
+            margin-top: 20px;   
+        }  
+        .totals {  
+            margin: 20px auto;  
+            font-size: 12px;  
+            text-align: right; 
+            border: none; 
+        }  
+
+        .totals div {  
+            margin-bottom: 10px;  
+        }  
+
+        .solde {  
+            font-size: 12px;  
+            font-weight: bold;  
+            color: red;  
+            margin-top: 20px;  
+        }  
+
+        .footer {  
+            text-align: center;  
+            margin-top: 30px;  
+            font-size: 12px;  
+            color: #555;  
+        }  
+        .bordered {
+            border:none;
+        }
+        .border {
+            border:19x solid #ddd;
+        }
+        .info {
+            width: 400px;
+            text-align: left;
+            padding-top: 25px;		
+            font-size: 16px;		
+            font-family: Georgia, 'Times New Roman', Times, serif;		
+            color:rgb(106, 6, 95);		
+            border: none;
+            }
+        .logo {
+            width: 250px;
+            text-align: right;
+            font-size: 18px;
+            border: none;
+        }
+    </style>  
+</head>  
+<body>  
+  <table class="bordered"> >
+		<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+		</tr>
+	</table>
+		<table width="100%" class="bordered">
+			<thead>
+				<tr>
+                	<th colspan="6" style='text_align:right'>Mois :{{ Mois }}	</th>
+				</tr>
+                <tr>
+                    <th  rowsapn="2"><h1>SUIVI DES VERSEMENTS</h1>	</th>
+					<th colspan="5" style='text_align:right'>Annee Scolaire :{{  annee }}	</th>
+				</tr>
+			</thead>
+        </table> 
+    <table class="border">  
+        <thead>  
+            <tr>  
+                <th>Matricule</th>  
+                <th>Nom et Prénoms</th>  
+                <th>Montant</th>  
+                <th>Date</th>  
+                <th>N° Reçu</th>  
+                <th>Montant Versé</th>  
+            </tr>  
+        </thead>  
+        <tbody>  
+             {% for opdivers in  opdiver %}
+            <tr>  
+                <td>{{ opdivers.matetud }}</td>  
+                <td>{{ opdivers.nom }} {{ opdivers.prenoms }}</td>  
+                <td>{{ opdivers.mtmontant|number_format(2, ',', ' ') }} F CFA</td>   
+                <td>{{ opdivers.dates|date('d/m/Y') }}</td>  
+                <td>{{ opdivers.coderecu }}</td>  
+                <td>{{ opdivers.montantverse|number_format(2, ',', ' ') }} F CFA</td>  
+            </tr> 
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center">Aucun enregistrement trouvé pour la période sélectionnée.</td>
+            </tr>
+            {% endfor %} 
+        </tbody>  
+    </table>  
+
+    <table class="totals">  
+        <tr>
+            <td class="solde" >Solde : {{ solde|number_format(2, ',', ' ') }} F CFA</td>  
+            <td><strong>Total payé : </strong> {{ totalpaye|number_format(2, ',', ' ') }} F CFA</td>  
+        </tr>
+    </table>  
+<h5 style="text-align:right">Imprimé le	{{ "now"|date("d/m/Y") }} à {{ "now"|date("H:i:s") }}</h5>    
+</body>  
+</html>

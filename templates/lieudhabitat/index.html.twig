@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Inscription formation !{% endblock %}
+
+{% block body %}
+<div class="container">
+<div class="table-responsive">
+    <div class="row ">
+            <div class="col-md-3"><a href="{{ path('app_lieudhabitat_filiere') }}"><button class="btn btn-info"><i class="fa fa-list"></i> Liste selon la filière </button></a></div>
+            <div class="col-md-3"><a href="{{ path('app_lieudhabitat_niveau') }}"><button class="btn btn-info"><i class="fa fa-list"></i> Liste selon le niveau </button></a></div>
+    </div>
+    <table id="myTable" class="table table-sm table-bordered table-striped table-hover display" style="width:100%">
+        <thead class="bg-primary text-white text-bold">
+            <tr>
+                <th>Matricule</th>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>Contact</th>
+                <th>Ville de bac</th>
+                <th>Ecole provenance</th>
+                <th>Lieu d'habitation</th>
+            </tr>
+        </thead>
+
+    </table>
+</div>
+</div>
+    {% endblock %}
+    {% block javascripts %}
+    {{ parent() }}
+
+    <script>
+
+        function deleteRow(value, libelle){
+
+            $('#id-delete').val(value)
+        }
+
+        function updateRow(value){
+
+            var url = window.location.href+ value+"/edit"
+            document.location.href=url
+        }
+        function iniTable(){
+            $('#myTable').DataTable({
+                select: true,
+                ordering: true,
+                paging: true,
+                processing: true,
+                serverSide: true,
+                searching: true,
+                ajax: {
+                    url: '{{ path("app_lieudhabitat_lister")}}',
+                    type: 'GET',
+
+                },
+                columns: [
+                   { data : 'matetud'},
+                   { data : 'nometud'},
+                   { data : 'prenometud'},
+                   { data : 'contactetudiant'}, 
+                   { data : 'villebac'}, 
+                   { data : 'ecoleprove'}, 
+                   { data : 'adresseetudiant'}, 
+                   {data: 'id',
+                        render: function (data, type, row, meta) {
+                            return '<button class="update btn btn-sm btn-success" onClick="javascript:updateRow('+ data + ')" title="Modifier"><i class="fa fa-edit"></i></button>\n\
+                <button class="delete btn btn-sm btn-danger" onClick="javascript:deleteRow('+ data + ')" title="Supprimer" data-bs-toggle="modal" data-bs-target="#staticBackdrop-delete"><i class="fa fa-trash"></i></button>';
+                        }
+                    }                 
+                ],
+                layout: {
+                    topStart: {
+                        pageLength: {
+                            menu: [10, 25, 50, 100]
+                        },
+                        buttons: {
+                            buttons:['copy','excel', 'pdf','colvis']
+                        }
+                    }
+                },
+                language: {
+                    url: '{{ asset("DataTables/fr-FR.json") }}',
+                }
+            });
+            // $('#myTable').on( 'draw.dt', function () {
+            //     $('#myTable').ajax.reload();
+            //     console.log('load')
+            // } );
+
+            // const alerts = document.querySelectorAll('[class*="alert-"]')
+            // for (const alert of alerts) {
+            //     setTimeout( function() {
+            //         const bootstrapAlert = bootstrap.Alert.getOrCreateInstance(alert);
+            //         bootstrapAlert.close();
+            //     }, 3000);
+            // }
+
+
+        }
+
+
+        $(document).ready(function(){
+            iniTable()
+
+        });
+    </script>
+{% endblock %}

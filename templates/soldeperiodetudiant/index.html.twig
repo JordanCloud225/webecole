@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Solde des Etudiants!{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row ">
+			<div class="col-md-3 mx-auto">
+				<a href="{{ path('app_soldeperiodetudiant_classe') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Classe </button></a>
+			</div>
+			<div class="col-md-3 mx-auto">
+				<a href="{{ path('app_soldeperiodetudiant_annee') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Année </button></a>
+			</div>
+			
+		</div>
+	</div>
+{% endblock %}

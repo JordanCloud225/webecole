@@ -1,0 +1,379 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une Personne{% endblock %}
+
+{% block body %}
+    <h1 class="text-primary">Modifier la Personne</h1>
+
+    <div class="mb-3">
+        <a href="{{ path('app_perso') }}" class="btn btn-secondary">
+            <i class="fa fa-arrow-left"></i> Retour à la liste
+        </a>
+    </div>
+
+    <div class="card shadow-lg">
+        <div class="card-header text-white bg-primary">
+            <h4 class="mb-0">Formulaire de Modification</h4>
+        </div>
+        <div class="card-body bg-light">
+            {{ form_start(form) }}
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.codetab, 'Code Tab', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.codetab, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.matetud, 'Matricule', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.matetud, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.datnaissetud, 'Date de Naissance', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.datnaissetud, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.lnaissetud, 'Lieu de Naissance', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.lnaissetud, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.nometud, 'Nom', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.nometud, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.prenetud, 'Prénom', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.prenetud, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.genretud, 'Genre', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.genretud, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.nationalite, 'Nationalité', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.nationalite, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                 <div class="form-group">
+                        {{ form_label(form.numactedenaiss, 'Numéro Acte de Naissance', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.numactedenaiss, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.statut, 'Statut', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.statut, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.nompere, 'Nom du Père', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.nompere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.prenompere, 'Prénom du Père', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.prenompere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.professionpere, 'Profession du Père', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.professionpere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.adressepere, 'Adresse du Père', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.adressepere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.domicilepere, 'Domicile du Père', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.domicilepere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.teldomicilpere, 'Téléphone Domicile Père', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.teldomicilpere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.telbureaupere, 'Téléphone Bureau Père', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.telbureaupere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.celpere, 'Mobile Père', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.celpere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.nomcorrespondant, 'Nom du Correspondant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.nomcorrespondant, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.penomcorrespondant, 'Prénom du Correspondant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.penomcorrespondant, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.adressecorrespondant, 'Adresse du Correspondant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.adressecorrespondant, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.teldomicilecorresp, 'Téléphone Domicile Correspondant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.teldomicilecorresp, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.telbureaucorresp, 'Téléphone Bureau Correspondant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.telbureaucorresp, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.celcorrespondant, 'Mobile Correspondant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.celcorrespondant, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.matnat, 'Matricule National', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.matnat, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.numtransfert, 'Numéro de Transfert', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.numtransfert, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.numsebo, 'Numéro SEBO', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.numsebo, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.ancienmat, 'Ancien Matricule', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.ancienmat, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.inscrire, 'Inscrire', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.inscrire, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.iddossier, 'ID Dossier', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.iddossier, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.piece1, 'Pièce 1', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.piece1, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.piece2, 'Pièce 2', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.piece2, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.piece3, 'Pièce 3', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.piece3, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.piece4, 'Pièce 4', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.piece4, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.piece5, 'Pièce 5', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.piece5, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.nommere, 'Nom de la Mère', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.nommere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.prenommere, 'Prénom de la Mère', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.prenommere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.adressemere, 'Adresse de la Mère', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.adressemere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.domicilemere, 'Domicile de la Mère', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.domicilemere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.teldomicilemere, 'Téléphone Domicile Mère', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.teldomicilemere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.telbureaumere, 'Téléphone Bureau Mère', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.telbureaumere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.celmere, 'Mobile Mère', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.celmere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.domicilecorrespondant, 'Domicile Correspondant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.domicilecorrespondant, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                     <div class="form-group">
+                        {{ form_label(form.matpc, 'Matricule PC', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.matpc, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.bac, 'BAC', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.bac, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.annee, 'Année', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.annee, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.domicile, 'Domicile', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.domicile, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.adresseetud, 'Adresse Étudiant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.adresseetud, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.lieutravailpere, 'Lieu de Travail Père', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.lieutravailpere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.lieutravailmere, 'Lieu de Travail Mère', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.lieutravailmere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div> 
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.lieutravailcorresp, 'Lieu de Travail Correspondant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.lieutravailcorresp, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.telbur, 'Téléphone Bureau', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.telbur, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                    <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.telext, 'Téléphone Extension', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.telext, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                    </div>
+                
+
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.datedepotdoss, 'Date de dépôt du dossier', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.datedepotdoss, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.anneeobtentionbac, 'Année d\'obtention du BAC', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.anneeobtentionbac, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.contactetud, 'Contact Étudiant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.contactetud, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.professionmere, 'Profession de la Mère', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.professionmere, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        {{ form_label(form.professioncorresp, 'Profession du Correspondant', {'label_attr': {'class': 'text-primary'}}) }}
+                        {{ form_widget(form.professioncorresp, {'attr': {'class': 'form-control input'}}) }}
+                    </div>
+            </div>
+            <div class="form-group mt-3 text-center">
+                <button type="submit" class="btn btn-success">
+                    <i class="fa fa-save"></i> Mettre à jour
+                </button>
+            </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

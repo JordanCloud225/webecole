@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Filiere{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <h1 class="text-black">Enregistrement Filière</h1>
+        </div>
+    </div>
+
+    {{ include('filiere/_form.html.twig') }}
+</div>
+   
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Correction{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row">
+			{{ form_start(form, {'attr': {'target': '_blank'}}) }}
+			<fieldset style="border: 1px solid #0d6efd;">
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2">
+                        <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Que souhaitez vous corrigez?</legend>
+                         <div class="row align-items-start" style="margin-left: 100px;">
+                            {% for child in form.filtre %}
+                                <div class=" col-1 pt-4 offset-2 mx-5"> 
+                                {{ form_row(child) }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Information Incorrecte</legend>
+							<div class="row align-items-start">
+								<div class="form-group col-md-12 pt-4">
+									{{ form_widget(form.anneescolaireIncor, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group col-md-12 pt-4">
+									{{ form_widget(form.classeIncor, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group col-md-12 pt-4">
+									{{ form_widget(form.matriculeIncor, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+                            
+                        <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Information Correcte</legend>
+                            <div class="row align-items-start">
+								<div class="form-group col-md-12 pt-4">
+									{{ form_widget(form.anneescolaireCor, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group col-md-12 pt-4">
+									{{ form_widget(form.classeCor, {'attr':{'class':'form-control input'}})}}
+								</div>
+                                <div class="form-group col-md-12 pt-4">
+									{{ form_widget(form.matriculeCor, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+							<div class="form-group offset-5 col-md-3 pt-4">
+								{{ form_row(form.etat, {'label':'Etat ','attr':{'class':'btn bt-md bg-info bg-gradient fa fa-print'}}) }}
+							</div>
+						</fieldset>
+					</div>
+				</div>
+			</fieldset>
+			{{ form_end(form) }}
+		</div>
+	</div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        $(document).ready(function() {
+                $("#correction_anneescolaireIncor, #correction_classeIncor, #correction_matriculeIncor, #correction_anneescolaireCor, #correction_classeCor, #correction_matriculeCor").hide();
+            // Lorsqu'on clique sur une des cases à cocher
+            $("#correction_filtre_0, #correction_filtre_1, #correction_filtre_2, #correction_filtre_3").on("click", function() {
+                // Vérifie si les deux cases sont cochées
+            if ($("#correction_filtre_0").is(":checked")) {
+                    // Si la case "niveau" est cochée, affiche le combo niveau et cache le combo classe
+                    $("#correction_anneescolaireIncor").show();
+                    $("#correction_classeIncor").show();
+                    $("#correction_matriculeIncor").hide();
+                    $("#correction_anneescolaireCor").show();
+                    $("#correction_classeCor").show();
+                    $("#correction_matriculeCor").hide();
+                } else if ($("#correction_filtre_1").is(":checked")) {
+                    // Si la case "classe" est cochée, affiche le combo classe et cache le combo niveau
+                    $("#correction_anneescolaireIncor").show();
+                    $("#correction_classeIncor").show();
+                    $("#correction_matriculeIncor").show();
+                    $("#correction_anneescolaireCor").show();
+                    $("#correction_classeCor").show();
+                    $("#correction_matriculeCor").show();
+                }  else if ($("#correction_filtre_2").is(":checked")) {
+                    // Si la case "année" est cochée, affiche le combo classe et cache le combo niveau
+                    $("#correction_anneescolaireIncor").hide();
+                    $("#correction_classeIncor").hide();
+                    $("#correction_matriculeIncor").show();
+                    $("#correction_anneescolaireCor").hide();
+                    $("#correction_classeCor").hide();
+                    $("#correction_matriculeCor").show();
+                }  else if ($("#correction_filtre_3").is(":checked")) {
+                    // Si la case "année" est cochée, affiche le combo classe et cache le combo niveau
+                    $("#correction_anneescolaireIncor").show();
+                    $("#correction_classeIncor").hide();
+                    $("#correction_matriculeIncor").hide();
+                    $("#correction_anneescolaireCor").show();
+                    $("#correction_classeCor").hide();
+                    $("#correction_matriculeCor").show();
+                }
+            });
+        });
+    </script>
+{% endblock %}

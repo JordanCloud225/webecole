@@ -1,0 +1,802 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <div class="form-group row">
+            <div class=" offset-5 col-sm-12 col-md-12 offset-5">
+                <span style="background-color:blue;color:white;width:300px;"><h1 class="text-black"><b><u>FICHE D'INSCRIPTION</u></b></h1></span>
+            </div>
+        </div>
+
+
+        {{ include('inscription/_form.html.twig') }}
+
+    </div>
+
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('Dataset.js') }}"></script>
+    <script type="text/javascript">
+        var rows   = []
+        var mtanterieur = 0
+        var nom = ''
+        var prenom = ''
+
+        function modaliteAffiche(){
+            if($('#inscription_oriente').is(':checked')){
+
+                $('#inscription_montinscription').val(rows.frais1)
+                $('#inscription_montantscolarite').val(rows.mont7)
+                let total =Number( rows.frais1 )+ Number(rows.mont7)
+                $('#inscription_montant').val(total)
+                $('#inscription_modalites').val('Modalité 7')
+                $('#inscription_statut').val('AFFECTE(E)')
+
+
+            }else{
+                let codemodalite = $('#inscription_modalitetext').val()
+                $('#inscription_statut').val('NON AFFECTE(E)')
+                if(codemodalite !== '' ){
+                    if(codemodalite == 'Modalité 1'){
+
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont1)
+                        let total =Number( rows.frais1 )+ Number(rows.mont1) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total)
+                        $('#inscription_modalites').val('Modalité 1')
+                    }
+                    if(codemodalite == 'Modalité 2'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont2)
+                        let total2 =Number( rows.frais1 )+ Number(rows.mont2) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total2)
+                        $('#inscription_modalites').val('Modalité 2')
+                    }
+                    if(codemodalite == 'Modalité 3'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont3)
+                        let total3 =Number( rows.frais1 )+ Number(rows.mont3) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total3)
+                        $('#inscription_modalites').val('Modalité 3')
+                    }
+                    if(codemodalite == 'Modalité 4'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont4)
+                        let total4 =Number( rows.frais1 )+ Number(rows.mont4) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total4)
+                        $('#inscription_modalites').val('Modalité 4')
+                    }
+                    if(codemodalite == 'Modalité 5'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont5)
+                        let total5 =Number( rows.frais1 )+ Number(rows.mont5) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total5)
+                        $('#inscription_modalites').val('Modalité 5')
+                    }
+                    if(codemodalite == 'Modalité 6'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont6)
+                        let total6 =Number( rows.frais1 )+ Number(rows.mont6) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total6)
+                        $('#inscription_modalites').val('Modalité 6')
+                    }
+                    if(codemodalite == 'Modalité 7'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont7)
+                        let total7 =Number( rows.frais1 )+ Number(rows.mont7) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total7)
+                        $('#inscription_modalites').val('Modalité 7')
+                    }
+                    if(codemodalite == 'Modalité 8'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont8)
+                        let total8 =Number( rows.frais1 )+ Number(rows.mont8) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total8)
+                        $('#inscription_modalites').val('Modalité 8')
+                    }
+                }
+
+            }
+        }
+        function formationContinueLigne(){
+            if($('#inscription_formatcontligne').is(':checked')){
+
+                $('#inscription_montinscription').val(rows.frais1)
+                $('#inscription_montantscolarite').val(rows.mont5)
+                let total =Number( rows.frais1 )+ Number(rows.mont5)
+                $('#inscription_montant').val(total)
+                $('#inscription_modalites').val('Modalité 5')
+                $('#inscription_statut').val('')
+            }else{
+                let codemodalite = $('#inscription_modalitetext').val()
+                $('#inscription_statut').val('NON AFFECTE(E)')
+                if(codemodalite !== '' ){
+                    if(codemodalite == 'Modalité 1'){
+
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont1)
+                        let total =Number( rows.frais1 )+ Number(rows.mont1) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total)
+                        $('#inscription_modalites').val('Modalité 1')
+                    }
+                    if(codemodalite == 'Modalité 2'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont2)
+                        let total2 =Number( rows.frais1 )+ Number(rows.mont2) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total2)
+                        $('#inscription_modalites').val('Modalité 2')
+                    }
+                    if(codemodalite == 'Modalité 3'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont3)
+                        let total3 =Number( rows.frais1 )+ Number(rows.mont3) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total3)
+                        $('#inscription_modalites').val('Modalité 3')
+                    }
+                    if(codemodalite == 'Modalité 4'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont4)
+                        let total4 =Number( rows.frais1 )+ Number(rows.mont4) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total4)
+                        $('#inscription_modalites').val('Modalité 4')
+                    }
+                    if(codemodalite == 'Modalité 5'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont5)
+                        let total5 =Number( rows.frais1 )+ Number(rows.mont5) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total5)
+                        $('#inscription_modalites').val('Modalité 5')
+                    }
+                    if(codemodalite == 'Modalité 6'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont6)
+                        let total6 =Number( rows.frais1 )+ Number(rows.mont6) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total6)
+                        $('#inscription_modalites').val('Modalité 6')
+                    }
+                    if(codemodalite == 'Modalité 7'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont7)
+                        let total7 =Number( rows.frais1 )+ Number(rows.mont7) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total7)
+                        $('#inscription_modalites').val('Modalité 7')
+                    }
+                    if(codemodalite == 'Modalité 8'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont8)
+                        let total8 =Number( rows.frais1 )+ Number(rows.mont8) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total8)
+                        $('#inscription_modalites').val('Modalité 8')
+                    }
+                }
+
+            }
+        }
+        function formationContinueSoir(){
+            if($('#inscription_formationcontinuesoir').is(':checked')){
+
+                $('#inscription_montinscription').val(rows.frais1)
+                $('#inscription_montantscolarite').val(rows.mont8)
+                let total =Number( rows.frais1 )+ Number(rows.mont8)
+                $('#inscription_montant').val(total)
+                $('#inscription_modalites').val('Modalité 8')
+                $('#inscription_statut').val('')
+            }else{
+                let codemodalite = $('#inscription_modalitetext').val()
+                $('#inscription_statut').val('NON AFFECTE(E)')
+                if(codemodalite !== '' ){
+                    if(codemodalite == 'Modalité 1'){
+
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont1)
+                        let total =Number( rows.frais1 )+ Number(rows.mont1) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total)
+                        $('#inscription_modalites').val('Modalité 1')
+                    }
+                    if(codemodalite == 'Modalité 2'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont2)
+                        let total2 =Number( rows.frais1 )+ Number(rows.mont2) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total2)
+                        $('#inscription_modalites').val('Modalité 2')
+                    }
+                    if(codemodalite == 'Modalité 3'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont3)
+                        let total3 =Number( rows.frais1 )+ Number(rows.mont3) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total3)
+                        $('#inscription_modalites').val('Modalité 3')
+                    }
+                    if(codemodalite == 'Modalité 4'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont4)
+                        let total4 =Number( rows.frais1 )+ Number(rows.mont4) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total4)
+                        $('#inscription_modalites').val('Modalité 4')
+                    }
+                    if(codemodalite == 'Modalité 5'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont5)
+                        let total5 =Number( rows.frais1 )+ Number(rows.mont5) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total5)
+                        $('#inscription_modalites').val('Modalité 5')
+                    }
+                    if(codemodalite == 'Modalité 6'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont6)
+                        let total6 =Number( rows.frais1 )+ Number(rows.mont6) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total6)
+                        $('#inscription_modalites').val('Modalité 6')
+                    }
+                    if(codemodalite == 'Modalité 7'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont7)
+                        let total7 =Number( rows.frais1 )+ Number(rows.mont7) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total7)
+                        $('#inscription_modalites').val('Modalité 7')
+                    }
+                    if(codemodalite == 'Modalité 8'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont8)
+                        let total8 =Number( rows.frais1 )+ Number(rows.mont8) + Number(rows.fraisdivers)
+                        $('#inscription_montant').val(total8)
+                        $('#inscription_modalites').val('Modalité 8')
+                    }
+                }
+
+            }
+        }
+        function modaliteRetard(){
+            if($('#inscription_retardinscription').is(':checked')){
+
+                $('#inscription_montinscription').val(rows.frais1)
+                $('#inscription_montantscolarite').val(rows.mont4)
+                let total =Number( rows.frais1 )+ Number(rows.mont4)
+                $('#inscription_montant').val(total)
+                $('#inscription_modalites').val('Modalité 4')
+                $('#inscription_statut').val('AFFECTE(E)')
+
+
+            }else{
+                let codemodalite = $('#inscription_modalitetext').val()
+                $('#inscription_statut').val('NON AFFECTE(E)')
+                if(codemodalite !== '' ){
+                    if(codemodalite == 'Modalité 1'){
+
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont1)
+                        let total =Number( rows.frais1 )+ Number(rows.mont1)
+                        $('#inscription_montant').val(total)
+                        $('#inscription_modalites').val('Modalité 1')
+                    }
+                    if(codemodalite == 'Modalité 2'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont2)
+                        let total2 =Number( rows.frais1 )+ Number(rows.mont2)
+                        $('#inscription_montant').val(total2)
+                        $('#inscription_modalites').val('Modalité 2')
+                    }
+                    if(codemodalite == 'Modalité 3'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont3)
+                        let total3 =Number( rows.frais1 )+ Number(rows.mont3)
+                        $('#inscription_montant').val(total3)
+                        $('#inscription_modalites').val('Modalité 3')
+                    }
+                    if(codemodalite == 'Modalité 4'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont4)
+                        let total4 =Number( rows.frais1 )+ Number(rows.mont4)
+                        $('#inscription_montant').val(total4)
+                        $('#inscription_modalites').val('Modalité 4')
+                    }
+                    if(codemodalite == 'Modalité 5'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont5)
+                        let total5 =Number( rows.frais1 )+ Number(rows.mont5)
+                        $('#inscription_montant').val(total5)
+                        $('#inscription_modalites').val('Modalité 5')
+                    }
+                    if(codemodalite == 'Modalité 6'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont6)
+                        let total6 =Number( rows.frais1 )+ Number(rows.mont6)
+                        $('#inscription_montant').val(total6)
+                        $('#inscription_modalites').val('Modalité 6')
+                    }
+                    if(codemodalite == 'Modalité 7'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont7)
+                        let total7 =Number( rows.frais1 )+ Number(rows.mont7)
+                        $('#inscription_montant').val(total7)
+                        $('#inscription_modalites').val('Modalité 7')
+                    }
+                    if(codemodalite == 'Modalité 8'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont8)
+                        let total8 =Number( rows.frais1 )+ Number(rows.mont8)
+                        $('#inscription_montant').val(total8)
+                        $('#inscription_modalites').val('Modalité 8')
+                    }
+                }
+
+            }
+        }
+        function modaliteSpeciale1(){
+            if($('#inscription_etudiantmilitaire').is(':checked')){
+
+                $('#inscription_montinscription').val(rows.frais1)
+                $('#inscription_montantscolarite').val(rows.mont6)
+                let total =Number( rows.frais1 )+ Number(rows.mont6)
+                $('#inscription_montant').val(total)
+                $('#inscription_modalites').val('Modalité 6')
+                $('#inscription_statut').val('AFFECTE(E)')
+
+
+            }else{
+                let codemodalite = $('#inscription_modalitetext').val()
+                $('#inscription_statut').val('NON AFFECTE(E)')
+                if(codemodalite !== '' ){
+                    if(codemodalite == 'Modalité 1'){
+
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont1)
+                        let total =Number( rows.frais1 )+ Number(rows.mont1)
+                        $('#inscription_montant').val(total)
+                        $('#inscription_modalites').val('Modalité 1')
+                    }
+                    if(codemodalite == 'Modalité 2'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont2)
+                        let total2 =Number( rows.frais1 )+ Number(rows.mont2)
+                        $('#inscription_montant').val(total2)
+                        $('#inscription_modalites').val('Modalité 2')
+                    }
+                    if(codemodalite == 'Modalité 3'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont3)
+                        let total3 =Number( rows.frais1 )+ Number(rows.mont3)
+                        $('#inscription_montant').val(total3)
+                        $('#inscription_modalites').val('Modalité 3')
+                    }
+                    if(codemodalite == 'Modalité 4'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont4)
+                        let total4 =Number( rows.frais1 )+ Number(rows.mont4)
+                        $('#inscription_montant').val(total4)
+                        $('#inscription_modalites').val('Modalité 4')
+                    }
+                    if(codemodalite == 'Modalité 5'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont5)
+                        let total5 =Number( rows.frais1 )+ Number(rows.mont5)
+                        $('#inscription_montant').val(total5)
+                        $('#inscription_modalites').val('Modalité 5')
+                    }
+                    if(codemodalite == 'Modalité 6'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont6)
+                        let total6 =Number( rows.frais1 )+ Number(rows.mont6)
+                        $('#inscription_montant').val(total6)
+                        $('#inscription_modalites').val('Modalité 6')
+                    }
+                    if(codemodalite == 'Modalité 7'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont7)
+                        let total7 =Number( rows.frais1 )+ Number(rows.mont7)
+                        $('#inscription_montant').val(total7)
+                        $('#inscription_modalites').val('Modalité 7')
+                    }
+                    if(codemodalite == 'Modalité 8'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont8)
+                        let total8 =Number( rows.frais1 )+ Number(rows.mont8)
+                        $('#inscription_montant').val(total8)
+                        $('#inscription_modalites').val('Modalité 8')
+                    }
+                }
+
+            }
+        }
+        function modaliteSpeciale2(){
+            if($('#inscription_etudiantmilitaire1').is(':checked')){
+
+                $('#inscription_montinscription').val(rows.frais1)
+                $('#inscription_montantscolarite').val(rows.mont4)
+                let total =Number( rows.frais1 )+ Number(rows.mont4)
+                $('#inscription_montant').val(total)
+                $('#inscription_modalites').val('Modalité 4')
+                $('#inscription_statut').val('AFFECTE(E)')
+
+
+            }else{
+                let codemodalite = $('#inscription_modalitetext').val()
+                $('#inscription_statut').val('NON AFFECTE(E)')
+                if(codemodalite !== '' ){
+                    if(codemodalite == 'Modalité 1'){
+
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont1)
+                        let total =Number( rows.frais1 )+ Number(rows.mont1)
+                        $('#inscription_montant').val(total)
+                        $('#inscription_modalites').val('Modalité 1')
+                    }
+                    if(codemodalite == 'Modalité 2'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont2)
+                        let total2 =Number( rows.frais1 )+ Number(rows.mont2)
+                        $('#inscription_montant').val(total2)
+                        $('#inscription_modalites').val('Modalité 2')
+                    }
+                    if(codemodalite == 'Modalité 3'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont3)
+                        let total3 =Number( rows.frais1 )+ Number(rows.mont3)
+                        $('#inscription_montant').val(total3)
+                        $('#inscription_modalites').val('Modalité 3')
+                    }
+                    if(codemodalite == 'Modalité 4'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont4)
+                        let total4 =Number( rows.frais1 )+ Number(rows.mont4)
+                        $('#inscription_montant').val(total4)
+                        $('#inscription_modalites').val('Modalité 4')
+                    }
+                    if(codemodalite == 'Modalité 5'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont5)
+                        let total5 =Number( rows.frais1 )+ Number(rows.mont5)
+                        $('#inscription_montant').val(total5)
+                        $('#inscription_modalites').val('Modalité 5')
+                    }
+                    if(codemodalite == 'Modalité 6'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont6)
+                        let total6 =Number( rows.frais1 )+ Number(rows.mont6)
+                        $('#inscription_montant').val(total6)
+                        $('#inscription_modalites').val('Modalité 6')
+                    }
+                    if(codemodalite == 'Modalité 7'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont7)
+                        let total7 =Number( rows.frais1 )+ Number(rows.mont7)
+                        $('#inscription_montant').val(total7)
+                        $('#inscription_modalites').val('Modalité 7')
+                    }
+                    if(codemodalite == 'Modalité 8'){
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont8)
+                        let total8 =Number( rows.frais1 )+ Number(rows.mont8)
+                        $('#inscription_montant').val(total8)
+                        $('#inscription_modalites').val('Modalité 8')
+                    }
+                }
+
+            }
+        }
+
+        function getModalitesedit(){
+            let annee     = $("#inscription_anneescolaires").val();
+            let niveau = $("#inscription_niveaus").val();
+            let filiere = $("#inscription_filieres").val();
+            let url =  '{{ path('get_group_class') }}'
+            let groupcode = {}
+            groupcode['annee'] = annee;
+            groupcode['niveau'] = niveau;
+            groupcode['filiere'] = filiere;
+            let codsegroup = JSON.stringify(groupcode);
+
+            $.post(url,codsegroup,
+                function(data, status){
+                    rows = data;
+
+                });
+
+
+        }
+
+        function AfficheClasse(){
+            let niveau = $("#inscription_niveaus").val();
+            let filiere = $("#inscription_filieres").val();
+            let codegroup = $("#inscription_codegroupclass").val();
+            let classe = niveau +' '+filiere+ ' '+codegroup;
+            $("#inscription_codclass").val(classe);
+        }
+
+
+        $(document).ready(function(){
+
+
+            $("#inscription_etudiants").on("change",function (event){
+                event.preventDefault()
+                let matricule = $("#inscription_etudiants").val();
+                let url =  '{{ path('verify_student_etudiant') }}'
+                let data = matricule
+                verifyData(url,data)
+
+            })
+            $("#inscription_niveaus").on("change",function (event){
+                event.preventDefault()
+                let niveau = $("#inscription_niveaus").val();
+                let filiere = $("#inscription_filieres").val();
+                let codegroup = $("#inscription_codegroupclass").val();
+                let classe = niveau +' '+filiere+ ' '+codegroup;
+                $("#inscription_codclass").val(classe);
+                let annee = $("#inscription_anneescolaires").val();
+                let url =  '{{ path('get_group_filiere') }}'
+
+                let groupcode = {}
+                groupcode['annee'] = annee;
+                groupcode['niveau'] = niveau;
+                groupcode['filiere'] = filiere;
+                let codsegroup = JSON.stringify(groupcode);
+
+                $.post(url,codsegroup,
+                    function(data, status){
+
+                        $("#inscription_filieres").html('<option value="">-- Veuillez selectionner la filière --</option>')
+                        $.each( data, function( key, valgroupe ) {
+                            $("#inscription_filieres").append('<option value="'+ valgroupe.filiere.codefiliere+'"> '+ valgroupe.filiere.codefiliere +' </option>')
+                        });
+
+                    });
+
+            })
+            $("#inscription_filieres").on("change",function (event){
+                event.preventDefault()
+                let annee     = $("#inscription_anneescolaires").val();
+                let niveau = $("#inscription_niveaus").val();
+                let filiere = $("#inscription_filieres").val();
+                let codegroup = $("#inscription_codegroupclass").val();
+                let classe = niveau +' '+filiere+ ' '+codegroup;
+                $("#inscription_codclass").val(classe);
+
+                let url =  '{{ path('get_group_class') }}'
+                let groupcode = {}
+                groupcode['annee'] = annee;
+                groupcode['niveau'] = niveau;
+                groupcode['filiere'] = filiere;
+                let codsegroup = JSON.stringify(groupcode);
+
+                $.post(url,codsegroup,
+                    function(data, status){
+                        rows = data;
+
+                        $("#inscription_codegroupclass").html('<option value="">-- Veuillez selectionner un groupe --</option>')
+                        $.each( data.rows, function( key, valgroupe ) {
+
+                            $("#inscription_codegroupclass").append('<option value="'+ valgroupe.codegrclass +'"> '+ valgroupe.codegrclass  +' </option>')
+                        });
+                        $("#inscription_codedepart").val(rows.codecompte)
+                        console.log(rows)
+                    });
+
+            })
+            $("#inscription_codegroupclass").on("change",function (event){
+                AfficheClasse()
+            })
+            //affecte
+            $("#inscription_oriente").on("click",function (event){
+
+                $('#inscription_etudiantmilitaire').prop("checked",false)
+                $('#inscription_etudiantmilitaire1').prop("checked",false)
+                $('#inscription_formationcontinuesoir').prop("checked",false)
+                $('#inscription_formatcontligne').prop("checked",false)
+                $('#inscription_retardinscription').prop("checked",false)
+                AfficheClasse()
+                modaliteAffiche()
+
+            })
+            //affecte ingenieur
+            $("#inscription_orienteing").on("click",function (event){
+                if ($('#inscription_oriente').is(':checked')) {
+                    if ($('#inscription_orienteing').is(':checked')) {
+                        $('#inscription_statut').val('AFFECTE(E)')
+                    }
+                }
+
+            })
+            //inscription
+            $("#inscription_inscription").on("click",function (event){
+                let niveau = $('#inscription_niveaus').val()
+                let filiere = $('#inscription_filieres').val()
+                if(niveau == '' || filiere == ''){
+                    alert('Vous n\'avez pas renseigné le niveau et/ou la filière')
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_inscription').prop("checked",false)
+                    $('#inscription_reinscription').prop("checked",false)
+                }
+            })
+            //formation reinscription
+            $("#inscription_reinscription").on("click",function (event){
+                let niveau = $('#inscription_niveaus').val()
+                let filiere = $('#inscription_filieres').val()
+                if(niveau == '' || filiere == ''){
+                    alert('Vous n\'avez pas renseigné le niveau et/ou la filière')
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_inscription').prop("checked",false)
+                    $('#inscription_reinscription').prop("checked",false)
+                }else {
+                    if ($('#inscription_oriente').is(':checked')) {
+                        $('#inscription_montinscription').val(rows.frais2)
+                        $('#inscription_montantscolarite').val(rows.mont1)
+                        $('#inscription_montant').val(rows.frais2)
+                        $('#inscription_statut').val('AFFECTE(E)')
+                    }else{
+                        $('#inscription_montinscription').val(rows.frais1)
+                        $('#inscription_montantscolarite').val(rows.mont1)
+                        let totala =Number(rows.frais1 ) + Number(rows.mont1)
+                        $('#inscription_montant').val(totala)
+                        $('#inscription_statut').val('NON AFFECTE(E)')
+                    }
+                }
+            })
+            //formation continue en ligne
+            $("#inscription_formatcontligne").on("click",function (event){
+                let niveau = $('#inscription_niveaus').val()
+                let filiere = $('#inscription_filieres').val()
+                if(niveau == '' || filiere == ''){
+                    alert('Vous n\'avez pas renseigné le niveau et/ou la filière')
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_inscription').prop("checked",false)
+                    $('#inscription_reinscription').prop("checked",false)
+                }
+                if ($('#inscription_formatcontligne').is(':checked')) {
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_etudiantmilitaire').prop("checked",false)
+                    $('#inscription_etudiantmilitaire1').prop("checked",false)
+                    $('#inscription_formationcontinuesoir').prop("checked",false)
+
+                }
+                let codegroup = $("#inscription_codegroupclass").val();
+                let classe = niveau +' '+filiere+ ' '+codegroup;
+                let newclass = classe+' '+'[F. Continue]'
+                $("#inscription_codclass").val(newclass);
+
+                formationContinueLigne()
+
+            })
+
+            //formation continueb soir
+            $("#inscription_formationcontinuesoir").on("click",function (event){
+                let niveau = $('#inscription_niveaus').val()
+                let filiere = $('#inscription_filieres').val()
+                if(niveau == '' || filiere == ''){
+                    alert('Vous n\'avez pas renseigné le niveau et/ou la filière')
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_inscription').prop("checked",false)
+                    $('#inscription_reinscription').prop("checked",false)
+                }
+                if ($('#inscription_formationcontinuesoir').is(':checked')) {
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_etudiantmilitaire').prop("checked",false)
+                    $('#inscription_etudiantmilitaire1').prop("checked",false)
+                    $('#inscription_formatcontligne').prop("checked",false)
+                }
+
+                let codegroup = $("#inscription_codegroupclass").val();
+                let classe = niveau +' '+filiere+ ' '+codegroup;
+                let newclass = classe+' '+'[F. Continue]'
+                $("#inscription_codclass").val(newclass);
+
+                formationContinueSoir()
+            })
+            //retard inscription
+            $("#inscription_retardinscription").on("click",function (event){
+                let niveau = $('#inscription_niveaus').val()
+                let filiere = $('#inscription_filieres').val()
+                if(niveau == '' || filiere == ''){
+                    alert('Vous n\'avez pas renseigné le niveau et/ou la filière')
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_inscription').prop("checked",false)
+                    $('#inscription_reinscription').prop("checked",false)
+                }
+                if ($('#inscription_retardinscription').is(':checked')) {
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_etudiantmilitaire').prop("checked",false)
+                    $('#inscription_etudiantmilitaire1').prop("checked",false)
+                    $('#inscription_formatcontligne').prop("checked",false)
+
+                }
+
+
+                modaliteRetard()
+
+            })
+            //etudiant speciale 1
+            $("#inscription_etudiantmilitaire").on("click",function (event){
+                let niveau = $('#inscription_niveaus').val()
+                let filiere = $('#inscription_filieres').val()
+                if(niveau == '' || filiere == ''){
+                    alert('Vous n\'avez pas renseigné le niveau et/ou la filière')
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_inscription').prop("checked",false)
+                    $('#inscription_reinscription').prop("checked",false)
+                }
+                if ($('#inscription_etudiantmilitaire').is(':checked')) {
+                    $('#inscription_formatcontligne').prop("checked",false)
+                    $('#inscription_etudiantmilitaire1').prop("checked",false)
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                }
+                modaliteSpeciale1()
+            })
+            //etudiant speciale 2
+            $("#inscription_etudiantmilitaire1").on("click",function (event){
+                let niveau = $('#inscription_niveaus').val()
+                let filiere = $('#inscription_filieres').val()
+                if(niveau == '' || filiere == ''){
+                    alert('Vous n\'avez pas renseigné le niveau et/ou la filière')
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                    $('#inscription_inscription').prop("checked",false)
+                    $('#inscription_reinscription').prop("checked",false)
+                }
+                if ($('#inscription_etudiantmilitaire1').is(':checked')) {
+                    $('#inscription_formatcontligne').prop("checked",false)
+                    $('#inscription_etudiantmilitaire').prop("checked",false)
+                    $('#inscription_orienteing').prop("checked",false)
+                    $('#inscription_oriente').prop("checked",false)
+                }
+                modaliteSpeciale2()
+            })
+            //calcul remise
+            $("#inscription_pourcentage").on('blur', function (event){
+                event.preventDefault()
+                let pourcentage = $('#inscription_pourcentage').val()
+                let scolarite   = $('#inscription_montantscolarite').val()
+                let solde       = $('#inscription_solde').val()
+                let montant     = $('#inscription_montant').val()
+
+                let montremmise = (Number(pourcentage)/100) * Number(scolarite)
+                let newscolarite = Number(scolarite) - Number(montremmise)
+                let newsolde    = Number(solde) - Number(montremmise)
+                let newtotal    = Number(montant) - Number(montremmise)
+
+                $('#inscription_mtremise').val(montremmise)
+                $('#inscription_mtreduction').val(montremmise)
+                $('#inscription_montant').val(newtotal)
+                $('#inscription_montantscolarite').val(newscolarite)
+                $('#inscription_solde').val(newsolde)
+
+            })
+            //calcul remise
+            $("#inscription_pourcentage").on('focus', function (event){
+                event.preventDefault()
+                let pourcentage = $('#inscription_pourcentage').val()
+                let scolarite   = $('#inscription_montantscolarite').val()
+                let solde       = $('#inscription_solde').val()
+                let montant     = $('#inscription_montant').val()
+
+                let montremmise = $('#inscription_mtremise').val()
+                let newscolarite = Number(scolarite) + Number(montremmise)
+                let newsolde    = Number(solde) + Number(montremmise)
+                let newtotal    = Number(montant) + Number(montremmise)
+
+                $('#inscription_mtremise').val('0')
+                $('#inscription_mtreduction').val('0')
+                $('#inscription_montant').val(newtotal)
+                $('#inscription_montantscolarite').val(newscolarite)
+                $('#inscription_solde').val(newsolde)
+                $('#inscription_mtremise').val('0')
+                $('#inscription_pourcentage').val('0')
+
+            })
+        });
+    </script>
+
+{% endblock %}

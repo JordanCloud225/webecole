@@ -1,0 +1,136 @@
+<!DOCTYPE html>  
+<html lang="fr">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Effectif Inscrit Car</title>  
+    <style>  
+        body {  
+            font-family: Arial, sans-serif;  
+            font-size: 12px;  
+            margin: 0;  
+            padding: 20px;  
+        }  
+
+        h1 {  
+            text-align: center;  
+            font-size: 24px;  
+            color: black;  
+            margin-bottom: 20px;  
+        }  
+
+        .header {  
+            text-align: center;  
+            margin-bottom: 30px;  
+        }  
+
+        .annee-scolaire {  
+            text-align: right;  
+            font-size: 16px;  
+            margin-top: 10px; 
+            padding:none; 
+        }  
+
+        .table {  
+            width: 100%;  
+            border-collapse: collapse;  
+            border: 2px solid ;  
+            margin-top: 20px;   
+        }  
+
+        .th, .td {  
+            border: 1px solid ;  
+            padding: 8px;  
+            text-align: center;  
+        }  
+
+        .th {  
+            font-weight: bold;  
+            padding: 10px;  
+        }  
+
+        .totals {  
+            margin: 20px auto;  
+            font-size: 16px;  
+            text-align: right;  
+        }  
+
+        .totals div {  
+            margin-bottom: 10px;  
+        }  
+
+        .solde {  
+            font-size: 18px;  
+            font-weight: bold;  
+            color: red;  
+            margin-top: 20px;  
+        }  
+
+        .footer {  
+            text-align: center;  
+            margin-top: 30px;  
+            font-size: 12px;  
+            color: #555;  
+        }
+        .info {
+            width: 400px;
+            text-align: left;
+            padding-top: 25px;		
+            font-size: 16px;		
+            font-family: Georgia, 'Times New Roman', Times, serif;		
+            color:rgb(106, 6, 95);		
+            border: none;
+            }
+        .logo {
+            width: 250px;
+            text-align: right;
+            font-size: 18px;
+            border: none;
+        }  
+    </style>  
+</head>  
+<body>  
+
+  <table class="bordered"> >
+		<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+		</tr>
+	</table>
+
+    <h1 style="background-color:gray;">EFFECTIF INSCRIT CAR</h1>  
+
+    <div class="annee-scolaire">  
+      Année scolaire : {{ annee }}   
+    </div>  
+      <div class="annee-scolaire">  
+      Mois : {{ Mois }}   
+    </div>  
+
+    <table class="table">  
+        <thead>  
+            <tr class="tr">  
+                <th class="th">LIGNE</th>  
+                <th class="th">NOMBRE D'ETUDIANTS</th>             
+            </tr>  
+        </thead>  
+        <tbody>  
+             {% for inscriptions in  inscription %}
+            <tr class="tr">  
+                <td class="td">{{ inscriptions.ligne }}</td>  
+                <td class="td">{{ inscriptions.nbrligne }}</td>          
+            </tr> 
+            {% endfor %} 
+        </tbody>  
+    </table>  
+
+    <div class="totals">  
+        <div><strong>TOTAL DES INSCRITS : </strong> = {{ totalinscrit }} </div>  
+    </div>  
+
+    <div>  
+        <h5 style="text-align:right">Imprimé le	{{ "now"|date("d/m/Y") }} à {{ "now"|date("H:i:s") }}</h5>    
+    </div>  
+</body>  
+</html>

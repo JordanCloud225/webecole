@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}État des Recettes Divers{% endblock %}
+
+{% block body %}
+    <h1>ÉTAT DES RECETTES DIVERS</h1>
+     <div>
+    <h2>periode</h2>
+     <p><strong>Date de début :</strong> {{ dateDebut|date('d/m/Y') }}</p>
+        <p><strong>Date de fin :</strong> {{ dateFin|date('d/m/Y') }}</p>
+     </div>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Code du reçu</th>
+                <th>Matricule</th>
+                <th>Nom et Prénoms</th>
+                <th>Montant versé</th>
+                <th>Montant espèce</th>
+                <th>Montant chèque</th>
+                <th>Montant virement</th>
+                <th>Autre montant</th>
+                <th>Numéro chèque</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for recette in recettes %}
+                <tr>
+                    <td>{{ recette.numero }}</td>
+                    <td>{{ recette.code_recu }}</td>
+                    <td>{{ recette.matricule }}</td>
+                    <td>{{ recette.nom_prenoms }}</td>
+                    <td>{{ recette.montant_verse }}</td>
+                    <td>{{ recette.montant_espece }}</td>
+                    <td>{{ recette.montant_cheque }}</td>
+                    <td>{{ recette.montant_virement }}</td>
+                    <td>{{ recette.autre_montant }}</td>
+                    <td>{{ recette.numero_cheque }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4"><strong>Total :</strong></td>
+                <td colspan="6">{{ total }}</td>
+            </tr>
+        </tfoot>
+    </table>
+{% endblock %}

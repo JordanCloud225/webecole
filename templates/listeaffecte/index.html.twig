@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des étudiants affectés
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row">
+			{{ form_start(form, {'attr': {'target': '_blank'}}) }}
+			<fieldset style="border: 1px solid #0d6efd;">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Liste des Etudiants</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2">
+							<div class="row align-items-start">
+								<div class="form-group col-md-12 pt-4">
+									{{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}})}}
+								</div>
+							    <div class="row align-items-start" style="margin-left: 100px;">
+                                    {% for child in form.typetud %}
+                                        <div class="col-1 pt-4 offset-2 mx-3"> 
+                                        {{ form_row(child) }}
+                                        </div>
+                                    {% endfor %}
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                                    {% for child in form.filtre %}
+                                        <div class=" col-1 pt-4 offset-2 mx-3"> 
+                                        {{ form_row(child) }}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+								<div class="form-group col-md-12 pt-4">
+									{{ form_widget(form.classe, {'attr':{'class':'form-control input'}})}}
+									{{ form_widget(form.niveau, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+							<div class="form-group offset-5 col-md-3 pt-4">
+								{{ form_row(form.etat, {'label':'Etat ','attr':{'class':'btn bt-md bg-info bg-gradient fa fa-print'}}) }}
+							</div>
+						</fieldset>
+					</div>
+				</div>
+			</fieldset>
+			{{ form_end(form) }}
+		</div>
+	</div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        $(document).ready(function() {
+                $("#listeaffecte_classe, #listeaffecte_niveau").hide();
+            // Lorsqu'on clique sur une des cases à cocher
+            $("#listeaffecte_filtre_0, #listeaffecte_filtre_1, #listeaffecte_filtre_2").on("click", function() {
+                // Vérifie si les deux cases sont cochées
+            if ($("#listeaffecte_filtre_0").is(":checked")) {
+                    // Si la case "niveau" est cochée, affiche le combo niveau et cache le combo classe
+                    $("#listeaffecte_classe").show();
+                    $("#listeaffecte_niveau").hide();
+                } else if ($("#listeaffecte_filtre_1").is(":checked")) {
+                    // Si la case "classe" est cochée, affiche le combo classe et cache le combo niveau
+                    $("#listeaffecte_niveau").show();
+                    $("#listeaffecte_classe").hide();
+                }  else if ($("#listeaffecte_filtre_2").is(":checked")) {
+                    // Si la case "année" est cochée, affiche le combo classe et cache le combo niveau
+                    $("#listeaffecte_niveau").hide();
+                    $("#listeaffecte_classe").hide();
+                }
+            });
+        });
+    </script>
+{% endblock %}

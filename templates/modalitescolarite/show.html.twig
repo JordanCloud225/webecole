@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modalitescolarite{% endblock %}
+
+{% block body %}
+    <h1>Modalitescolarite</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ modalitescolarite.id }}</td>
+            </tr>
+            <tr>
+                <th>Versement1</th>
+                <td>{{ modalitescolarite.versement1 }}</td>
+            </tr>
+            <tr>
+                <th>Versement2</th>
+                <td>{{ modalitescolarite.versement2 }}</td>
+            </tr>
+            <tr>
+                <th>Versement3</th>
+                <td>{{ modalitescolarite.versement3 }}</td>
+            </tr>
+            <tr>
+                <th>Versement4</th>
+                <td>{{ modalitescolarite.versement4 }}</td>
+            </tr>
+            <tr>
+                <th>Versement5</th>
+                <td>{{ modalitescolarite.versement5 }}</td>
+            </tr>
+            <tr>
+                <th>Versementtotal</th>
+                <td>{{ modalitescolarite.versementtotal }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ modalitescolarite.createdAt ? modalitescolarite.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ modalitescolarite.updatedAt ? modalitescolarite.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ modalitescolarite.deletedAt ? modalitescolarite.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ modalitescolarite.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ modalitescolarite.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ modalitescolarite.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_modalitescolarite_index') }}">back to list</a>
+
+    <a href="{{ path('app_modalitescolarite_edit', {'id': modalitescolarite.id}) }}">edit</a>
+
+    {{ include('modalitescolarite/_delete_form.html.twig') }}
+{% endblock %}

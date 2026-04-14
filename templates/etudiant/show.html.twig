@@ -1,0 +1,190 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Etudiant{% endblock %}
+
+{% block body %}
+    <h1>Etudiant</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ etudiant.id }}</td>
+            </tr>
+            <tr>
+                <th>Matetud</th>
+                <td>{{ etudiant.matetud }}</td>
+            </tr>
+            <tr>
+                <th>Nometud</th>
+                <td>{{ etudiant.nometud }}</td>
+            </tr>
+            <tr>
+                <th>Prenometud</th>
+                <td>{{ etudiant.prenometud }}</td>
+            </tr>
+            <tr>
+                <th>Datenaiss</th>
+                <td>{{ etudiant.datenaiss ? etudiant.datenaiss|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Lieunaiss</th>
+                <td>{{ etudiant.lieunaiss }}</td>
+            </tr>
+            <tr>
+                <th>Genreetud</th>
+                <td>{{ etudiant.genreetud }}</td>
+            </tr>
+            <tr>
+                <th>Anneeobtention</th>
+                <td>{{ etudiant.anneeobtention }}</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{{ etudiant.statut }}</td>
+            </tr>
+            <tr>
+                <th>Mompere</th>
+                <td>{{ etudiant.mompere }}</td>
+            </tr>
+            <tr>
+                <th>Adressepere</th>
+                <td>{{ etudiant.adressepere }}</td>
+            </tr>
+            <tr>
+                <th>Celpere</th>
+                <td>{{ etudiant.celpere }}</td>
+            </tr>
+            <tr>
+                <th>Nommere</th>
+                <td>{{ etudiant.nommere }}</td>
+            </tr>
+            <tr>
+                <th>Adressemere</th>
+                <td>{{ etudiant.adressemere }}</td>
+            </tr>
+            <tr>
+                <th>Celmere</th>
+                <td>{{ etudiant.celmere }}</td>
+            </tr>
+            <tr>
+                <th>Professionpere</th>
+                <td>{{ etudiant.professionpere }}</td>
+            </tr>
+            <tr>
+                <th>Professionmere</th>
+                <td>{{ etudiant.professionmere }}</td>
+            </tr>
+            <tr>
+                <th>Telbureaumere</th>
+                <td>{{ etudiant.telbureaumere }}</td>
+            </tr>
+            <tr>
+                <th>Lieumere</th>
+                <td>{{ etudiant.lieumere }}</td>
+            </tr>
+            <tr>
+                <th>Nomcorrespondant</th>
+                <td>{{ etudiant.nomcorrespondant }}</td>
+            </tr>
+            <tr>
+                <th>Celcorrespondant</th>
+                <td>{{ etudiant.celcorrespondant }}</td>
+            </tr>
+            <tr>
+                <th>Telbureaucorrespondant</th>
+                <td>{{ etudiant.telbureaucorrespondant }}</td>
+            </tr>
+            <tr>
+                <th>Professioncorrespondant</th>
+                <td>{{ etudiant.professioncorrespondant }}</td>
+            </tr>
+            <tr>
+                <th>Matpc</th>
+                <td>{{ etudiant.matpc }}</td>
+            </tr>
+            <tr>
+                <th>Bac</th>
+                <td>{{ etudiant.bac }}</td>
+            </tr>
+            <tr>
+                <th>Adresseetudiant</th>
+                <td>{{ etudiant.adresseetudiant }}</td>
+            </tr>
+            <tr>
+                <th>Contactetudiant</th>
+                <td>{{ etudiant.contactetudiant }}</td>
+            </tr>
+            <tr>
+                <th>Lieutravailpere</th>
+                <td>{{ etudiant.lieutravailpere }}</td>
+            </tr>
+            <tr>
+                <th>Lieutravailcorrespondant</th>
+                <td>{{ etudiant.lieutravailcorrespondant }}</td>
+            </tr>
+            <tr>
+                <th>Telburpere</th>
+                <td>{{ etudiant.telburpere }}</td>
+            </tr>
+            <tr>
+                <th>Mail</th>
+                <td>{{ etudiant.mail }}</td>
+            </tr>
+            <tr>
+                <th>Matnat</th>
+                <td>{{ etudiant.matnat }}</td>
+            </tr>
+            <tr>
+                <th>Inscrire</th>
+                <td>{{ etudiant.inscrire ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Anneeobtbac</th>
+                <td>{{ etudiant.anneeobtbac }}</td>
+            </tr>
+            <tr>
+                <th>Mumactenaiss</th>
+                <td>{{ etudiant.mumactenaiss }}</td>
+            </tr>
+            <tr>
+                <th>Photoetud</th>
+                <td>{{ etudiant.photoetud }}</td>
+            </tr>
+            <tr>
+                <th>Numtable</th>
+                <td>{{ etudiant.numtable }}</td>
+            </tr>
+            <tr>
+                <th>Mesrs</th>
+                <td>{{ etudiant.mesrs }}</td>
+            </tr>
+            <tr>
+                <th>Nommotif</th>
+                <td>{{ etudiant.nommotif }}</td>
+            </tr>
+            <tr>
+                <th>Prenommotif</th>
+                <td>{{ etudiant.prenommotif }}</td>
+            </tr>
+            <tr>
+                <th>Lieunaissmotif</th>
+                <td>{{ etudiant.lieunaissmotif }}</td>
+            </tr>
+            <tr>
+                <th>Emailiua</th>
+                <td>{{ etudiant.emailiua }}</td>
+            </tr>
+            <tr>
+                <th>Carnonpaye</th>
+                <td>{{ etudiant.carnonpaye ? 'Yes' : 'No' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_etudiant_index') }}">back to list</a>
+
+    <a href="{{ path('app_etudiant_edit', {'id': etudiant.id}) }}">edit</a>
+
+    {{ include('etudiant/_delete_form.html.twig') }}
+{% endblock %}

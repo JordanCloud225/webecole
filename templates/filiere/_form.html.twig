@@ -1,0 +1,52 @@
+{{ form_start(form) }}
+
+{% for message in app.flashes('message') %}
+<div class="primary">
+    {{ message }}
+</div>
+{% endfor %}
+    
+<div class="row">
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="codefiliere">Code filière</label>
+              {{ form_widget(form.codefiliere, {'attr':{'class':'form-control input','placeholder':'Code de la filière'}}) }}
+        
+     </div>
+      <div class="form-group col-sm-4">
+        <label class="text-size" id="libellefiliere">Filière</label>
+            {{ form_widget(form.libellefiliere, {'attr':{'class':'form-control input','placeholder':'Nom de la filière'}}) }}
+        </div>
+        
+
+        <div class="form-group col-sm-4">
+            <label class="text-size" id="filiereabrev">Sigle</label>
+                {{ form_widget(form.filiereabrev, {'attr':{'class':'form-control input','placeholder':'Abreviation de la filière'}}) }}
+      
+        </div>
+     
+    </div>
+    <div class="row">
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="codecompte">Code compte</label>
+            {{ form_widget(form.codecompte, {'attr':{'class':'form-control input','placeholder':'Code du compte'}}) }}
+        <br>
+    </div>
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="libdepartement">Departement</label>
+            {{ form_widget(form.libdepartement, {'attr':{'class':'form-control input','placeholder':'Libelle departement'}}) }}
+        <br>
+    </div>
+    <div class="form-group col-sm-4">
+        <label class="text-size" id="faculte">Faculté</label>
+            {{ form_widget(form.faculte, {'attr':{'class':'form-control input','placeholder':'Libelle faculté'}}) }}
+        <br>
+    </div>
+
+</div>
+      <div class="row"> 
+          <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+           <div class="col-md-2">
+      {{ form_row(form.saveAndAdd, {'label':'Enregistrer ++ ','attr':{'value':'saveAndAdd', 'class':'btn btn-success fa fa-save '}}) }}</div>
+          <div class="col-md-2"><a href="{{ path('app_filiere_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a> </div>
+{{ form_end(form) }}

@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modalitecptre{% endblock %}
+
+{% block body %}
+    <h1>Modalitecptre</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ modalitecptre.id }}</td>
+            </tr>
+            <tr>
+                <th>Codemodalite</th>
+                <td>{{ modalitecptre.codemodalite }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ modalitecptre.type }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_modalitecptre_index') }}">back to list</a>
+
+    <a href="{{ path('app_modalitecptre_edit', {'id': modalitecptre.id}) }}">edit</a>
+
+    {{ include('modalitecptre/_delete_form.html.twig') }}
+{% endblock %}

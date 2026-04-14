@@ -1,0 +1,200 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CONVOCATIONS
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row">
+{{ form_start(form, {
+    'attr': {'target': '_blank'},
+    'action': path('app_etatconvocation_index')
+}) }}			<fieldset style="border: 1px solid #0d6efd;">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Convocation</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;"><br>
+
+							<div class="row align-items-start">
+								<div class="form-group mx-auto col-md-4">
+                                <label>Année Scolaire</label>
+									{{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group mx-auto col-md-4">
+                                <label>Classe</label>
+									{{ form_widget(form.classe, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+
+							<div class="row align-items-start">
+								<div class="form-group mx-auto col-md-4">
+                                <label>Examen</label>
+									{{ form_widget(form.examen, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group mx-auto col-md-4">
+                                <label>Département</label>
+									{{ form_widget(form.departement, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+
+							<div class="row align-items-start">
+								<div class="form-group mx-auto col-md-4">
+                                 <label>Faculté</label>
+									{{ form_widget(form.faculte, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group mx-auto col-md-4">
+                                <label>Modalité</label>
+									{{ form_widget(form.modalite, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+
+							<div class="row align-items-start">
+								<div class="form-group mx-auto col-md-4">
+                                <label>Matricule</label>
+									{{ form_widget(form.matetud, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="form-group mx-auto col-md-4">
+                                <label>Identité</label>
+									{{ form_widget(form.identite, {'attr':{'class':'form-control input'}})}}
+								</div>
+							</div>
+							<div class="row align-items-start">
+							<div class="form-group col-md-3">
+                                <label>Validité</label>
+								{{ form_widget(form.validite, {'attr':{'class':'form-control input'}})}}
+							</div>
+								{% for child in form.choix %}
+									<div class="offset-1 col-1">
+										{{ form_row(child) }}
+									</div>
+								{% endfor %}
+								<div class="form-group offset-1 pt-4 col-md-3">
+									{{ form_widget(form.pourcentage, {'attr':{'class':'form-control input', 'placeholder':'Exemple: 10%'}})}}
+									{{ form_widget(form.montant, {'attr':{'class':'form-control input', 'placeholder':'Exemple: 10000 '}})}}
+								</div>
+							</div>
+                            <div class="row align-items-start">
+                                <button type="submit" class="col-md-2 mx-auto btn bt-md bg-info bg-gradient fa fa-print" name="action" value="ok">OK...</button>
+                                <button type="submit" class="col-md-2 mx-auto btn bt-md bg-info bg-gradient fa fa-print" name="action" value="affsold">Affecté soldé</button>
+                                <button type="submit" class="col-md-2 mx-auto btn bt-md bg-info bg-gradient fa fa-print" name="action" value="affpasold">affecté pas soldé</button>
+                                <button type="submit" class="col-md-2 mx-auto btn bt-md bg-info bg-gradient fa fa-print" name="action" value="naffsold">non affecté soldé</button>
+                                <button type="submit" class="col-md-2 mx-auto btn bt-md bg-info bg-gradient fa fa-print" name="action" value="naffpasold">non affecté pas soldé</button>
+                            </div>
+				        </fieldset>
+			        </div>
+		        </div>
+	        </fieldset>
+	        {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        $(document).ready(function () {
+            var $pourcentage = $("#etatconvocation_pourcentage");
+            var $montant = $("#etatconvocation_montant");
+            var $choix1 = $("#etatconvocation_choix_1");
+            var $choix0 = $("#etatconvocation_choix_0");
+
+            $pourcentage.hide();
+            $montant.hide();
+
+            // Lorsqu'on clique sur une des cases à cocher
+            $choix1.add($choix0).on("click", function () {
+                if ($choix1.is(":checked")) {
+                    $pourcentage.show();
+                    $montant.hide();
+                } else if ($choix0.is(":checked")) {
+                    $montant.show();
+                    $pourcentage.hide();
+                }
+            });
+
+            $("#etatconvocation_matetud").on("change", function () {
+                let matricule = $(this).find('option:selected').text();
+                let url = '{{ path('verify_student_etudiants') }}';
+                verifyDatacon(url, matricule);
+            });
+
+            $("#etatconvocation_anneescolaire").on("change", function () {
+            let annee = $(this).find('option:selected').val();
+            let urls = '{{ path('app_etatconvocation_filtre_classe') }}';
+
+            // Empêche la soumission immédiate du formulaire
+            var form = $(this).closest('form');
+            
+            verifyDatannee(urls, annee, function() {
+                form.submit(); // Soumettre le formulaire après la fin de l'appel AJAX
+            });
+
+            return false;  // Empêcher le comportement par défaut
+        });         
+        });
+
+        function verifyDatannee(urls, annee) {
+            jQuery.ajax({
+                type:"POST",
+                url:urls,
+                cache:false,
+                data: {'ans': annee},
+                success: function(reponse) {
+                    if(reponse.code === 1) {
+                        $("#loader").hide();
+                        alert(reponse.message);
+                    } else if (reponse.code === 2){
+                        let classe = reponse.classe;
+                        classe.forEach(function (classe) {
+                            $('#etatconvocation_classe').append('<option value="' + classe + '">' + classe + '</option>');
+                        });
+                        $("#loader").hide();    
+                    }
+                    callback();
+                },
+                error: function (err) {
+                    $("#loader").hide();
+                    alert("Une erreur s'est produite lors de la requête.");
+                    callback();  // Toujours appeler le callback, même en cas d'erreur
+                },
+                beforeSend: function () {
+                    $("#loader").show();
+                },
+                complete: function () {
+                    $("#loader").hide();
+                }
+            });
+        }
+        function verifyDatacon(url, data) {
+            jQuery.ajax({
+                type: "POST",
+                url: url,
+                cache: false,
+                data: { 'mat': data },
+                success: function (reponse) {
+                    if (reponse.code === 3) {
+                        $("#loader").hide();
+                        alert(reponse.message);
+                    } else if (reponse.code === 2) {
+                        let nom = reponse.nom;
+                        let prenom = reponse.prenom;
+                        $('#etatconvocation_identite').val(nom + ' ' + prenom);
+                    } else if (reponse.code === 1) {
+                        $("#loader").hide();
+                        alert(reponse.message);
+                    }
+                },
+                error: function (err) {
+                    $("#loader").hide();
+                    alert("Une erreur s'est produite lors de la requête.");
+                },
+                beforeSend: function () {
+                    $("#loader").show();
+                },
+                complete: function () {
+                    $("#loader").hide();
+                }
+            });
+        }
+    </script>
+{% endblock %}
+                              

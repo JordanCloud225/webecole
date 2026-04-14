@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Form;
+
+use App\Entity\Anneescolaire;
+use App\Entity\Groupclass;
+use App\Entity\Niveau;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class ListeaffecteType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('anneescolaire',EntityType::class,[
+                'class' => Anneescolaire::class,
+                'placeholder' => '--choix de l\'année--',
+                'choice_label' => 'libelleannee',
+                'required' => true,
+            ])
+            ->add('niveau',EntityType::class,[
+                'class' => Niveau::class,
+                'choice_label' => 'libelleniveau',
+                'required' => false,
+                'placeholder' => '--choix du niveau--'
+            ])
+            ->add('classe',EntityType::class,[
+                'class' => Groupclass::class,
+                'choice_label' => 'codegrclass',
+                'required' => false,
+                'placeholder' => '--choix de la classe--'
+            ])
+            ->add('filtre', ChoiceType::class, [
+                'choices'  => [
+                    'Classe' => 'classe',
+                    'Niveau' => 'niveau',
+                    'Annee' => 'annee',
+                ],
+                'expanded' => true,
+                'multiple' => false,
+                'required' => true,
+                'data' => 'annee'
+            ])
+            ->add('typetud', ChoiceType::class, [
+                'choices'  => [
+                    'Affecté' => 'affecte',
+                    'Non_affecté' => 'nonaffecte',
+                ],
+                'expanded' => true,
+                'multiple' => false,
+                'required' => true,
+                'data' => 'affecte'
+            ])
+            ->add('etat', SubmitType::class, [
+                'validate' => false
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'anneescolaire' => NULL,
+            'niveau' => NULL,
+            'classe' => NULL,
+        ]);
+    }
+}

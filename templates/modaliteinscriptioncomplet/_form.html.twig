@@ -1,0 +1,23 @@
+{{ form_start(form) }}
+
+{% for message in app.flashes('message') %}
+<div class="primary">
+    {{ message }}
+</div>
+{% endfor %}
+      <div class="form-group col-sm-6">
+          <label class="text-size" id="code">Code </label>
+              {{ form_widget(form.code, {'attr':{'class':'form-control input','placeholder':'Code modalite'}}) }}
+          <br>
+            <label class="text-size" id="type">Type </label>
+              {{ form_widget(form.type, {'attr':{'class':'form-control input','placeholder':'Type modalité'}}) }}
+      </div>
+      <div class="row"> 
+          <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+           <div class="col-md-2">
+      {{ form_row(form.saveAndAdd, {'label':'Enregistrer ++ ','attr':{'value':'saveAndAdd', 'class':'btn btn-success fa fa-save '}}) }}</div>
+          <div class="col-md-2"><a href="{{ path('app_modaliteinscriptioncomplet_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a> </div>
+
+
+{{ form_end(form) }}

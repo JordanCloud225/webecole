@@ -1,0 +1,228 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Scolarite index{% endblock %}
+
+{% block body %}
+ {% for label, messages in app.flashes(['success', 'warning']) %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+
+                    <div class="text-black">
+                        {{ message }}
+                    </div>
+
+            </div>
+
+        {% endfor %}
+    {% endfor %}
+        <div class="modal fade" id="staticBackdrop-delete" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger">
+                    <h1 class="modal-title fs-5 text-white" id="staticBackdropLabel">Suppression</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa fa-close"></i> </button>
+                </div>
+                <form method="post" action="{{ path('app_scolarite_delete') }}" id="form-delete">
+                    <div class="modal-body container">
+
+                        <div class="form-group col-md-12 col-sm-12">
+                            <input type="hidden" class="form-control p-3" id="id-delete" name="id-delete" placeholder="id commune">
+                        </div>
+                        <div class="form-group col-md-12 col-sm-12">
+                            <label for="libelle" class="label"><b style="font-size: large;">Voulez-vous supprimer cet enregistrement ?</b></label><br>
+                            <span class="text-black-50 p-6"></span>
+                        </div>
+
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="reset" class="btn btn-sm btn-info" data-bs-dismiss="modal">Non</button>
+                        <button type="submit" class="btn btn-sm btn-danger" data-bs-dismiss="modal">Oui</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<div class="container">
+    <div class="row">
+
+
+         <p class="mb-2"><a href="{{ path('app_scolarite_new') }}"><button class="btn btn-info"><i class="fa fa-list"></i> Nouveau</button></a></p>
+     <div class="table-responsive">
+        <table id="myTable" class="table table-sm table-bordered table-striped table-hover display table-responsive-sm" style="width:100%">
+
+
+            <thead class="bg-primary text-white text-bold">
+                <tr>
+
+                    <th>Année scolaire</th>
+                    <th>Filière</th>
+                    <th>Code niveau</th>
+                    <th>Frais inscription1</th>
+                    <th>Frais inscription2</th>
+                    <th>Scolarite1</th>
+                    <th>Scolarite2</th>
+                    <th>Scolarite3</th>
+                    <th>Scolarite4</th>
+                    <th>Scolarite5</th>
+                    <th>Scolarite6</th>
+                    <th>Scolarite7</th>
+                    <th>Scolarite8</th>
+                    <th>Fraisdivers</th>
+                    <th>Scolarite</th>
+                    <th>Frais inscription</th>
+                    <th>Cycle</th>
+                    <th>#</th>
+
+
+                </tr>
+            </thead>
+
+        </table>
+     </div>
+    </div>
+</div>
+    
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+<script type="text/javascript">
+
+    function deleteRow(value, libelle){
+
+        $('#id-delete').val(value)
+    }
+
+    function updateRow(value){
+
+         var url = window.location.href+ value+"/edit"
+        document.location.href=url
+    }
+    function iniTable(){
+        $('#myTable').DataTable({
+            select: true,
+            ordering: true,
+            paging: true,
+            processing: true,
+            serverSide: true,
+            searching: false,
+            ajax: {
+                url: '{{ path("scolarite_lister") }}',
+                type: 'GET',
+
+            },
+            columns: [
+
+                { data: 'anneescolaire.libelleannee'},
+                { data: 'filiere.libellefiliere'},
+                { data: 'codeniveau.libelleniveau'},
+                { data: 'fraisinscription1'},
+                { data: 'fraisinscription2'},
+                { data: 'scolarite1'},
+                { data: 'scolarite2'},
+                { data: 'scolarite3'},
+                { data: 'scolarite4'},
+                { data: 'scolarite5'},
+                { data: 'scolarite6'},
+                { data: 'scolarite7'},
+                { data: 'scolarite8'},
+                { data: 'fraisdivers'},
+                { data: 'scolarite'},
+                { data: 'fraisinscription'},
+                { data: 'cycle'},
+
+              
+            ],
+            columnDefs: [
+                {
+                    targets: 16,
+                    visible: false,
+                },
+                {
+                    targets: 15,
+                    visible: false,
+                },
+                {
+                    targets: 14,
+                    visible: false,
+                },
+                {
+                    targets: 12,
+                    visible: false,
+                },
+                {
+                    targets: 11,
+                    visible: false,
+                },
+                {
+                    targets: 10,
+                    visible: false,
+                },
+                {
+                    targets: 9,
+                    visible: false,
+                },
+                {
+                    targets: 8,
+                    visible: false,
+                },
+                {
+                    targets: 7,
+                    visible: false,
+                },
+                {
+                    targets: 6,
+                    visible: false,
+                },
+                {
+                    targets: 5,
+                    visible: false,
+                },
+                {
+                    targets: 17,
+                    data: 'id',
+                    render: function (data, type, row, meta) {
+                        return '<button class="update btn btn-sm btn-success" onClick="javascript:updateRow('+ data + ')" title="Modifier"><i class="fa fa-edit"></i></button>\n\
+                <button class="delete btn btn-sm btn-danger" onClick="javascript:deleteRow('+ data + ')" title="Supprimer" data-bs-toggle="modal" data-bs-target="#staticBackdrop-delete"><i class="fa fa-trash"></i></button>';
+                    }
+                }
+            ],
+            layout: {
+                topStart: {
+                    pageLength: {
+                        menu: [10, 25, 50, 100]
+                    },
+                    buttons: {
+                        buttons:['copy','excel', 'pdf','colvis']
+                    }
+
+                }
+            },
+            language: {
+                url: '{{ asset("DataTables/fr-FR.json") }}',
+            }
+        });
+        // $('#myTable').on( 'draw.dt', function () {
+        //     $('#myTable').ajax.reload();
+        //     console.log('load')
+        // } );
+
+        // const alerts = document.querySelectorAll('[class*="alert-"]')
+        // for (const alert of alerts) {
+        //     setTimeout( function() {
+        //         const bootstrapAlert = bootstrap.Alert.getOrCreateInstance(alert);
+        //         bootstrapAlert.close();
+        //     }, 3000);
+        // }
+
+  
+    }
+
+
+        $(document).ready(function(){
+            iniTable()
+
+        });
+</script>
+{% endblock %}

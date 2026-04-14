@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Solde des étudiants</title>
+		{% block stylesheets %}
+
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+
+				.gray {
+					font-size: 20px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+		<table>
+			<tr>
+				<td class="align-gauche" style="width: 75px;"><img width="70px" height="70px" src="{{ base_url }}" alt="Mon logo"></td>
+				<td>
+					<span style="vertical-align: center;height: 70px;" class="align-gauche">{{ siteiua.designation }}</span>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="3" class="align-gauche">{{ siteiua.telsite }}</td>
+				<td class="align-gauche">{{ siteiua.adresse }}</td>
+			</tr>
+		</table>
+		<table width="100%" class="bordered">
+			<thead>
+				<tr>
+
+					<th colspan="12">
+						<h1>SOLDE DES ETUDIANTS PAR CLASSE
+						</h1>
+					</th>
+				</tr>
+				<tr>
+					<th colspan="3">Année scolaire	{{  annee  }}</th>
+					<th colspan="3">Classe	{{  classe  }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td class="heading" colspan="1">
+						<strong>N°</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Matricule</strong>
+					</td>
+					<td class="heading" colspan="3">
+						<strong>Nom et Prénoms</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Montant</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Total payé</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Solde</strong>
+					</td>
+				</tr>
+				{% for num, etudinfos in  etudinfo %}
+					<tr>
+						<td class="padded" colspan="1">
+							{{  num + 1  }}
+						</td>
+						<td class="padded" colspan="2">
+							{{ etudinfos.matetud }}
+						</td>
+						<td class="padded" colspan="3">
+							{{  etudinfos.nometud  }}
+							{{  etudinfos.prenometud  }}
+						</td>
+						<td class="padded" colspan="2">
+							{{ etudinfos.montant  }}
+						</td>
+						<td class="padded" colspan="2">
+							{{  etudinfos.totmt }}
+						</td>
+						<td class="padded" colspan="2">
+							{{  etudinfos.solde  }}
+						</td>
+					</tr>
+                {% endfor %}
+                    <tr>
+                        <td class="padded" colspan="6">Total</td>
+                        <td class="padded" colspan="2">{{Tmontant}}</td>
+                        <td class="padded" colspan="2">{{Ttotalpaye}}</td>
+                        <td class="padded" colspan="2">{{Tsolde}}</td>
+                    </tr>
+			</tbody>
+		</table>
+	<footer>
+		<h5 style="text-align:right">Imprimé le
+			{{ "now"|date("d/m/Y") }}
+			à
+			{{ "now"|date("H:i:s") }}
+
+		</h5>
+	</footer>
+</html>

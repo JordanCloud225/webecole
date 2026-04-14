@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Liste des attestation d'inscription</title>
+		{% block stylesheets %}
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: 17px;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+					text-align: center;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+					text-align: center;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+				.info {
+						width: 400px;
+						text-align: left;
+						padding-top: 25px;		
+						font-size: 20px;		
+						font-family: Georgia, 'Times New Roman', Times, serif;		
+						color:rgb(106, 6, 95);		
+						}
+				.logo {
+						width: 250px;
+						text-align: right;
+						font-size: 18px;
+					}
+
+				.gray {
+					font-size: 20px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+		<table>
+			<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info">{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gesioniua.socafpesage.com</td>
+			</tr>
+				<br><br><br>
+			<tr>
+				<td >Année Universitaire : {{ annee }}</td>
+				<td >N°matricule : {{ matetud }}</td>
+			</tr>
+		</table><br><br>
+		<table width="100%">
+			<thead>
+				<tr>
+					<th colspan="12">
+						<h1>FORMULAIRE D'INSCRIPTION</h1>
+					</th>
+				</tr>
+			</thead><br>
+			<tbody>
+            	<tr>
+					<td style="text-align:center" colspan="10">
+						{# <img width="70px" height="150px" src="{{ asset('img/qrcode.png') }}" alt="Photo etudiant"> #}
+                        {# en attendant que le boss me montre comment afficher les images sur les prints #}
+					</td><br>
+				</tr>
+
+                <tr><td colspan="10" >Genre : <b>{{ etudiant.genre }}</b></td></tr><br>
+                <tr><td colspan="10" >Nom : <b>{{ etudiant.nom }}</b></td></tr><br>
+                <tr><td colspan="10" >Prénom(s) : <b>{{ etudiant.prenom }}</b></td></tr><br>
+                <tr><td colspan="10" >Date de naissance : <b>{{ etudiant.date|date("d/m/Y") }}</b></td></tr><br>
+                <tr><td colspan="10" >Lieu de naissance : <b>{{ etudiant.lieu }}</b></tr><br>
+                <tr><td colspan="10" >Téléphone : <b>{{ etudiant.telephone }}</b></td></tr><br>
+                <tr><td colspan="10" >Email : <b>{{ etudiant.email }}</b></td></tr><br>
+                <tr><td colspan="10" >N°matricule Nationale : <b>{{ etudiant.matriculenat }}</b></td></tr><br>
+                <tr><td colspan="10" >Série du BAC : <b>{{ etudiant.serie }}</b></td></tr><br>
+                <tr><td colspan="10" >N°Table du BAC : <b>{{ etudiant.tablebac }}</b></td></tr><br>
+                <tr><td colspan="10" >Classe à suivre : <b>{{ etudiant.classe }}<b></td></tr><br>
+
+                <tr>
+                    <td colspan="10"> II Plateaux, 7ème tranche rue L40, Carrefour cascades, Lot 3016, ILOT 251 BIS </td>
+                </tr>          
+                <tr> <td colspan="10">01 BP 12159ABidjan01/Tel: 22422265/07 23 18 62/Site Web: www.iua-ci.org </td></tr>
+			</tbody>
+</html>

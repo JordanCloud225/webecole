@@ -1,0 +1,262 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Solde des étudiants</title>
+		{% block stylesheets %}
+
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+
+				.gray {
+					font-size: 20px;
+				}
+                .info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 450px;
+					text-align: right;
+					font-size: 18px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+		<table>
+		<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+		</tr>
+	</table>
+		<table width="100%" class="bordered">
+			<thead>
+				<tr>
+
+					<th colspan="19">
+						<h1>SOLDE DES ETUDIANTS
+						</h1>
+					</th>
+				</tr>
+				<tr>
+					<th colspan="3">Année scolaire	{{  annee  }}</th>
+					<th colspan="3">Classe	{{  classe  }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+    <th class="heading" colspan="1">
+        <strong>N°</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Matricule</strong>
+    </th>
+    <th class="heading" colspan="2">
+        <strong>Nom et Prénoms</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Date Ins.</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Scolarité</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Operat.</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Jan</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Fev</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Mars</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Avril</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Mai</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Juin</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Juillet</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Aout</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Sept</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Oct</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Nov</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Dec</strong>
+    </th>
+    <th class="heading" colspan="1">
+        <strong>Solde</strong>
+    </th>
+</tr>
+
+	{#			{% for num, etudinfos in etudinfo %}
+    <tr>
+        <td class="padded" colspan="1" rowspan="3">{{ num + 1 }}</td>
+        <td class="padded" colspan="1" rowspan="3">{{ etudinfos.matetud }}</td>
+        <td class="padded" colspan="2" rowspan="3">
+            {{ etudinfos.nometud }} {{ etudinfos.prenometud }}
+        </td>
+        <td class="padded" colspan="1" rowspan="3">{{ etudinfos.dateinscription|date("d/m/Y") }}</td>
+        <td class="padded" colspan="1" rowspan="3">{{ etudinfos.montant }}</td>
+        
+        <!-- Colonne des titres -->
+        <td class="padded" colspan="1">
+            <table>
+                <tr><td>Échéance</td></tr>
+                <tr><td>Paiement</td></tr>
+                <tr><td>Différence</td></tr>
+            </table>
+        </td>
+
+        <!-- Boucle pour les échéances mensuelles -->
+        {% for mois in ['echeancej', 'echeancef', 'echeancem', 'echeancea', 'echeancemai', 
+                        'echeancejuin', 'echeancejuill', 'echeanceaout', 'echeancesept', 
+                        'echeanceoct', 'echeancenov', 'echeancedec'] %}
+                    <td>{{ attribute(etudinfos, mois) }}</td>
+        {% endfor %}
+        
+        <td class="padded" colspan="1" rowspan="3">{{ etudinfos.solde }}</td>
+    </tr>
+{% endfor %}
+    #}
+  {% for num,etudinfos in etudinfo %}
+
+        <tr>
+                <td rowspan="3">{{ num + 1 }}</td>
+                <td rowspan="3">{{ etudinfos.matetud }}</td>
+                <td rowspan="3" colspan="2">{{ etudinfos.nometud }} {{ etudinfos.prenometud }}</td>
+                <td rowspan="3">{{ etudinfos.dateinscription|date("d/m/Y") }}</td>
+                <td rowspan="3">{{ etudinfos.montant }}</td>
+                <td>Echeance</td>
+                {% for mois in ['echeancej', 'echeancef', 'echeancem', 'echeancea', 'echeancemai', 
+                        'echeancejuin', 'echeancejuill', 'echeanceaout', 'echeancesept', 
+                        'echeanceoct', 'echeancenov', 'echeancedec'] %}
+                    <td>{{ attribute(etudinfos, mois) }}</td>
+        {% endfor %}
+                <td rowspan="3">{{ etudinfos.solde }}</td>
+        </tr>
+        <tr>
+                <td>Paiement</td>
+               
+        </tr>
+        <tr>
+                <td>Différence</td>
+                
+        </tr>
+    {% endfor %} 
+                    
+			</tbody>
+            <tfoot>
+            <tr>
+                <td rowspan="3" colspan="5">TOTAL</td>
+                <td rowspan="3">total scolarité</td>
+                <td>Echeance</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td>Eche</td>
+                <td rowspan="3">Total solde</td>
+             
+        </tr>
+        <tr>
+                <td>Paiement</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+                <td>Pai</td>
+               
+        </tr>
+        <tr>
+                <td>Différence</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                <td>Diff</td>
+                
+        </tr>
+            </tfoot>
+		</table>
+	<footer>
+		<h5 style="text-align:right">Imprimé le
+			{{ "now"|date("d/m/Y") }}
+			à
+			{{ "now"|date("H:i:s") }}
+
+		</h5>
+	</footer>
+</html>

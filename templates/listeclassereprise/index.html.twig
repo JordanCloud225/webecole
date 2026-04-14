@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Nombre d'étudiants!{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row ">
+			<div class="col-md-3">
+				<a href="{{ path('app_contactetudiant') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Liste de classe </button></a>
+			</div>
+			<div class="col-md-3">
+				<a href="{{ path('app_listeclassereprise') }}"><button class="btn btn-info"><i class="fa fa-plus"></i> Liste de classe reprise</button></a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

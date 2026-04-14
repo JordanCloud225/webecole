@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modaliteinscriptioncomplet{% endblock %}
+
+{% block body %}
+    <h1>Modaliteinscriptioncomplet</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ modaliteinscriptioncomplet.id }}</td>
+            </tr>
+            <tr>
+                <th>Code</th>
+                <td>{{ modaliteinscriptioncomplet.code }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ modaliteinscriptioncomplet.type }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ modaliteinscriptioncomplet.createdAt ? modaliteinscriptioncomplet.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ modaliteinscriptioncomplet.updatedAt ? modaliteinscriptioncomplet.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ modaliteinscriptioncomplet.deletedAt ? modaliteinscriptioncomplet.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ modaliteinscriptioncomplet.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ modaliteinscriptioncomplet.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ modaliteinscriptioncomplet.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_modaliteinscriptioncomplet_index') }}">back to list</a>
+
+    <a href="{{ path('app_modaliteinscriptioncomplet_edit', {'id': modaliteinscriptioncomplet.id}) }}">edit</a>
+
+    {{ include('modaliteinscriptioncomplet/_delete_form.html.twig') }}
+{% endblock %}

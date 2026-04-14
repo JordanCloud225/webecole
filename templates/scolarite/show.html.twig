@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Scolarite{% endblock %}
+
+{% block body %}
+    <h1>Scolarite</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ scolarite.id }}</td>
+            </tr>
+            <tr>
+                <th>Fraisinscription1</th>
+                <td>{{ scolarite.fraisinscription1 }}</td>
+            </tr>
+            <tr>
+                <th>Fraisinscription2</th>
+                <td>{{ scolarite.fraisinscription2 }}</td>
+            </tr>
+            <tr>
+                <th>Scolarite1</th>
+                <td>{{ scolarite.scolarite1 }}</td>
+            </tr>
+            <tr>
+                <th>Scolarite2</th>
+                <td>{{ scolarite.scolarite2 }}</td>
+            </tr>
+            <tr>
+                <th>Scolarite3</th>
+                <td>{{ scolarite.scolarite3 }}</td>
+            </tr>
+            <tr>
+                <th>Scolarite34</th>
+                <td>{{ scolarite.scolarite34 }}</td>
+            </tr>
+            <tr>
+                <th>Scolarite35</th>
+                <td>{{ scolarite.scolarite35 }}</td>
+            </tr>
+            <tr>
+                <th>Scolarite6</th>
+                <td>{{ scolarite.scolarite6 }}</td>
+            </tr>
+            <tr>
+                <th>Scolarite7</th>
+                <td>{{ scolarite.scolarite7 }}</td>
+            </tr>
+            <tr>
+                <th>Scolarite8</th>
+                <td>{{ scolarite.scolarite8 }}</td>
+            </tr>
+            <tr>
+                <th>Fraisdivers</th>
+                <td>{{ scolarite.fraisdivers }}</td>
+            </tr>
+            <tr>
+                <th>Scolarite</th>
+                <td>{{ scolarite.scolarite }}</td>
+            </tr>
+            <tr>
+                <th>Fraisinscription</th>
+                <td>{{ scolarite.fraisinscription }}</td>
+            </tr>
+            <tr>
+                <th>Cycle</th>
+                <td>{{ scolarite.cycle }}</td>
+            </tr>
+            <tr>
+                <th>Codeniveau</th>
+                <td>{{ scolarite.codeniveau }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ scolarite.createdAt ? scolarite.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ scolarite.updatedAt ? scolarite.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>DeletedAt</th>
+                <td>{{ scolarite.deletedAt ? scolarite.deletedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedBy</th>
+                <td>{{ scolarite.createdBy }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedBy</th>
+                <td>{{ scolarite.updatedBy }}</td>
+            </tr>
+            <tr>
+                <th>DeletedBy</th>
+                <td>{{ scolarite.deletedBy }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_scolarite_index') }}">back to list</a>
+
+    <a href="{{ path('app_scolarite_edit', {'id': scolarite.id}) }}">edit</a>
+
+    {{ include('scolarite/_delete_form.html.twig') }}
+{% endblock %}

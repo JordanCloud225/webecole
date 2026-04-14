@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Libelle transport index{% endblock %}
+
+{% block body %}
+    {% for label, messages in app.flashes(['success', 'warning']) %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+
+                <div class="text-black">
+                    {{ message }}
+                </div>
+
+            </div>
+
+        {% endfor %}
+    {% endfor %}
+
+
+
+
+ <p class="mb-2"><a href="{{ path('app_libelletransport_new') }}"><button class="btn btn-info"><i class="fa fa-list"></i> Nouveau</button></a></p>
+    <table id="myTable" class="table table-sm table-bordered table-striped table-hover display" style="width:100%">
+               <thead class="bg-primary text-white text-bold">
+
+            <tr> 
+        
+                <th>Libellé transport</th>
+           
+                <th>Modifier</th>
+                <th>Supprimer</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for libelletransport in libelletransports %}
+            <tr>
+       
+                <td>{{ libelletransport.libelle }}</td>
+     
+                <td> 
+                  
+                    <a href="{{ path('app_libelletransport_edit', {'id': libelletransport.id}) }}"><span style="font-size: 1em; color: Dodgerblue;">
+                                      
+                                     <button class="update btn btn-sm btn-success"><i class="fa fa-edit"></i></button></a> 
+                      
+            
+                  </div>
+                    <td> 
+
+                                      
+                          <form method="post" action="{{ path('app_libelletransport_delete', {'id': libelletransport.id}) }}" onsubmit="return confirm('Voulez-vous supprimer?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ libelletransport.id) }}">
+                                       <button class="delete btn btn-sm btn-danger">
+                                       <i class="fa fa-trash"></i>
+                                    </button>
+                                </form>
+                </td>
+            </tr>
+    
+        {% endfor %}
+        </tbody>
+    </table>
+
+ 
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+      <script type="text/javascript">
+
+          $(document).ready(function () {
+
+              $('#myTable').DataTable({
+
+                  layout: {
+                      topStart: {
+                          pageLength: {
+                              menu: [5, 10, 25, 50, 100]
+                          },
+                          buttons: {
+                              buttons:['copy','excel', 'pdf','colvis']
+                          }
+
+                      }
+                  },
+                  language: {
+                      url: '{{ asset("DataTables/fr-FR.json") }}',
+                  }
+              });
+          });
+
+
+      </script>
+{% endblock %}

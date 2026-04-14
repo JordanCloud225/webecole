@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello ListescolariteController!
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="row">
+			{{ form_start(form, {'attr': {'target': '_blank'}}) }}
+			<fieldset style="border: 1px solid #0d6efd;">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Liste des inscrits à la formation</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<h2>Année et Formation</h2>
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+							<div class="row align-items-start">
+								<div class="form-group mx-auto col-md-4">
+									<label class="text-size">Annee scolaire</label>
+									{{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}})}}
+								</div>
+								<div class="row">
+									<button type="submit" class="mx-auto col-md-2  btn bt-md btn-success fa fa-search" name="action" value="liste">Liste</button>
+									<button type="submit" class="mx-auto col-md-2  btn bt-md btn-success fa fa-search" name="action" value="relance">Relance</button>
+									<button type="submit" class="mx-auto col-md-2  btn bt-md btn-success fa fa-search" name="action" value="Solde">Solde</button>
+								</div>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+			</fieldset>
+			{{ form_end(form) }}
+		</div>
+	</div>
+{% endblock %}

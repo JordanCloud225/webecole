@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Paiement{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <div class="form-group row">
+            <div class=" offset-5 col-sm-12 col-md-12 offset-5">
+                <span style="background-color:blue;color:white;width:300px;"><h1 class="text-black"><b><u>FICHE DE PAIE</u></b></h1></span>
+            </div>
+        </div>
+
+
+        {{ include('paiement/_form.html.twig') }}
+
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('Dataset.js') }}"></script>
+    <script type="text/javascript">
+        var rows   = []
+        var mtanterieur = 0
+        var nom = ''
+        var prenom = ''
+
+        $(document).ready(function(){
+
+
+            $("#paiement_matricule").on("change",function (event){
+                event.preventDefault()
+                let matricule = $("#paiement_matricule").val();
+                let annee     = $("#paiement_anneescolaire").val();
+                let url =  '{{ path('paiement_student_etudiant') }}'
+
+                paiementData(url,matricule,annee)
+            })
+            $("#paiement_modepaiement").on("click",function (){
+              if($("#paiement_modepaiement_1").is(":checked")){
+                  $("#paiement_numcheque").show()
+                  $("#paiement_cheque").show()
+                  $("#paiement_numcptevirement").hide()
+                  $("#paiement_virement").hide()
+                  $("#paiement_banque").show()
+                  $("#paiement_banques").show()
+              }else if ($("#paiement_modepaiement_2").is(":checked")) {
+                  $("#paiement_numcheque").hide()
+                  $("#paiement_cheque").hide()
+                  $("#paiement_numcptevirement").show()
+                  $("#paiement_virement").show()
+                  $("#paiement_banque").show()
+                  $("#paiement_banques").show()
+
+              }else{
+                  $("#paiement_numcheque").hide()
+                  $("#paiement_cheque").hide()
+                  $("#paiement_numcptevirement").hide()
+                  $("#paiement_virement").hide()
+                  $("#paiement_banque").hide()
+                  $("#paiement_banques").hide()
+              }
+            })
+            // $("#paiement_modepaiement_2").on("click",function () {
+            //     if ($("#paiement_modepaiement_2").is(":checked")) {
+            //         $("#paiement_numcheque").hide()
+            //         $("#paiement_cheque").hide()
+            //         $("#paiement_numcptevirement").show()
+            //         $("#paiement_virement").show()
+            //         $("#paiement_banque").show()
+            //     }
+            //
+            // })
+
+        });
+    </script>
+
+{% endblock %}

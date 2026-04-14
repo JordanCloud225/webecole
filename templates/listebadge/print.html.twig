@@ -1,0 +1,100 @@
+<!DOCTYPE html>  
+<html>  
+<head>  
+    <meta charset="UTF-8">  
+    <title>Liste Badge</title>  
+    <style>  
+        /* Styles spécifiques pour l'impression */  
+        body {  
+            font-family: Arial, sans-serif;  
+        }  
+        h1 {  
+            text-align: center;  
+            margin: 20px 0;  
+        }  
+        .header {  
+            text-align: center;  
+            margin-bottom: 30px;  
+        }  
+        table {  
+            width: 100%;  
+            border-collapse: collapse;  
+        }  
+        table, th, td {  
+            border: 1px solid black;  
+        }  
+        th, td {  
+            padding: 8px;  
+            text-align: left;  
+        }  
+        th {  
+            background-color: #f2f2f2;  
+        }  
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .info {
+            border:none;
+            width: 400px;
+            text-align: left;
+            padding-top: 25px;		
+            font-size: 16px;		
+            font-family: Georgia, 'Times New Roman', Times, serif;		
+            color:rgb(106, 6, 95);		
+            }
+        .logo {
+            border:none;
+            width: 250px;
+            text-align: right;
+            font-size: 18px;
+        }
+    </style>  
+</head>  
+<body>  
+    <table style="padding-bottom: 20px; border:none;">  
+        <tr>
+            <td style="text-align:left; border:none;" colspan="4">Titre: {{ annee }}</td>
+            <td style="text-align:center; border:none;" colspan="3">PERIODE DU{{  datdeb|date('d/m/y')  }} AU {{  datfin|date('d/m/y')  }}</td>
+            <td style="text-align:right; border:none;" colspan="3">{{ filiere }}</td>
+        </tr>
+    </table>  
+    <table>  
+        <thead>  
+            <tr>  
+                <th>N° Matricule</th>  
+                <th>Nom etudiant</th>  
+                <th>Prénoms etudiant</th>  
+                <th>Genre etudiant</th>  
+                <th>Date Naissance</th>  
+                <th>Lieu Naissance</th>  
+                <th>Nationalité</th>  
+                <th>Code Filière</th>  
+                <th>Niveau</th>  
+                <th>Code Classe</th>  
+            </tr>  
+        </thead>  
+        <tbody>  
+        {% for inscriptions in inscription %}  
+            <tr>  
+                <td>{{ inscriptions.etudiants ? inscriptions.etudiants.matetud }}</td>  
+                <td>{{ inscriptions.etudiants ? inscriptions.etudiants.nometud }}</td>  
+                <td>{{ inscriptions.etudiants ? inscriptions.etudiants.prenometud }}</td>  
+                <td>{{ inscriptions.etudiants ? inscriptions.etudiants.genreetud }}</td>  
+                <td>{{ inscriptions.etudiants ? inscriptions.etudiants.datenaiss|date("d/m/Y") }}</td>  
+                <td>{{ inscriptions.etudiants ? inscriptions.etudiants.lieunaiss }}</td>  
+                <td>{{ inscriptions.etudiants ? inscriptions.etudiants.nationalite }}</td>  
+                <td>{{ inscriptions.filieres ? inscriptions.filieres.codefiliere }}</td>  
+                <td>{{ inscriptions.niveaus ? inscriptions.niveaus.libelleniveau }}</td>  
+                <td>{{ inscriptions.codclass }}</td>  
+            </tr>  
+        {% else %}  
+            <tr>  
+                <td colspan="8">Aucun étudiant trouvé</td>  
+            </tr>  
+        {% endfor %}  
+        </tbody>  
+    </table>  
+    <h5 style="text-align:right">Imprimé le	{{ "now"|date("d/m/Y") }} à	{{ "now"|date("H:i:s") }}</h5>
+</body>  
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>LETTRE DE RELANCE</title>
+		{% block stylesheets %}
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: 17px;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+                     text-align: center;
+                   
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+                    text-align: center;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+
+				.gray {
+					font-size: 20px;
+				}
+				.container {
+					display:flex;
+				}
+				.droite{
+					width: 30%;
+					height: 150px;
+					float: right;
+				}
+				.gauche{
+					width: 70%;
+					height: 150px;
+					float: left;
+				}
+			</style>
+		{% endblock %}
+	</head>
+	{% for inscriptions in inscription %}
+	<br>
+		<table style = "width:100%">
+			<tr class="row align-items-start">
+				<td class="col offset-2" colspan="7">
+				<img width="70px" height="50px" src="{{ base_url }}" alt="Mon logo" ><span style="padding-bottom:10px;">Institut Universitaire d'Abidjan</span>
+				</td>
+				<td style="vertical-align: right;height: 50px;" class="col" colspan="4">
+					Année Scolaire : {{  annee  }}
+				</td>
+			</tr>
+			<tr>
+				<td colspan="10" class="heading">LETTRE DE RELANCE</td>
+			</tr>
+            <tr>
+				<td colspan="10" >    Sauf erreur ou omission de notre part, les parents de l'étudiant(e) :</td>
+			</tr>
+            <tr>
+				<td colspan="10">{{  inscriptions.matetud  }}, {{ inscriptions.nometud }} {{ inscriptions.prenometud }}</td>
+			</tr>
+            <tr>
+				<td >en classe de {{  inscriptions.codclass  }}</td>
+			</tr>
+            <tr>
+				<td colspan="10">sont priés de s'acquiter de la somme de {{  inscriptions.reste  }} FCFA</td>
+			</tr>
+            <tr>
+				<td colspan="10">pour solder: SCOLARITE au titre de l'année {{ annee }} avant la date {{  datedelai|date("d/m/Y")  }}</td>
+			</tr>
+		</table>
+	<h3>Bilan Règlement</h3>
+	<div class="container">
+		<div class="droite"><h4> LE COMPTABLE</h4></div>
+		<div class="gauche">
+			<table width="65%" class="bordered">
+				<tbody>
+					<tr>
+						<td>
+							<strong>NET A PAYER</strong>
+						</td>
+						<td class="heading ">
+							<strong>{{  inscriptions.montant  }}</strong>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>TOTAL PAYE A CE JOUR</strong>
+						</td>
+						<td class="heading ">
+							<strong>{{  inscriptions.totalpaye  }}</strong>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<strong>RESTE A PAYER</strong>
+						</td>
+						<td class="heading ">
+							<strong>{{  inscriptions.reste  }}</strong>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+		
+		<footer>
+			<div style="text-align:right">Tél:(225)0102030405     	{{ "now"|date("d/m/Y") }}</div>
+        <span>..............................................................................................................................................................</span>
+        </footer>
+		{% endfor %}
+</html>

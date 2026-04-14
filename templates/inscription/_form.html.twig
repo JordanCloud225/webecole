@@ -1,0 +1,265 @@
+{{ form_start(form) }}
+{#     {% for message in app.flashes('message') %}#}
+{#         <div class="primary">#}
+{#             {{ message }}#}
+{#         </div>#}
+{#     {% endfor %}#}
+<style>
+    .fieldsets{
+        border: 1px solid #0e5a62;
+        padding-left: 50px;
+    }
+</style>
+
+<div class="row">
+    <div id="loader" style="display: none;"></div>
+</div>
+<fieldset style="border: 1px solid #0d6efd;">
+    <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Inscription &eacute;tudiant</legend>
+    <div class="container-fluid m-2">
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="matricule">Matricule</label>
+                {{ form_widget(form.etudiants, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="nom">Nom</label>
+                {{ form_widget(form.nometud, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="prenom">Pr&eacutenom(s)</label>
+                {{ form_widget(form.prenometud, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="date">Date</label>
+                {{ form_widget(form.dateinscription, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="anneeacademique">Année académique</label>
+                {{ form_widget(form.anneescolaires, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="niveau">Niveau</label>
+                {{ form_widget(form.niveaus, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="filiere">Filière</label>
+                {{ form_widget(form.filieres, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="classe">Classe</label>
+                {{ form_widget(form.codclass, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="groupe">Groupe</label>
+                {{ form_widget(form.codegroupclass, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 offset-3 col-md-3">
+                <label class="text-size text-primary" id="montantinscription">MONTANT</label>
+                {{ form_widget(form.montant, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size text-primary" id="soldeinscription">SOLDE</label>
+                {{ form_widget(form.solde, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+        </div>
+    </div>
+</fieldset>
+<fieldset style="border: 1px solid #0d6efd;">
+    <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Modalit&eacute;</legend>
+    <div class="container-fluid m-2">
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="modalite">Modalit&eacute;</label>
+                {{ form_widget(form.modalites, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size" id="fraisinscription">Frais d'inscription</label>
+                {{ form_widget(form.montinscription, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size">Scolarit&eacute;</label>
+                {{ form_widget(form.montantscolarite, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size">Solde ant&eacute;rieur</label>
+                {{ form_widget(form.soldeant, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size text-success">Pourcentage</label>
+                {{ form_widget(form.pourcentage, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size text-success">Montant remise</label>
+                {{ form_widget(form.mtremise, {'attr':{'class':'form-control input'}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size text-success">Reduction</label>
+                {{ form_widget(form.mtreduction, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+            <div class="form-group col-sm-6 col-md-3">
+                <label class="text-size text-success">Autoris&eacute; par</label>
+                {{ form_widget(form.autoriserpar, {'attr':{'class':'form-control input','placeholder':''}}) }}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <fieldset class="fieldsets">
+                    <legend>STATUT</legend>
+                    <div class="row"  style="font-weight: bold;color: #771e1a;font-size: 18px;">
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.enattenteaffect, {'attr':{'class':'form-check-input'}}) }}
+                                {{ form_label(form.enattenteaffect, 'En Attente affectation',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.nonoriente, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.nonoriente, 'Privé(e)',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.oriente, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.oriente, 'Affecté(e)',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.retardinscription, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.retardinscription, 'Retard inscription',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.orienteing, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.orienteing, 'Affecté(e) Ingénieur',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.inscription, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.inscription, 'Inscription',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row"  style="font-weight: bold;color: #771e1a;font-size: 18px;">
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.reinscription, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.reinscription, 'Réinscription',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.inscriptionprovisoire, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.inscriptionprovisoire, 'Inscription provisoire',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.formatcontligne, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.formatcontligne, 'Formation continue(cours en ligne)',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check" style="font-weight: bold;">
+                                {{ form_widget(form.formationcontinuesoir, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.formationcontinuesoir, 'Formation continue(cours en soir)',{'label_attr':{'class':'form-check-label text-bold','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row"  style="font-weight: bold;color: #771e1a;font-size: 18px;">
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.etudiantmilitaire, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.etudiantmilitaire, 'Etudiant Spécial 1/2',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check">
+                                {{ form_widget(form.etudiantmilitaire1, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.etudiantmilitaire1, 'Etudiant Spécial 1/5',{'label_attr':{'class':'form-check-label','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+{#                        <div class="col-sm-12 col-md-2">#}
+{#                            <div class="form-check">#}
+{#                                {{ form_widget(form.frais1, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}#}
+{#                                {{ form_label(form.frais1, 'Frais 1',{'label_attr':{'class':'form-check-label text-info','id':'flexCheckDefault'}}) }}#}
+
+{#                            </div>#}
+{#                        </div>#}
+{#                        <div class="col-sm-12 col-md-2">#}
+{#                            <div class="form-check" style="font-weight: bold;">#}
+{#                                {{ form_widget(form.frais2, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}#}
+{#                                {{ form_label(form.frais2, 'Frais 2',{'label_attr':{'class':'form-check-label text-bold text-info','id':'flexCheckDefault'}}) }}#}
+
+{#                            </div>#}
+{#                        </div>#}
+                        <div class="col-sm-12 col-md-2">
+                            <div class="form-check" style="font-weight: bold;">
+                                {{ form_widget(form.soutenance, {'attr':{'class':'form-check-input','id':'flexCheckDefault'}}) }}
+                                {{ form_label(form.soutenance, 'Soutenance',{'label_attr':{'class':'form-check-label text-bold','id':'flexCheckDefault'}}) }}
+
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+        </div>
+
+    </div>
+</fieldset>
+
+<div class="row pt-2 m-2 mb-2">
+    <div class="col-md-2">
+        {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}
+    </div>
+
+    <div class="col-md-2">
+        <a href="{{ path('app_inscription_index') }}" class="btn btn-primary"><i class=" fa fa-list"></i> Afficher la liste</a>
+    </div>
+</div>
+{{ form_end(form) }}
+
+

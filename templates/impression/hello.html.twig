@@ -1,0 +1,130 @@
+
+
+<table>
+    <tr>
+        <td class="align-gauche" style="width: 75px;"><img width="70px" height="70px" src="{{ base_url }}" alt="Mon logo"></td>
+        <td>
+            <span style="vertical-align: center;height: 70px;" class="align-gauche">{{ siteiua.designation }}</span></td>
+        1
+        <td class="align-droite">Année scolaire : {{ paiement.codeanneescolaire }}</td>
+    </tr>
+    <tr>
+        <td colspan="3" class="align-gauche">{{ siteiua.telsite }}</td>
+
+    </tr>
+
+</table>
+<table>
+    <tr>
+        <td class="align-gauche">{{ siteiua.adresse }}</td>
+
+        <td class="align-center">Réçu N° : {{ paiement.id }}</td>
+        <td class="align-droite">Abidjan, le {{ "now"|date("d-m-Y H:i:s") }} </td>
+    </tr>
+</table>
+<br>
+<div class="cadre">
+    <table>
+        <tr>
+            <td>Matricule</td>
+            <td>:</td>
+            <td>{{ etudiant.matetud }}</td>
+            <td>
+
+                {% if inscriptions.inscription == 1 %}
+                    <div class="items">
+                        <input type="checkbox" checked>
+                        <label class="item1">Inscription</label>
+                    </div>
+
+                {% else %}
+                    <span>Inscription : <input type="checkbox" readonly></span>
+                {% endif %}
+            </td>
+            <td>
+                {% if inscriptions.reinscription == 1 %}
+                    <span>Réinscription : <input type="checkbox" checked readonly></span>
+                {% else %}
+                    <span>Réinscription : <input type="checkbox" readonly></span>
+                {% endif %}
+            </td>
+            <td>Statut: {{ etudiant.statut }}</td>
+            <td>&nbsp;</td>
+
+        </tr>
+        <tr>
+            <td class="label">Nom</td>
+            <td>:</td>
+            <td colspan="4">{{ etudiant.nometud }}</td>
+
+
+        </tr>
+        <tr>
+            <td class="label">Prénom(s)</td>
+            <td>:</td>
+            <td colspan="4">{{ etudiant.prenometud }}</td>
+        </tr>
+        <tr>
+            <td class="label">Classe</td>
+            <td>:</td>
+            <td colspan="4">{{ paiement.codclass }}</td>
+
+
+        </tr>
+
+    </table>
+</div>
+<div class="cadre">
+    <table>
+        <tr>
+            <td style="width: 50%;">Montant versé en chiffres :</td>
+            <td style="width: 50%;" class="bg-label">
+
+                <div>{{ paiement.montantverse }}</div>
+
+            </td>
+        </tr>
+        <tr>
+            <td>Montant versé en lettre :</td><td>{{ paiement.mtlettre }}</td>
+        </tr>
+        <tr>
+            <td>Mode : {{ paiement.modepaiement | upper }}</td>
+
+            {% if  mode  == 'cheque' %}
+                <td>
+                    N° : {{ paiement.numcheque }}
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    Banque :{{ paiement.banque }}
+                </td>
+
+            {% elseif mode == 'virement' %}
+                <td>
+                    N° : {{ paiement.numcptevirement }}
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    Banque : {{ paiement.banque }}
+                </td>
+            {% else %}
+
+            {% endif %}
+        </tr>
+        <tr>
+            <td>En règlement </td>
+            <td>{{ paiement.enreglemt }}</td>
+        </tr>
+        <tr>
+            <td>Reste à payer :</td>
+            <td style="width: 50%;" class="bg-label">{{ solde }}</td>
+        </tr>
+
+        <br>
+
+
+    </table>
+
+</div>
+<table>
+    <tr>
+        <td><span style="font-weight: bold;">NB :</span>Exiger et conserver tous les reçus de vos règlements</td>
+        <td style="text-align: center;"><span style="font-weight: bold;">Caissier(e)</span></td>
+    </tr>
+</table>

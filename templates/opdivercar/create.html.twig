@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription car{% endblock %}
+{% block body %}
+	<div class="container">
+		<div class="row">
+			{{ form_start(form) }}
+			<fieldset style="border: 1px solid #0d6efd;">
+				<legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Fiche de nouvel inscription car</legend>
+				<div class="container-fluid m-2">
+					<div class="row">
+						<fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+							<div class="row align-items-start">
+								<div class="form-group col-md-4">
+									<label class="text-size">Années scolaires</label>
+									{{ form_widget(form.codannscol, {'attr':{'class':'form-control input'}})}}
+								</div>
+									<div class="form-group col-md-4">
+										<label class="text-size">Itineraire</label>
+										{{ form_widget(form.itineraire, {'attr':{'class':'form-control input'}})}}
+									</div>
+									<div class="form-group col-md-4">
+										<label class="text-size">Matricule</label>
+										{{ form_widget(form.matetud, {'attr':{'class':'form-control input'}})}}
+									</div>
+							</div>
+								<div class="row align-items-start">
+									<div class="form-group col-md-4">
+										<label class="text-size">Nom</label>
+										{{ form_widget(form.nom, {'attr':{'class':'form-control input'}}) }}
+									</div>
+									<div class="form-group col-md-4">
+										<label class="text-size">Prenoms</label>
+										{{ form_widget(form.prenoms, {'attr':{'class':'form-control input'}}) }}
+									</div>
+									<div class="form-group col-md-4">
+										<label class="text-size">Date</label>
+										{{ form_widget(form.dates, {'attr':{'class':'form-control input'}}) }}
+									</div>
+								</div>
+									<div class="row align-items-start">
+										<div class="form-group col-md-3">
+											<label class="text-size">Versement</label>
+											{{ form_widget(form.montantverse, {'attr':{'class':'form-control input'}}) }}
+										</div>
+										<div class="form-group col-md-3">
+											<label class="text-size">Montant</label>
+											{{ form_widget(form.mtmontant, {'attr':{'class':'form-control input'}}) }}
+										</div>
+										<div class="form-group col-md-3">
+											<label class="text-size">Solde</label>
+											{{ form_widget(form.numrecu, {'attr':{'class':'form-control input'}}) }}
+										</div>
+										<div class="form-group col-md-3">
+											<label class="text-size">Total payé</label>
+											{{ form_widget(form.coderecu, {'attr':{'class':'form-control input'}}) }}
+										</div>
+									</div>
+								</fieldset>
+								<H2>Mode de Paiement</h2>
+								<fieldset class="fieldsets mb-2" style="border: 1px solid; padding-left: 50px;">
+									<div class="row align-items-start">
+										<div class="form-group col">
+											{{ form_widget(form.espece)}}
+											<label class="text-size">Espèce</label>
+										</div>
+										<div class="form-group col">
+											{{ form_widget(form.cheque)}}
+											<label class="text-size">Chèque</label>
+										</div>
+										<div class="form-group col">
+											{{ form_widget(form.virement)}}
+											<label class="text-size">Virement</label>
+										</div>
+										<div class="form-group col">
+											{{ form_widget(form.autres)}}
+											<label class="text-size">Autres</label>
+										</div>
+										<div class="form-group col">
+											<label class="text-size">N°cheque</label>
+											{{ form_widget(form.numcheque, {'attr':{'class':'form-control  input'}})}}
+										</div>
+										<div class="form-group col">
+											<label class="text-size">Banque</label>
+											{{ form_widget(form.banque, {'attr':{'class':'form-control  input'}})}}
+										</div>
+										<div class="form-group col">
+											<label class="text-size">N°Virement</label>
+											{{ form_widget(form.nuvirement, {'attr':{'class':'form-control  input'}})}}
+										</div>
+									</div>
+										<div class="form-group mx-auto col-md-10">
+											<label class="text-size">Montant versé en lettres</label>
+											{{ form_widget(form.mtlettre, {'attr':{'class':'form-control  input'}})}}
+										</div>
+									</div>
+								</fieldset>
+							</div>
+						</div><br><br>
+						<div class="offset-2">
+							<button type="submit" class="col-md-2 btn bt-md btn-success fa fa-print" name="action" value="ok">Valider</button>
+						</div>
+					</fieldset>
+					{{ form_end(form) }}
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('Dataset.js') }}"></script>
+    <script type="text/javascript">
+        var rows   = []
+        $(document).ready(function() {
+    $("#opdivercar_matetud").on("change", function(event) {
+        event.preventDefault();
+        let matricule = $(this).find('option:selected').text();
+        let url = '{{ path('verify_student_etudiants') }}';
+        verifyDatasopdivercar(url, matricule);
+    });
+    });
+	function verifyDatasopdivercar(url, data){
+    jQuery.ajax({
+        type: "POST",
+        url: url,
+        cache: false,
+        data:  {'mat': data },
+        success: function (reponse) {
+            if (reponse.code === 3) {
+                $("#loader").hide();
+                alert(reponse.message);
+
+            }else if(reponse.code === 2){
+                nom = reponse.nom;
+                prenom = reponse.prenom;
+                $('#opdivercar_nom').val(nom)
+                $('#opdivercar_prenoms').val(prenom)
+            }else if (reponse.code === 1) {
+                $("#loader").hide();
+                alert(reponse.message);
+            }
+
+        },
+        error: function (err) {
+            $("#loader").hide();
+        },
+        beforeSend: function () {
+            $("#loader").show();
+        },
+        complete: function () {
+            $("#loader").hide();
+        }
+})
+}
+    </script>
+
+{% endblock %}

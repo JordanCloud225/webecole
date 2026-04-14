@@ -1,0 +1,498 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+    <h1>Inscription</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ inscription.id }}</td>
+            </tr>
+            <tr>
+                <th>Codclass</th>
+                <td>{{ inscription.codclass }}</td>
+            </tr>
+            <tr>
+                <th>Nometud</th>
+                <td>{{ inscription.nometud }}</td>
+            </tr>
+            <tr>
+                <th>Prenometud</th>
+                <td>{{ inscription.prenometud }}</td>
+            </tr>
+            <tr>
+                <th>Dateinscription</th>
+                <td>{{ inscription.dateinscription ? inscription.dateinscription|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Codannecompo</th>
+                <td>{{ inscription.codannecompo }}</td>
+            </tr>
+            <tr>
+                <th>Remise</th>
+                <td>{{ inscription.remise }}</td>
+            </tr>
+            <tr>
+                <th>Montant</th>
+                <td>{{ inscription.montant }}</td>
+            </tr>
+            <tr>
+                <th>Solde</th>
+                <td>{{ inscription.solde }}</td>
+            </tr>
+            <tr>
+                <th>Oriente</th>
+                <td>{{ inscription.oriente ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Redoublant</th>
+                <td>{{ inscription.redoublant ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Priseencharge</th>
+                <td>{{ inscription.priseencharge ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Enattente</th>
+                <td>{{ inscription.enattente ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Redouble</th>
+                <td>{{ inscription.redouble ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Nonredouble</th>
+                <td>{{ inscription.nonredouble ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Concours</th>
+                <td>{{ inscription.concours ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Orientations</th>
+                <td>{{ inscription.orientations }}</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{{ inscription.statut }}</td>
+            </tr>
+            <tr>
+                <th>Inscription</th>
+                <td>{{ inscription.inscription ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Reinscription</th>
+                <td>{{ inscription.reinscription ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Red</th>
+                <td>{{ inscription.red ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Nat</th>
+                <td>{{ inscription.nat }}</td>
+            </tr>
+            <tr>
+                <th>Nerouble</th>
+                <td>{{ inscription.nerouble ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Nred</th>
+                <td>{{ inscription.nred ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Modulationsins</th>
+                <td>{{ inscription.modulationsins }}</td>
+            </tr>
+            <tr>
+                <th>Filiere</th>
+                <td>{{ inscription.filiere }}</td>
+            </tr>
+            <tr>
+                <th>Nfactins</th>
+                <td>{{ inscription.nfactins }}</td>
+            </tr>
+            <tr>
+                <th>Echeancej</th>
+                <td>{{ inscription.echeancej }}</td>
+            </tr>
+            <tr>
+                <th>Echeancef</th>
+                <td>{{ inscription.echeancef }}</td>
+            </tr>
+            <tr>
+                <th>Echeancem</th>
+                <td>{{ inscription.echeancem }}</td>
+            </tr>
+            <tr>
+                <th>Echeancea</th>
+                <td>{{ inscription.echeancea }}</td>
+            </tr>
+            <tr>
+                <th>Echeancemai</th>
+                <td>{{ inscription.echeancemai }}</td>
+            </tr>
+            <tr>
+                <th>Echeancejuin</th>
+                <td>{{ inscription.echeancejuin }}</td>
+            </tr>
+            <tr>
+                <th>Echeancejuill</th>
+                <td>{{ inscription.echeancejuill }}</td>
+            </tr>
+            <tr>
+                <th>Echeanceaout</th>
+                <td>{{ inscription.echeanceaout }}</td>
+            </tr>
+            <tr>
+                <th>Echeancesept</th>
+                <td>{{ inscription.echeancesept }}</td>
+            </tr>
+            <tr>
+                <th>Echeanceoct</th>
+                <td>{{ inscription.echeanceoct }}</td>
+            </tr>
+            <tr>
+                <th>Echeancenov</th>
+                <td>{{ inscription.echeancenov }}</td>
+            </tr>
+            <tr>
+                <th>Echeancedec</th>
+                <td>{{ inscription.echeancedec }}</td>
+            </tr>
+            <tr>
+                <th>Pourcentage</th>
+                <td>{{ inscription.pourcentage }}</td>
+            </tr>
+            <tr>
+                <th>Mtremise</th>
+                <td>{{ inscription.mtremise }}</td>
+            </tr>
+            <tr>
+                <th>Mtlettre</th>
+                <td>{{ inscription.mtlettre }}</td>
+            </tr>
+            <tr>
+                <th>Mtreduction</th>
+                <td>{{ inscription.mtreduction }}</td>
+            </tr>
+            <tr>
+                <th>Totmt</th>
+                <td>{{ inscription.totmt }}</td>
+            </tr>
+            <tr>
+                <th>Signataire</th>
+                <td>{{ inscription.signataire }}</td>
+            </tr>
+            <tr>
+                <th>Photo</th>
+                <td>{{ inscription.photo ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Extrait</th>
+                <td>{{ inscription.extrait ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Codedepart</th>
+                <td>{{ inscription.codedepart }}</td>
+            </tr>
+            <tr>
+                <th>Codecpteinscription</th>
+                <td>{{ inscription.codecpteinscription }}</td>
+            </tr>
+            <tr>
+                <th>Fraistage</th>
+                <td>{{ inscription.fraistage }}</td>
+            </tr>
+            <tr>
+                <th>Fraisannexe</th>
+                <td>{{ inscription.fraisannexe }}</td>
+            </tr>
+            <tr>
+                <th>Montantscolarite</th>
+                <td>{{ inscription.montantscolarite }}</td>
+            </tr>
+            <tr>
+                <th>Montinscription</th>
+                <td>{{ inscription.montinscription }}</td>
+            </tr>
+            <tr>
+                <th>Compteclient</th>
+                <td>{{ inscription.compteclient }}</td>
+            </tr>
+            <tr>
+                <th>Mtclient</th>
+                <td>{{ inscription.mtclient }}</td>
+            </tr>
+            <tr>
+                <th>Annevaliunit</th>
+                <td>{{ inscription.annevaliunit }}</td>
+            </tr>
+            <tr>
+                <th>Autoinscrire</th>
+                <td>{{ inscription.autoinscrire }}</td>
+            </tr>
+            <tr>
+                <th>Soldeant</th>
+                <td>{{ inscription.soldeant }}</td>
+            </tr>
+            <tr>
+                <th>Validersoldant</th>
+                <td>{{ inscription.validersoldant ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Totpayecheance</th>
+                <td>{{ inscription.totpayecheance }}</td>
+            </tr>
+            <tr>
+                <th>Autoriserremisepar</th>
+                <td>{{ inscription.autoriserremisepar }}</td>
+            </tr>
+            <tr>
+                <th>Frais1</th>
+                <td>{{ inscription.frais1 ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Frais2</th>
+                <td>{{ inscription.frais2 ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Codecptescolaire</th>
+                <td>{{ inscription.codecptescolaire }}</td>
+            </tr>
+            <tr>
+                <th>Codecpteclass</th>
+                <td>{{ inscription.codecpteclass }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ inscription.type }}</td>
+            </tr>
+            <tr>
+                <th>Rame</th>
+                <td>{{ inscription.rame ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Fonctsignataire</th>
+                <td>{{ inscription.fonctsignataire }}</td>
+            </tr>
+            <tr>
+                <th>Pcmsrs</th>
+                <td>{{ inscription.pcmsrs ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Pciua</th>
+                <td>{{ inscription.pciua ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Separe</th>
+                <td>{{ inscription.separe }}</td>
+            </tr>
+            <tr>
+                <th>Soussigner</th>
+                <td>{{ inscription.soussigner }}</td>
+            </tr>
+            <tr>
+                <th>Operateurinscription</th>
+                <td>{{ inscription.operateurinscription }}</td>
+            </tr>
+            <tr>
+                <th>Autoriserpar</th>
+                <td>{{ inscription.autoriserpar }}</td>
+            </tr>
+            <tr>
+                <th>Mtdeces</th>
+                <td>{{ inscription.mtdeces }}</td>
+            </tr>
+            <tr>
+                <th>Mtreductionapres</th>
+                <td>{{ inscription.mtreductionapres }}</td>
+            </tr>
+            <tr>
+                <th>Mtabandon</th>
+                <td>{{ inscription.mtabandon }}</td>
+            </tr>
+            <tr>
+                <th>Pertesurcreant</th>
+                <td>{{ inscription.pertesurcreant }}</td>
+            </tr>
+            <tr>
+                <th>Libdepart</th>
+                <td>{{ inscription.libdepart }}</td>
+            </tr>
+            <tr>
+                <th>Pureprisematiere</th>
+                <td>{{ inscription.pureprisematiere }}</td>
+            </tr>
+            <tr>
+                <th>Mtrepmatiere</th>
+                <td>{{ inscription.mtrepmatiere }}</td>
+            </tr>
+            <tr>
+                <th>Nbrmatiere</th>
+                <td>{{ inscription.nbrmatiere }}</td>
+            </tr>
+            <tr>
+                <th>Montantsotra</th>
+                <td>{{ inscription.montantsotra }}</td>
+            </tr>
+            <tr>
+                <th>Soldesotra</th>
+                <td>{{ inscription.soldesotra }}</td>
+            </tr>
+            <tr>
+                <th>Datesotra</th>
+                <td>{{ inscription.datesotra ? inscription.datesotra|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Mtlogements</th>
+                <td>{{ inscription.mtlogements }}</td>
+            </tr>
+            <tr>
+                <th>Mttransport</th>
+                <td>{{ inscription.mttransport }}</td>
+            </tr>
+            <tr>
+                <th>Vtrans</th>
+                <td>{{ inscription.vtrans ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Gvlogement</th>
+                <td>{{ inscription.gvlogement }}</td>
+            </tr>
+            <tr>
+                <th>Vlogemt</th>
+                <td>{{ inscription.vlogemt ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Vlogtrans</th>
+                <td>{{ inscription.vlogtrans ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Mttotsotra</th>
+                <td>{{ inscription.mttotsotra }}</td>
+            </tr>
+            <tr>
+                <th>Nonoriente</th>
+                <td>{{ inscription.nonoriente ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Enattenteaffect</th>
+                <td>{{ inscription.enattenteaffect ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Reaffecte</th>
+                <td>{{ inscription.reaffecte ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Inscriptionprovisoire</th>
+                <td>{{ inscription.inscriptionprovisoire ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Soldenegatif</th>
+                <td>{{ inscription.soldenegatif }}</td>
+            </tr>
+            <tr>
+                <th>Auteurmotif</th>
+                <td>{{ inscription.auteurmotif }}</td>
+            </tr>
+            <tr>
+                <th>Datemotif</th>
+                <td>{{ inscription.datemotif ? inscription.datemotif|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Heuremotif</th>
+                <td>{{ inscription.heuremotif ? inscription.heuremotif|date('H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Codeannereprise</th>
+                <td>{{ inscription.codeannereprise }}</td>
+            </tr>
+            <tr>
+                <th>Codeclassreprise</th>
+                <td>{{ inscription.codeclassreprise }}</td>
+            </tr>
+            <tr>
+                <th>Doublereinscript</th>
+                <td>{{ inscription.doublereinscript ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Mtconvo</th>
+                <td>{{ inscription.mtconvo }}</td>
+            </tr>
+            <tr>
+                <th>Cumulmontant</th>
+                <td>{{ inscription.cumulmontant }}</td>
+            </tr>
+            <tr>
+                <th>Cumulsold</th>
+                <td>{{ inscription.cumulsold }}</td>
+            </tr>
+            <tr>
+                <th>Mtsoldeconvo</th>
+                <td>{{ inscription.mtsoldeconvo }}</td>
+            </tr>
+            <tr>
+                <th>Faculte</th>
+                <td>{{ inscription.faculte }}</td>
+            </tr>
+            <tr>
+                <th>Departement</th>
+                <td>{{ inscription.departement }}</td>
+            </tr>
+            <tr>
+                <th>Soutenance</th>
+                <td>{{ inscription.soutenance ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Desister</th>
+                <td>{{ inscription.desister ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Formationcontinuesoir</th>
+                <td>{{ inscription.formationcontinuesoir ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Formatcontligne</th>
+                <td>{{ inscription.formatcontligne ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Etudiantmilitaire</th>
+                <td>{{ inscription.etudiantmilitaire ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Auteurajout</th>
+                <td>{{ inscription.auteurajout }}</td>
+            </tr>
+            <tr>
+                <th>Dateajout</th>
+                <td>{{ inscription.dateajout ? inscription.dateajout|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Heureajout</th>
+                <td>{{ inscription.heureajout ? inscription.heureajout|date('H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Orienteing</th>
+                <td>{{ inscription.orienteing ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Codegroupclass</th>
+                <td>{{ inscription.codegroupclass }}</td>
+            </tr>
+            <tr>
+                <th>Matetud</th>
+                <td>{{ inscription.matetud }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_inscription_index') }}">back to list</a>
+
+    <a href="{{ path('app_inscription_edit', {'id': inscription.id}) }}">edit</a>
+
+    {{ include('inscription/_delete_form.html.twig') }}
+{% endblock %}

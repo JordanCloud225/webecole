@@ -1,0 +1,202 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Liste des attestation d'inscription</title>
+		{% block stylesheets %}
+
+			<style type="text/css">
+				* {
+					font-family: Verdana, Arial, sans-serif;
+				}
+				table {
+					font-size: x-small;
+				}
+				tfoot tr td {
+					font-weight: bold;
+					font-size: x-small;
+				}
+				.bordered {
+					border: 1px solid #ddd;
+
+				}
+				.bordereds {
+					border: 5px solid #ddd;
+				}
+				.padded {
+					padding: 5px;
+					border: 1px solid #ddd;
+					font-size: 15px;
+					background-color: #fffafa;
+					text-align: center;
+				}
+				.heading {
+					background-color: #f2f2f2;
+					padding: 5px;
+					border: 1px solid #ddd;
+					text-align: center;
+				}
+				.foot {
+					font-size: 15px;
+					text-align: center;
+				}
+
+				.gray {
+					font-size: 20px;
+				}
+				.info {
+					width: 400px;
+                    text-align: left;
+                    padding-top: 25px;		
+                    font-size: 16px;		
+                    font-family: Georgia, 'Times New Roman', Times, serif;		
+                    color:rgb(106, 6, 95);		
+					}
+				.logo {
+					width: 450px;
+					text-align: right;
+					font-size: 18px;
+				}
+			</style>
+		{% endblock %}
+	</head>
+		<table>
+		<tr>
+			<td class="logo"><img width="130px" height="110px" src="{{ base_url }}" alt="Mon logo" ></td>
+
+			<td class="info"><b>Institut Universitaire D'Abidjan</b><br>{{ siteiua.designation }},{{ siteiua.adresse }}<br>{{ siteiua.emailsite }},{{ siteiua.telsite }}<br> Site Web: gestioniua.socafpesage.com</td>
+		</tr>
+	</table>
+		<table width="100%" class="bordered">
+			<thead>
+				<tr>
+
+					<th colspan="36">
+						<h1>ETAT DES RECETTES EXAMEN</h1>
+					</th>
+				</tr>
+				<tr>
+					<th colspan="36">PERIODE DU
+						{{  datdeb|date('d/m/y')  }}
+						AU
+						{{  datfin|date('d/m/y')  }}
+					</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				<tr>
+					<td class="heading" colspan="1" >
+						<strong>N°Ordre</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Code reçu</strong>
+					</td>
+					<td class="heading" colspan="2">
+						<strong>Matricule</strong>
+					</td>
+					<td class="heading" colspan="4">
+						<strong>Nom et prénoms</strong>
+					</td>
+					<td class="heading" colspan="5">
+						<strong>Montant versé</strong>
+					</td>
+					<td class="heading" colspan="5">
+						<strong>Montant espèce</strong>
+					</td>
+					<td class="heading" colspan="5">
+						<strong>Montant chèque</strong>
+					</td>
+					<td class="heading" colspan="5">
+						<strong>Montant virement</strong>
+					</td>
+					<td class="heading" colspan="5">
+						<strong>Montant montant</strong>
+					</td>
+					<td class="heading" colspan="5">
+						<strong>Numéro chèque</strong>
+					</td>
+					<td class="heading" colspan="5">
+						<strong>Banque</strong>
+					</td>
+				</tr>
+				{% for num, opdiver in  opdivers %}
+
+					<tr>
+						<td class="padded">
+							{{ num + 1 }}
+						</td>
+						<td class="padded" colspan="2">
+							{{  opdiver.numrecu  }}
+						</td>
+						<td class="padded" colspan="2">
+							{{  opdiver.matetud  }}
+						</td>
+						<td class="padded" colspan="4">
+							{{  opdiver.nom  }}
+							{{  opdiver.prenom }}
+						</td>
+						<td class="padded" colspan="5">
+							{{  opdiver.montantverse  }}
+						</td>
+						<td class="padded" colspan="5">
+							{{  opdiver.mtespece  }}
+						</td>
+						<td class="padded" colspan="5">
+							{{  opdiver.mtcheque  }}
+						</td>
+						<td class="padded" colspan="5">
+							{{  opdiver.mtvirement  }}
+						</td>
+						<td class="padded" colspan="5">
+							{{  opdiver.mtautre  }}
+						</td>
+						<td class="padded" colspan="5">
+							{{  opdiver.numcheque  }}
+						</td>
+						<td class="padded" colspan="5">
+							{{  opdiver.banque  }}
+						</td>
+					</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+		<table style="width:55%" class="bordered">
+        <thead>
+            <th colspan="4" style="text-align:center" class="heading">COMPTABILITE</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td rowspan="2" style="text-align:center" class="padded">CAISSIERE</td>
+                <td colspan="2" style="text-align:center" class="padded">CONTROLE</td>
+                <td rowspan="2" style="text-align:center" class="padded">ENREGISTREMENT</td>
+            </tr>
+            <tr>
+                <td class="padded">1 CHEF COMPTABLE ADJOINT</td>
+                <td class="padded">2 CHEF COMPTABLE</td>
+            </tr>
+            <tr>
+                <td style="height:20px" class="padded"></td>
+                <td style="height:20px" class="padded"></td>
+                <td style="height:20px" class="padded"></td>
+                <td style="height:20px" class="padded"></td>
+            </tr>
+        </tbody>
+    </table class="bordered">
+    <table style="width:18%" >
+        <tr>
+            <th style="text-align:center" class="heading">DAF</th>
+        </tr>
+        <tr>
+            <td style="height:50px" class="padded"></td>
+        </tr>
+    </table>
+	<footer>
+		<h5 style="text-align:right">Imprimé le
+			{{ "now"|date("d/m/Y") }}
+			à
+			{{ "now"|date("H:i:s") }}
+		</h5>
+	</footer>
+
+</html>

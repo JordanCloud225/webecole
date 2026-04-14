@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Typecontrat{% endblock %}
+
+{% block body %}
+    <h1>Typecontrat</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ typecontrat.id }}</td>
+            </tr>
+            <tr>
+                <th>Typecontratlibelle</th>
+                <td>{{ typecontrat.typecontratlibelle }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ typecontrat.description }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_typecontrat_index') }}">back to list</a>
+
+    <a href="{{ path('app_typecontrat_edit', {'id': typecontrat.id}) }}">edit</a>
+
+    {{ include('typecontrat/_delete_form.html.twig') }}
+{% endblock %}

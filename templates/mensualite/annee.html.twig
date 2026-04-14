@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Etudiant par classe !{% endblock %}
+
+{% block body %}
+
+<div class="example-wrapper">
+            <h1>Etudiant par classe !</h1>
+            {{ form_start(form, {'attr': {'target': '_blank'}}) }}
+    
+            <div class="form-group">
+                {{ form_label(form.anneescolaire, 'Année Scolaire') }}
+                {{ form_widget(form.anneescolaire, {'attr': {'class': 'form-control input'}}) }}
+            </div>
+             {{ form_end(form) }}
+            <button class="btn bt-md bg-info bg-gradient fa fa-print">OK...</button>
+</div>
+{% endblock %}

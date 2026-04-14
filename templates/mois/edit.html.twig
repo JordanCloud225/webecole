@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Mois{% endblock %}
+
+{% block body %}
+    <div class="container">
+    <div class="form-group row">
+        <div class="col-sm-12">
+            <h1 class="text-black">Modification dus mois</h1>
+        </div>
+    </div>
+
+
+    {{ include('mois/_form.html.twig', {'button_label': 'Update'}) }}
+
+ </div>
+{% endblock %}

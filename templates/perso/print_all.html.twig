@@ -1,0 +1,145 @@
+<!DOCTYPE html>  
+<html>  
+<head>  
+    <meta charset="UTF-8">  
+    <title> table perso </title>  
+    <style>  
+        table {  
+            width: 100%;  
+            border-collapse: collapse;  
+        }  
+        th, td {  
+            border: 1px solid #ccc;  
+            padding: 8px;  
+            text-align: left;  
+        }  
+        th {  
+            background-color: #f2f2f2;  
+        }  
+        tr:nth-child(even) {  
+            background-color: #f9f9f9;  
+        }  
+        @media print {  
+            table {  
+                page-break-inside: avoid; /* Éviter les coupures de page dans le tableau */  
+            }  
+        }  
+    </style>  
+</head>  
+<body>  
+
+<h1 style="text-align:center">table perso</h1>  
+
+<table>  
+    <thead>  
+        <tr>  
+            <th>Code Tab</th>  
+            <th>Matricule</th>  
+            <th>Nom</th>  
+            <th>Prénom</th>  
+            <th>Date Naissance</th>  
+            <th>Lieu Naissance</th>  
+            <th>Genre</th>  
+            <th>Nationalité</th>  
+            <th>N° Acte de Naissance</th>  
+            <th>Nom Père</th>  
+            <th>Prénom Père</th>  
+            <th>Profession Père</th>  
+            <th>Adresse Père</th>  
+            <th>Tél Père</th>  
+            <th>Nom Mère</th>  
+            <th>Prénom Mère</th>  
+            <th>Profession Mère</th>  
+            <th>Adresse Mère</th>  
+            <th>Tél Mère</th>  
+            <th>Nom Correspondant</th>  
+            <th>Prénom Correspondant</th>  
+            <th>Adresse Correspondant</th>  
+            <th>Téléphone Correspondant</th>  
+            <th>Matricule PC</th>  
+            <th>Bac</th>  
+            <th>Année</th>  
+            <th>Domicile</th>  
+            <th>Adresse Étude</th>  
+            <th>Lieu Travail Père</th>  
+            <th>Lieu Travail Mère</th>  
+            <th>Lieu Travail Correspondant</th>  
+            <th>Téléphone Bureau</th>  
+            <th>Téléphone Extérieur</th>  
+            <th>Matricule National</th>  
+            <th>Numéro Transfert</th>  
+            <th>Numéro SEBO</th>  
+            <th>Ancien Matricule</th>  
+            <th>Inscription</th>  
+            <th>ID Dossier</th>  
+            <th>Pièce 1</th>  
+            <th>Pièce 2</th>  
+            <th>Pièce 3</th>  
+            <th>Pièce 4</th>  
+            <th>Pièce 5</th>  
+            <th>Date Dépôt Dossier</th>  
+            <th>Année Obtention Bac</th>  
+            <th>Contact Étudiant</th>  
+            <th>Profession Mère</th>  
+            <th>Profession Correspondant</th>  
+        </tr>  
+    </thead>  
+    <tbody>  
+        {% for perso in persos %}  
+        <tr>  
+            <td>{{ perso.codetab }}</td>  
+            <td>{{ perso.matetud }}</td>  
+            <td>{{ perso.nometud }}</td>  
+            <td>{{ perso.prenetud }}</td>  
+            <td>{{ perso.datnaissetud ? perso.datnaissetud|date('Y-m-d') : 'N/A' }}</td>  
+            <td>{{ perso.lnaissetud }}</td>  
+            <td>{{ perso.genretud }}</td>  
+            <td>{{ perso.nationalite }}</td>  
+            <td>{{ perso.numactedenaiss }}</td>  
+            <td>{{ perso.nompere }}</td>  
+            <td>{{ perso.prenompere }}</td>  
+            <td>{{ perso.professionpere }}</td>  
+            <td>{{ perso.adressepere }}</td>  
+            <td>{{ perso.teldomicilpere }}</td>  
+            <td>{{ perso.nommere }}</td>  
+            <td>{{ perso.prenommere }}</td>  
+            <td>{{ perso.professionmere }}</td>  
+            <td>{{ perso.adressemere }}</td>  
+            <td>{{ perso.teldomicilemere }}</td>  
+            <td>{{ perso.nomcorrespondant }}</td>  
+            <td>{{ perso.penomcorrespondant }}</td>  
+            <td>{{ perso.adressecorrespondant }}</td>  
+            <td>{{ perso.teldomicilecorresp }}</td>  
+            <td>{{ perso.matpc }}</td>  
+            <td>{{ perso.bac }}</td>  
+            <td>{{ perso.annee }}</td>  
+            <td>{{ perso.domicile }}</td>  
+            <td>{{ perso.adresseetud }}</td>  
+            <td>{{ perso.lieutravailpere }}</td>  
+            <td>{{ perso.lieutravailmere }}</td>  
+            <td>{{ perso.lieutravailcorresp }}</td>  
+            <td>{{ perso.telbur }}</td>  
+            <td>{{ perso.telext }}</td>  
+            <td>{{ perso.matnat }}</td>  
+            <td>{{ perso.numtransfert }}</td>  
+            <td>{{ perso.numsebo }}</td>  
+            <td>{{ perso.ancienmat }}</td>  
+            <td>{{ perso.inscrire ? 'Oui' : 'Non' }}</td>  
+            <td>{{ perso.iddossier }}</td>  
+            <td>{{ perso.piece1 }}</td>  
+            <td>{{ perso.piece2 }}</td>  
+            <td>{{ perso.piece3 }}</td>  
+            <td>{{ perso.piece4 }}</td>  
+            <td>{{ perso.piece5 }}</td>  
+            <td>{{ perso.datedepotdoss ? perso.datedepotdoss|date('Y-m-d') : 'N/A' }}</td>  
+            <td>{{ perso.anneeobtentionbac }}</td>  
+            <td>{{ perso.contactetud }}</td>  
+            <td>{{ perso.professionmere }}</td>  
+            <td>{{ perso.professioncorresp }}</td>  
+        </tr>  
+        {% endfor %}  
+    </tbody>  
+</table>  
+
+</body>  
+</html>

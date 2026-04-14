@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Op Divers{% endblock %}
+
+{% block body %}
+    <h1>Op Divers Car</h1>
+
+    <a href="{{ path('app_opdivercar_create') }}" class="btn btn-primary mb-3"><i class="fa fa-plus"></i> Nouveau </a>
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered table-striped table-hover">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>Année scolaire</th>
+                    <th>N° Reçu</th>
+                    <th>Matricule</th>
+                    <th>Identifiant étudiant</th>
+                    <th>Date</th>
+                    <th>Chèque</th>
+                    <th>Espèce</th>
+                    <th>Montant versé</th>
+                    <th>Enreglmt</th>
+                    <th>Virement</th>
+                    <th>Autre</th>
+                    <th>MT Chèque</th>
+                    <th>MT Espèce</th>
+                    <th>MT Virement</th>
+                    <th>MT Autre</th>
+                    <th>Numéro Virement</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for opdiversList in opdiverscar %}
+                    <tr>
+                        <td>{{ opdiversList.codannscol }}</td>
+                        <td>{{ opdiversList.numrecu }}</td>
+                        <td>{{ opdiversList.matetud }}</td>
+                        <td>{{ opdiversList.identetud }}</td>
+                        <td>{{ opdiversList.dates ? opdiversList.dates|date('Y-m-d') : 'N/A' }}</td>
+                        <td>{{ opdiversList.cheque ? 'Oui' : 'Non' }}</td>
+                        <td>{{ opdiversList.espece ? 'Oui' : 'Non' }}</td>
+                        <td>{{ opdiversList.montantverse }}</td>
+                        <td>{{ opdiversList.libelleop }}</td>
+                        <td>{{ opdiversList.virement ? 'Oui' : 'Non' }}</td>
+                        <td>{{ opdiversList.autres }}</td>
+                        <td>{{ opdiversList.mtcheque }}</td>
+                        <td>{{ opdiversList.mtespece }}</td>
+                        <td>{{ opdiversList.mtvirement }}</td>
+                        <td>{{ opdiversList.mtautres }}</td>
+                        <td>{{ opdiversList.nuvirement }}</td>
+                        <td>
+                            <a href="{{ path('app_complementsinscription_edit', { id: opdiversList.id }) }}" class="btn btn-success btn-sm">
+                                <i class="fa fa-edit"></i> Modifier
+                            </a>
+                            <form method="post" action="{{ path('app_complementsinscription_delete', { id: opdiversList.id }) }}" style="display: inline-block;" onsubmit="return confirm('Confirmer la suppression ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ opdiversList.id) }}">
+                                <button class="btn btn-danger btn-sm"><i class="fa fa-trash"></i> Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="18" class="text-center">Aucun enregistrement trouvé.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

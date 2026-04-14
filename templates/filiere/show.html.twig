@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Filiere{% endblock %}
+
+{% block body %}
+    <h1>Filiere</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ filiere.id }}</td>
+            </tr>
+            <tr>
+                <th>Codefiliere</th>
+                <td>{{ filiere.codefiliere }}</td>
+            </tr>
+            <tr>
+                <th>Libellefiliere</th>
+                <td>{{ filiere.libellefiliere }}</td>
+            </tr>
+            <tr>
+                <th>Filiereabrev</th>
+                <td>{{ filiere.filiereabrev }}</td>
+            </tr>
+            <tr>
+                <th>Classfiliere</th>
+                <td>{{ filiere.classfiliere }}</td>
+            </tr>
+            <tr>
+                <th>Codecompte</th>
+                <td>{{ filiere.codecompte }}</td>
+            </tr>
+            <tr>
+                <th>Libdepartement</th>
+                <td>{{ filiere.libdepartement }}</td>
+            </tr>
+            <tr>
+                <th>Faculte</th>
+                <td>{{ filiere.faculte }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_filiere_index') }}">back to list</a>
+
+    <a href="{{ path('app_filiere_edit', {'id': filiere.id}) }}">edit</a>
+
+    {{ include('filiere/_delete_form.html.twig') }}
+{% endblock %}

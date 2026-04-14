@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row">
+      {{ form_start(form, {'attr': {'target': '_blank'}}) }}
+        <fieldset style="border: 1px solid #0d6efd;">
+        <legend style="border: 1px solid #0d6efd;background-color: #0a58ca;color: #FFFFFF;" class="pb-2">Liste de classe reprise </legend>    
+        <div class="container-fluid m-2">
+            <div class="row">
+                <fieldset class="fieldsets mb-2" style="padding-left: 50px;">
+                    <div class="row align-items-start" >
+                            {% for child in form.choix %}
+                                <div class="offset-2 col-1"> 
+                                {{ form_row(child) }}
+                                </div>
+                            {% endfor %}    
+                    </div>
+                    <div class="row align-items-start pt-3" style="padding-left: 40px;">
+                         <div class="form-group offset-2 col-md-3 " >
+                            {{ form_widget(form.anneescolaire, {'attr':{'class':'form-control input'}})}}
+                        </div>
+                        <div class="form-group  col-md-3 pl-4" >
+                                {{ form_widget(form.classe, {'attr':{'class':'form-control input'}})}}
+                                {{ form_widget(form.niveau, {'attr':{'class':'form-control input'}})}}
+                        </div>
+                    </div>
+                    <div class="form-group offset-5 col-md-3">
+                                {{ form_row(form.etat, {'label':'Etat ','attr':{'value':'save', 'class':'btn bt-md bg-info bg-gradient fa fa-print'}}) }}
+                    </div> 
+                </fieldset>
+            </div>
+        </div>
+        </fieldset>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+        <script>
+        $(document).ready(function() {
+                $("#listeclassereprise_classe, #listeclassereprise_niveau").hide();
+            $("#listeclassereprise_choix_2, #listeclassereprise_choix_1, #listeclassereprise_choix_0").on("click", function() {
+            if  ($("#listeclassereprise_choix_1").is(":checked")) { 
+                    $("#listeclassereprise_classe").show();
+                    $("#listeclassereprise_niveau").hide();
+                }  else if ($("#listeclassereprise_choix_2").is(":checked")) {
+                    $("#listeclassereprise_niveau").show();
+                    $("#listeclassereprise_classe").hide();
+                } else if ($("#listeclassereprise_choix_0").is(":checked")) {
+                    $("#listeclassereprise_classe").hide();
+                    $("#listeclassereprise_niveau").hide();
+                }
+            });
+        });
+    </script>
+{% endblock %}
+
+
+

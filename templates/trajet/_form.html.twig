@@ -1,0 +1,33 @@
+{{ form_start(form) }}
+
+{% for message in app.flashes('message') %}
+<div class="primary">
+    {{ message }}
+</div>
+{% endfor %}
+ <div class="row"> 
+      <div class="form-group col-sm-6">
+          <label class="text-size" id="libelle">Libell&eacute; trajet</label>
+              {{ form_widget(form.libelle, {'attr':{'class':'form-control input','placeholder':'Libelle du trajet'}}) }}
+          <br>
+      </div>
+        <div class="form-group col-sm-6">
+          <label class="text-size" id="numerotrajet">Numéro trajet</label>
+              {{ form_widget(form.numerotrajet, {'attr':{'class':'form-control input','placeholder':'Numero du trajet'}}) }}
+          <br>
+      </div>
+      </div>
+      <div class="form-group col-sm-6">
+          <label class="text-size" id="lignecar">Ligne car</label>
+              {{ form_widget(form.lignecar, {'attr':{'class':'form-control input','placeholder':'Choix de la ligne'}}) }}
+          <br>
+      </div>
+      <div class="row">  
+          <div class="col-md-2">
+      {{ form_row(form.save, {'label':'Enregistrer ','attr':{'value':'save', 'class':'btn bt-md btn-success fa fa-save'}}) }}</div>
+           <div class="col-md-2">
+      {{ form_row(form.saveAndAdd, {'label':'Enregistrer ++ ','attr':{'value':'saveAndAdd', 'class':'btn btn-success fa fa-save '}}) }}</div>
+          <div class="col-md-2"><a href="{{ path('app_trajet_index') }}" class="btn btn-primary fa fa-list">Afficher la liste</a> </div>
+
+
+{{ form_end(form) }}
